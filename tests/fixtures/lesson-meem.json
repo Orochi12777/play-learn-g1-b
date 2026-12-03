@@ -1,0 +1,227 @@
+{
+  "subject": "ar1",
+  "id": "fixture-u1-meem",
+  "letter": "م",
+  "sounds": {
+    "short": {
+      "fatha": "مَ",
+      "damma": "مُ",
+      "kasra": "مِ"
+    },
+    "long": {
+      "alef": "مَا",
+      "waw": "مُو",
+      "yaa": "مِي"
+    }
+  },
+  "words": [
+    {
+      "id": "fixture-word-maama",
+      "text": "مَامَا",
+      "picture": "assets/lessons/u1-meem.svg",
+      "audio": "fixture/words/maama"
+    },
+    {
+      "id": "fixture-word-moomoo",
+      "text": "مُومُو",
+      "picture": "assets/lessons/u1-meem.svg",
+      "audio": "fixture/words/moomoo"
+    }
+  ],
+  "activities": {
+    "listen-pick": {
+      "picture": "assets/lessons/u1-meem.svg",
+      "prompt": {
+        "kind": "letter",
+        "text": "مَ",
+        "audio": "fixture/letters/meem-fatha"
+      },
+      "choices": [
+        {
+          "picture": "assets/lessons/u1-meem.svg",
+          "correct": true
+        },
+        {
+          "picture": "assets/home.svg",
+          "correct": false
+        },
+        {
+          "picture": "assets/start.svg",
+          "correct": false
+        }
+      ]
+    },
+    "trace": {
+      "picture": "assets/lessons/u1-meem.svg",
+      "forms": [
+        {
+          "name": "initial",
+          "start": {
+            "x": 10,
+            "y": 20
+          },
+          "strokes": [
+            "M 10 20 L 30 40"
+          ]
+        },
+        {
+          "name": "middle",
+          "start": {
+            "x": 12,
+            "y": 22
+          },
+          "strokes": [
+            "M 12 22 L 32 42"
+          ]
+        },
+        {
+          "name": "final",
+          "start": {
+            "x": 14,
+            "y": 24
+          },
+          "strokes": [
+            "M 14 24 L 34 44"
+          ]
+        },
+        {
+          "name": "isolated",
+          "start": {
+            "x": 8,
+            "y": 18
+          },
+          "strokes": [
+            "M 8 18 L 28 38"
+          ]
+        }
+      ]
+    },
+    "build-word": {
+      "picture": "assets/lessons/u1-meem.svg",
+      "word": "مَامَا",
+      "letters": [
+        "م",
+        "ا",
+        "م",
+        "ا"
+      ]
+    },
+    "vowels-madd": {
+      "picture": "assets/lessons/u1-meem.svg",
+      "pairs": [
+        {
+          "short": {
+            "text": "مَ",
+            "audio": "fixture/letters/meem-fatha"
+          },
+          "long": {
+            "text": "مَا",
+            "audio": "fixture/letters/meem-alef"
+          }
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "fixture-q-listen",
+        "type": "listen-pick-picture",
+        "picture": "assets/icon.svg",
+        "prompt": {
+          "kind": "letter",
+          "text": "مَ",
+          "audio": "fixture/letters/meem-fatha"
+        },
+        "choices": [
+          {
+            "picture": "assets/lessons/u1-meem.svg",
+            "correct": true
+          },
+          {
+            "picture": "assets/home.svg",
+            "correct": false
+          },
+          {
+            "picture": "assets/start.svg",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "fixture-q-match",
+        "type": "match-word-picture",
+        "picture": "assets/favicon.svg",
+        "word": {
+          "text": "مَامَا",
+          "audio": "fixture/words/maama"
+        },
+        "choices": [
+          {
+            "picture": "assets/lessons/u1-meem.svg",
+            "correct": true
+          },
+          {
+            "picture": "assets/home.svg",
+            "correct": false
+          },
+          {
+            "picture": "assets/start.svg",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "fixture-q-pick-letter",
+        "type": "pick-letter-in-word",
+        "picture": "assets/home.svg",
+        "word": {
+          "text": "مَامَا",
+          "audio": "fixture/words/maama"
+        },
+        "choices": [
+          {
+            "letter": "م",
+            "correct": true
+          },
+          {
+            "letter": "ب",
+            "correct": false
+          },
+          {
+            "letter": "و",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "fixture-q-order-letters",
+        "type": "order-letters",
+        "picture": "assets/start.svg",
+        "word": {
+          "text": "مَامَا",
+          "audio": "fixture/words/maama"
+        },
+        "letters": [
+          "م",
+          "ا",
+          "م",
+          "ا"
+        ]
+      },
+      {
+        "id": "fixture-q-order-words",
+        "type": "order-words",
+        "picture": "assets/home.svg",
+        "words": [
+          {
+            "text": "مَامَا"
+          },
+          {
+            "text": "مُومُو"
+          }
+        ]
+      }
+    ]
+  }
+}

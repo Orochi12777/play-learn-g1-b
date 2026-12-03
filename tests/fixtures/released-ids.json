@@ -1,0 +1,27 @@
+{
+  "lessons": [
+    { "subject": "ar1", "id": "u1-meem" },
+    { "subject": "ar1", "id": "u1-baa" },
+    { "subject": "ar1", "id": "u1-laam" },
+    { "subject": "ar1", "id": "u1-daal" },
+    { "subject": "ar1", "id": "u1-noon" },
+    { "subject": "ar1", "id": "u1-raa" }
+  ],
+  "items": [
+    "white-cap",
+    "red-ghutra",
+    "blue-cap",
+    "gold-crown",
+    "glasses",
+    "red-scarf",
+    "medal",
+    "red-cape",
+    "backpack",
+    "shirt-blue",
+    "shirt-red",
+    "shirt-yellow",
+    "shirt-purple",
+    "thobe-white",
+    "school-uniform"
+  ]
+}

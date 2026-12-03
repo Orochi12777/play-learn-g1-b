@@ -1,0 +1,21 @@
+{
+  "name": "ألعب وأتعلم",
+  "short_name": "ألعب وأتعلم",
+  "description": "تطبيق عائلي خاص للصف الأول: نلعب ونتعلم بالصور والصوت.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff7e6",
+  "theme_color": "#15324b",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

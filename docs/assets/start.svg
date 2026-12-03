@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-labelledby="start-title start-desc">
+  <title id="start-title">صورة مرحّة للبدء</title>
+  <desc id="start-desc">شمس مبتسمة وكتاب ملوّن ومكعبات</desc>
+  <rect width="400" height="400" rx="48" fill="#e8f8ff"/>
+  <g stroke="#15324b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="286" cy="92" r="46" fill="#ffd23f"/>
+    <path d="M286 22V6M286 162v16M216 92h-16M356 92h16M237 43l-11-11M335 43l11-11M237 141l-11 11M335 141l11 11" fill="none"/>
+    <circle cx="270" cy="84" r="5" fill="#15324b" stroke="none"/>
+    <circle cx="302" cy="84" r="5" fill="#15324b" stroke="none"/>
+    <path d="M268 106q18 14 36 0" fill="none"/>
+  </g>
+  <g stroke="#15324b" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M60 244q72-28 140 2v98q-68-30-140-2z" fill="#ffffff"/>
+    <path d="M200 246q68-30 140-2v98q-72-28-140 2z" fill="#fff3c4"/>
+    <path d="M200 246v98" fill="none"/>
+    <path d="M84 272q44-16 90 0M84 296q44-16 90 0M84 320q44-16 90 0" fill="none" stroke-width="6"/>
+    <path d="M226 272q46-16 90 0M226 296q46-16 90 0M226 320q46-16 90 0" fill="none" stroke-width="6"/>
+  </g>
+  <g stroke="#15324b" stroke-width="7" stroke-linejoin="round">
+    <rect x="52" y="132" width="52" height="52" rx="10" fill="#79e0c3"/>
+    <rect x="112" y="132" width="52" height="52" rx="10" fill="#9b8cff"/>
+    <rect x="52" y="192" width="52" height="52" rx="10" fill="#ff7a6b"/>
+  </g>
+</svg>

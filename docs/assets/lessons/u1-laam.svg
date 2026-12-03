@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-labelledby="card-title">
+  <title id="card-title">لَ</title>
+  <rect width="400" height="400" rx="56" fill="#fff4d6"/>
+  <circle cx="56" cy="56" r="20" fill="#79e0c3"/>
+  <circle cx="344" cy="344" r="26" fill="#ff7a6b"/>
+  <rect x="18" y="18" width="364" height="364" rx="46" fill="#ffffff" stroke="#15324b" stroke-width="12"/>
+  <text x="200" y="292" text-anchor="middle" font-family="'Segoe UI', Tahoma, 'Noto Naskh Arabic', 'Noto Sans Arabic', sans-serif" font-size="228" font-weight="700" fill="#15324b">لَ</text>
+</svg>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#15324b">
+  <meta name="description" content="ألعب وأتعلم: تطبيق عائلي خاص للصف الأول">
+  <title>ألعب وأتعلم</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/base.css">
+</head>
+<body>
+  <main id="app" class="app-shell">
+    <header class="app-header">
+      <img class="app-mark" src="assets/start.svg" alt="" width="72" height="72">
+      <h1 class="app-title">ألعب وأتعلم</h1>
+    </header>
+
+    <section id="home-screen" class="screen home-screen" aria-label="الشاشة الرئيسية">
+      <h2 class="visually-hidden">اختر درساً</h2>
+      <div id="next-lesson" class="next-lesson"></div>
+      <div id="load-failure" class="load-failure"></div>
+      <div id="completed-lessons" class="completed-lessons" aria-label="دروس مكتملة"></div>
+      <div id="home-companion" class="home-companion"></div>
+      <div id="gift-area" class="gift-area"></div>
+      <p id="home-status" class="visually-hidden" role="status"></p>
+    </section>
+
+    <section id="lesson-screen" class="screen lesson-screen" aria-label="شاشة الدرس" hidden>
+      <div id="lesson-activity" class="lesson-activity"></div>
+      <div id="lesson-picture" class="lesson-picture"></div>
+      <div id="lesson-actions" class="lesson-actions"></div>
+      <button id="home-button" class="home-button touch-target" type="button" aria-label="الرئيسية">
+        <img src="assets/home.svg" alt="">
+      </button>
+    </section>
+
+    <section id="quiz-screen" class="screen quiz-screen" aria-label="شاشة الاختبار" hidden>
+      <div id="quiz-picture" class="quiz-picture"></div>
+      <div id="quiz-choices" class="quiz-choices"></div>
+      <button id="quiz-home-button" class="home-button touch-target" type="button" aria-label="الرئيسية">
+        <img src="assets/home.svg" alt="">
+      </button>
+    </section>
+
+    <section id="review-screen" class="screen review-screen" aria-label="شاشة المراجعة" hidden>
+      <div id="review-items" class="review-items"></div>
+      <button id="redo-button" class="redo-button touch-target" type="button" aria-label="إعادة">
+        <img src="assets/start.svg" alt="">
+      </button>
+      <button id="review-home-button" class="home-button touch-target" type="button" aria-label="الرئيسية">
+        <img src="assets/home.svg" alt="">
+      </button>
+    </section>
+
+    <section id="reward-screen" class="screen reward-screen" aria-label="شاشة المكافأة" hidden>
+      <div id="reward-picture" class="reward-picture"></div>
+      <div id="reward-item" class="reward-item"></div>
+      <div id="reward-companion" class="reward-companion"></div>
+      <button id="reward-home-button" class="home-button touch-target" type="button" aria-label="الرئيسية">
+        <img src="assets/home.svg" alt="">
+      </button>
+    </section>
+  </main>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

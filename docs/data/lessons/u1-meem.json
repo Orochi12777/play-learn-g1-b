@@ -1,0 +1,301 @@
+{
+  "subject": "ar1",
+  "id": "u1-meem",
+  "letter": "م",
+  "sounds": {
+    "short": {
+      "fatha": "مَ",
+      "damma": "مُ",
+      "kasra": "مِ"
+    },
+    "long": {
+      "alef": "مَا",
+      "waw": "مُو",
+      "yaa": "مِي"
+    }
+  },
+  "words": [
+    {
+      "id": "word-mawz",
+      "text": "مَوْز",
+      "picture": "assets/words/mawz.svg",
+      "audio": "words/mawz"
+    },
+    {
+      "id": "word-miftaah",
+      "text": "مِفْتَاح",
+      "picture": "assets/words/miftaah.svg",
+      "audio": "words/miftaah"
+    },
+    {
+      "id": "word-qamar",
+      "text": "قَمَر",
+      "picture": "assets/words/qamar.svg",
+      "audio": "words/qamar"
+    },
+    {
+      "id": "word-samaka",
+      "text": "سَمَكَة",
+      "picture": "assets/words/samaka.svg",
+      "audio": "words/samaka"
+    },
+    {
+      "id": "word-jamal",
+      "text": "جَمَل",
+      "picture": "assets/words/jamal.svg",
+      "audio": "words/jamal"
+    },
+    {
+      "id": "word-shams",
+      "text": "شَمْس",
+      "picture": "assets/words/shams.svg",
+      "audio": "words/shams"
+    },
+    {
+      "id": "word-qalam",
+      "text": "قَلَم",
+      "picture": "assets/words/qalam.svg",
+      "audio": "words/qalam"
+    },
+    {
+      "id": "word-fam",
+      "text": "فَم",
+      "picture": "assets/words/fam.svg",
+      "audio": "words/fam"
+    },
+    {
+      "id": "word-maama",
+      "text": "مَامَا",
+      "picture": "assets/words/maama.svg",
+      "audio": "words/maama"
+    }
+  ],
+  "activities": {
+    "listen-pick": {
+      "picture": "assets/lessons/u1-meem.svg",
+      "prompt": {
+        "kind": "letter",
+        "text": "مَ",
+        "audio": "letters/meem-fatha"
+      },
+      "choices": [
+        {
+          "picture": "assets/words/mawz.svg",
+          "correct": true
+        },
+        {
+          "picture": "assets/words/kura.svg",
+          "correct": false
+        },
+        {
+          "picture": "assets/words/bayt.svg",
+          "correct": false
+        }
+      ]
+    },
+    "trace": {
+      "picture": "assets/lessons/u1-meem.svg",
+      "forms": [
+        {
+          "name": "isolated",
+          "start": {
+            "x": 88,
+            "y": 84
+          },
+          "strokes": [
+            "M 88 84 C 88 41.33 152 41.33 152 84 C 152 126.67 88 126.67 88 84 L 70 150"
+          ]
+        },
+        {
+          "name": "initial",
+          "start": {
+            "x": 88,
+            "y": 84
+          },
+          "strokes": [
+            "M 88 84 C 88 41.33 152 41.33 152 84 C 152 126.67 88 126.67 88 84 L 52 84"
+          ]
+        },
+        {
+          "name": "middle",
+          "start": {
+            "x": 185,
+            "y": 84
+          },
+          "strokes": [
+            "M 185 84 L 152 84",
+            "M 88 84 C 88 41.33 152 41.33 152 84 C 152 126.67 88 126.67 88 84 L 52 84"
+          ]
+        },
+        {
+          "name": "final",
+          "start": {
+            "x": 185,
+            "y": 84
+          },
+          "strokes": [
+            "M 185 84 L 152 84",
+            "M 88 84 C 88 41.33 152 41.33 152 84 C 152 126.67 88 126.67 88 84 L 70 150"
+          ]
+        }
+      ]
+    },
+    "build-word": {
+      "picture": "assets/words/maama.svg",
+      "word": "مَامَا",
+      "letters": [
+        "م",
+        "ا",
+        "م",
+        "ا"
+      ]
+    },
+    "vowels-madd": {
+      "picture": "assets/lessons/u1-meem.svg",
+      "pairs": [
+        {
+          "short": {
+            "text": "مَ",
+            "audio": "letters/meem-fatha"
+          },
+          "long": {
+            "text": "مَا",
+            "audio": "letters/meem-alef"
+          }
+        },
+        {
+          "short": {
+            "text": "مُ",
+            "audio": "letters/meem-damma"
+          },
+          "long": {
+            "text": "مُو",
+            "audio": "letters/meem-waw"
+          }
+        },
+        {
+          "short": {
+            "text": "مِ",
+            "audio": "letters/meem-kasra"
+          },
+          "long": {
+            "text": "مِي",
+            "audio": "letters/meem-yaa"
+          }
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "q-listen",
+        "type": "listen-pick-picture",
+        "picture": "assets/speaker.svg",
+        "prompt": {
+          "kind": "word",
+          "text": "قَمَر",
+          "audio": "words/qamar"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/qamar.svg",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/shajara.svg",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/warda.svg",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-match",
+        "type": "match-word-picture",
+        "picture": "assets/speaker.svg",
+        "word": {
+          "text": "سَمَكَة",
+          "audio": "words/samaka"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/samaka.svg",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/kura.svg",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/bayt.svg",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-letter-start",
+        "type": "pick-letter-in-word",
+        "picture": "assets/words/miftaah.svg",
+        "word": {
+          "text": "مِفْتَاح",
+          "audio": "words/miftaah"
+        },
+        "choices": [
+          {
+            "letter": "م",
+            "correct": true
+          },
+          {
+            "letter": "ب",
+            "correct": false
+          },
+          {
+            "letter": "ل",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-letter-end",
+        "type": "pick-letter-in-word",
+        "picture": "assets/words/qalam.svg",
+        "word": {
+          "text": "قَلَم",
+          "audio": "words/qalam"
+        },
+        "choices": [
+          {
+            "letter": "م",
+            "correct": true
+          },
+          {
+            "letter": "ب",
+            "correct": false
+          },
+          {
+            "letter": "ن",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-order",
+        "type": "order-letters",
+        "picture": "assets/words/maama.svg",
+        "word": {
+          "text": "مَامَا",
+          "audio": "words/maama"
+        },
+        "letters": [
+          "م",
+          "ا",
+          "م",
+          "ا"
+        ]
+      }
+    ]
+  }
+}

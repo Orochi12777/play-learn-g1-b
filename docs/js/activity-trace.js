@@ -1,0 +1,554 @@
+import {
+  TRACE_PRAISE,
+  TRACE_WRONG_FEEDBACK,
+  createTraceGame,
+} from './activity-trace-logic.js';
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const ROOT_CLASS = 'activity-trace';
+const PICTURE_CLASS = 'activity-trace-picture';
+const FORMS_CLASS = 'activity-trace-forms';
+const FORM_CLASS = 'activity-trace-form touch-target';
+const STAGE_CLASS = 'activity-trace-stage';
+const SURFACE_CLASS = 'activity-trace-surface';
+const GUIDE_CLASS = 'activity-trace-guide';
+const START_CLASS = 'activity-trace-start-dot';
+
+let nextInstanceId = 1;
+
+function noopView() {
+  return { destroy() {} };
+}
+
+function documentFor(container) {
+  if (container && container.ownerDocument) {
+    return container.ownerDocument;
+  }
+  return globalThis.document || null;
+}
+
+function createSvg(document, tagName) {
+  if (typeof document.createElementNS === 'function') {
+    return document.createElementNS(SVG_NS, tagName);
+  }
+  return document.createElement(tagName);
+}
+
+function numbersInForm(form) {
+  const values = [form.start.x, form.start.y];
+  for (const stroke of form.strokes) {
+    const tokens = String(stroke).match(
+      /[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/g,
+    );
+    if (!tokens) {
+      continue;
+    }
+    for (const token of tokens) {
+      const value = Number(token);
+      if (Number.isFinite(value)) {
+        values.push(value);
+      }
+    }
+  }
+  return values;
+}
+
+function viewBoxFor(form) {
+  const values = numbersInForm(form);
+  const xs = values.filter((value, index) => index % 2 === 0);
+  const ys = values.filter((value, index) => index % 2 === 1);
+  let minX = Math.min(...xs);
+  let maxX = Math.max(...xs);
+  let minY = Math.min(...ys);
+  let maxY = Math.max(...ys);
+  if (!Number.isFinite(minX) || !Number.isFinite(maxX)) {
+    minX = 0;
+    maxX = 100;
+  }
+  if (!Number.isFinite(minY) || !Number.isFinite(maxY)) {
+    minY = 0;
+    maxY = 100;
+  }
+  const padding = Math.max(8, Math.max(maxX - minX, maxY - minY) * 0.12);
+  minX -= padding;
+  minY -= padding;
+  maxX += padding;
+  maxY += padding;
+  let width = maxX - minX;
+  let height = maxY - minY;
+  if (!(width > 0)) {
+    width = 100;
+    minX -= 50;
+  }
+  if (!(height > 0)) {
+    height = 100;
+    minY -= 50;
+  }
+  return {
+    minX,
+    minY,
+    width,
+    height,
+    value: `${minX} ${minY} ${width} ${height}`,
+  };
+}
+
+function renderGuide(document, form, { mini = false, prefix = '' } = {}) {
+  const box = viewBoxFor(form);
+  const svg = createSvg(document, 'svg');
+  svg.setAttribute('viewBox', box.value);
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+  if (mini) {
+    svg.setAttribute('aria-hidden', 'true');
+  }
+
+  if (!mini) {
+    const defs = createSvg(document, 'defs');
+    for (let index = 0; index < form.strokes.length; index += 1) {
+      const markerId = `${prefix}-arrow-${index}`;
+      const marker = createSvg(document, 'marker');
+      marker.setAttribute('id', markerId);
+      marker.setAttribute('viewBox', '0 0 10 10');
+      marker.setAttribute('refX', '1');
+      marker.setAttribute('refY', '5');
+      marker.setAttribute('markerWidth', '4');
+      marker.setAttribute('markerHeight', '4');
+      marker.setAttribute('orient', 'auto');
+      const arrow = createSvg(document, 'path');
+      arrow.setAttribute('d', 'M 0 0 L 10 5 L 0 10 Z');
+      arrow.setAttribute('fill', '#ff7a6b');
+      marker.append(arrow);
+      defs.append(marker);
+    }
+    svg.append(defs);
+  }
+
+  for (let index = 0; index < form.strokes.length; index += 1) {
+    const path = createSvg(document, 'path');
+    path.setAttribute('class', GUIDE_CLASS);
+    path.setAttribute('d', form.strokes[index]);
+    if (!mini) {
+      const markerId = `${prefix}-arrow-${index}`;
+      path.setAttribute('marker-start', `url(#${markerId})`);
+      path.setAttribute('marker-mid', `url(#${markerId})`);
+    }
+    svg.append(path);
+  }
+
+  const dot = createSvg(document, 'circle');
+  dot.setAttribute('class', START_CLASS);
+  dot.setAttribute('cx', String(form.start.x));
+  dot.setAttribute('cy', String(form.start.y));
+  dot.setAttribute('r', mini ? '5' : '4');
+  svg.append(dot);
+
+  return { svg, box };
+}
+
+function picture(document, src, className) {
+  const image = document.createElement('img');
+  image.src = src;
+  image.alt = '';
+  image.draggable = false;
+  image.setAttribute('alt', '');
+  image.setAttribute('draggable', 'false');
+  if (className) {
+    image.className = className;
+  }
+  return image;
+}
+
+function throughScreenMatrix(svg, clientX, clientY) {
+  if (typeof svg.getScreenCTM !== 'function') {
+    return null;
+  }
+  let matrix = null;
+  try {
+    matrix = svg.getScreenCTM();
+  } catch {
+    return null;
+  }
+  if (!matrix) {
+    return null;
+  }
+  const { a, b, c, d, e, f } = matrix;
+  if (![a, b, c, d, e, f].every((value) => Number.isFinite(value))) {
+    return null;
+  }
+  // screen = [a c e; b d f] * viewBox point, so invert the 2x2 part.
+  const det = a * d - b * c;
+  if (!Number.isFinite(det) || det === 0) {
+    return null;
+  }
+  const dx = clientX - e;
+  const dy = clientY - f;
+  return {
+    x: (d * dx - c * dy) / det,
+    y: (a * dy - b * dx) / det,
+  };
+}
+
+function throughBoundingRect(svg, box, clientX, clientY) {
+  if (typeof svg.getBoundingClientRect !== 'function') {
+    return null;
+  }
+  let rect = null;
+  try {
+    rect = svg.getBoundingClientRect();
+  } catch {
+    return null;
+  }
+  if (
+    !rect ||
+    !Number.isFinite(rect.left) ||
+    !Number.isFinite(rect.top) ||
+    !(rect.width > 0) ||
+    !(rect.height > 0)
+  ) {
+    return null;
+  }
+  // The bounding rect includes the border; the viewBox is drawn in the
+  // content box, centred with xMidYMid meet.
+  const borderLeft = Number.isFinite(svg.clientLeft) ? svg.clientLeft : 0;
+  const borderTop = Number.isFinite(svg.clientTop) ? svg.clientTop : 0;
+  const innerWidth =
+    svg.clientWidth > 0 ? svg.clientWidth : rect.width - 2 * borderLeft;
+  const innerHeight =
+    svg.clientHeight > 0 ? svg.clientHeight : rect.height - 2 * borderTop;
+  if (
+    !(innerWidth > 0) ||
+    !(innerHeight > 0) ||
+    !(box.width > 0) ||
+    !(box.height > 0)
+  ) {
+    return null;
+  }
+  const scale = Math.min(innerWidth / box.width, innerHeight / box.height);
+  const offsetX = (innerWidth - box.width * scale) / 2;
+  const offsetY = (innerHeight - box.height * scale) / 2;
+  return {
+    x: box.minX + (clientX - rect.left - borderLeft - offsetX) / scale,
+    y: box.minY + (clientY - rect.top - borderTop - offsetY) / scale,
+  };
+}
+
+// Maps a pointer event to the surface's viewBox units. Only clientX/clientY
+// are used: event.x/y are viewport pixels too, and offsetX/Y are CSS pixels.
+export function surfacePoint(svg, box, event) {
+  if (!event || !svg || !box) {
+    return null;
+  }
+  const clientX = event.clientX;
+  const clientY = event.clientY;
+  if (!Number.isFinite(clientX) || !Number.isFinite(clientY)) {
+    return null;
+  }
+  const fromMatrix = throughScreenMatrix(svg, clientX, clientY);
+  if (fromMatrix) {
+    return fromMatrix;
+  }
+  return throughBoundingRect(svg, box, clientX, clientY);
+}
+
+export function mount(container, { lesson, audio, onDone } = {}) {
+  if (!container || typeof container.append !== 'function') {
+    return noopView();
+  }
+  const game = createTraceGame(lesson);
+  if (!game) {
+    return noopView();
+  }
+  const document = documentFor(container);
+  if (!document || typeof document.createElement !== 'function') {
+    return noopView();
+  }
+
+  const instanceId = nextInstanceId;
+  nextInstanceId += 1;
+
+  let destroyed = false;
+  let doneCalled = false;
+  let drawingPointer = null;
+  let surface = null;
+  let surfaceBox = viewBoxFor(game.getActiveForm());
+
+  const root = document.createElement('div');
+  root.className = ROOT_CLASS;
+  root.dataset.activity = 'trace';
+  root.setAttribute('role', 'group');
+
+  root.append(picture(document, game.getState().picture, PICTURE_CLASS));
+
+  const formsBar = document.createElement('div');
+  formsBar.className = FORMS_CLASS;
+  const formButtons = new Map();
+  const forms = game.getForms();
+  for (const summary of forms) {
+    const form = game.getForm(summary.index);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = FORM_CLASS;
+    button.dataset.formName = form.name;
+    button.setAttribute('aria-label', form.name);
+    button.append(
+      renderGuide(document, form, {
+        mini: true,
+        prefix: `${instanceId}-${summary.index}`,
+      }).svg,
+    );
+    button.addEventListener('click', () => {
+      if (destroyed) {
+        return;
+      }
+      if (game.selectForm(form.name)) {
+        renderActiveForm();
+        syncForms();
+      }
+    });
+    formButtons.set(form.name, button);
+    formsBar.append(button);
+  }
+  root.append(formsBar);
+
+  const stage = document.createElement('div');
+  stage.className = STAGE_CLASS;
+  root.append(stage);
+
+  container.append(root);
+
+  function speak(input) {
+    if (destroyed) {
+      return;
+    }
+    try {
+      if (audio && typeof audio.cancel === 'function') {
+        audio.cancel();
+      }
+    } catch {
+    }
+    try {
+      const result =
+        audio && typeof audio.speak === 'function' ? audio.speak(input) : null;
+      if (result && typeof result.catch === 'function') {
+        result.catch(() => {});
+      }
+    } catch {
+    }
+  }
+
+  function finish() {
+    if (doneCalled) {
+      return;
+    }
+    doneCalled = true;
+    if (typeof onDone === 'function') {
+      try {
+        onDone();
+      } catch {
+      }
+    }
+  }
+
+  function prevent(event) {
+    if (event && typeof event.preventDefault === 'function') {
+      event.preventDefault();
+    }
+  }
+
+  function pointerIdOf(event) {
+    return event && Number.isFinite(event.pointerId) ? event.pointerId : 1;
+  }
+
+  function localPoint(event) {
+    return surfacePoint(surface, surfaceBox, event);
+  }
+
+  function capture(pointerId) {
+    try {
+      if (surface && typeof surface.setPointerCapture === 'function') {
+        surface.setPointerCapture(pointerId);
+      }
+    } catch {
+    }
+  }
+
+  function release(pointerId) {
+    try {
+      if (surface && typeof surface.releasePointerCapture === 'function') {
+        surface.releasePointerCapture(pointerId);
+      }
+    } catch {
+    }
+  }
+
+  function stopDrawing() {
+    if (drawingPointer !== null) {
+      release(drawingPointer);
+    }
+    drawingPointer = null;
+    if (surface) {
+      surface.classList.remove('drawing');
+    }
+  }
+
+  function handleResult(result) {
+    if (!result) {
+      return;
+    }
+    if (result.status === 'wrong') {
+      root.dataset.feedback = 'wrong';
+      speak(TRACE_WRONG_FEEDBACK);
+      return;
+    }
+    if (result.status === 'form-complete') {
+      delete root.dataset.feedback;
+      speak(TRACE_PRAISE);
+      renderActiveForm();
+      syncForms();
+      return;
+    }
+    if (result.status === 'complete') {
+      delete root.dataset.feedback;
+      root.dataset.done = 'true';
+      speak(TRACE_PRAISE);
+      syncForms();
+      finish();
+    }
+  }
+
+  function onPointerDown(event) {
+    if (destroyed || game.getState().status !== 'active') {
+      return;
+    }
+    if (event && event.isPrimary === false) {
+      return;
+    }
+    if (
+      event &&
+      event.pointerType === 'mouse' &&
+      Number.isFinite(event.button) &&
+      event.button !== 0
+    ) {
+      return;
+    }
+    prevent(event);
+    const pointerId = pointerIdOf(event);
+    if (drawingPointer !== null && drawingPointer !== pointerId) {
+      return;
+    }
+    const point = localPoint(event);
+    if (!point) {
+      return;
+    }
+    if (game.start(point, { pointerId })) {
+      drawingPointer = pointerId;
+      delete root.dataset.feedback;
+      capture(pointerId);
+      surface.classList.add('drawing');
+    }
+  }
+
+  function onPointerMove(event) {
+    if (destroyed || drawingPointer === null) {
+      return;
+    }
+    const pointerId = pointerIdOf(event);
+    if (pointerId !== drawingPointer) {
+      return;
+    }
+    prevent(event);
+    const point = localPoint(event);
+    if (!point) {
+      return;
+    }
+    game.move(point, { pointerId });
+  }
+
+  function onPointerUp(event) {
+    if (destroyed || drawingPointer === null) {
+      return;
+    }
+    const pointerId = pointerIdOf(event);
+    if (pointerId !== drawingPointer) {
+      return;
+    }
+    prevent(event);
+    const result = game.end({ pointerId });
+    stopDrawing();
+    handleResult(result);
+  }
+
+  function onPointerCancel(event) {
+    if (destroyed || drawingPointer === null) {
+      return;
+    }
+    const pointerId = pointerIdOf(event);
+    if (pointerId !== drawingPointer) {
+      return;
+    }
+    prevent(event);
+    game.cancel({ pointerId });
+    stopDrawing();
+  }
+
+  function syncForms() {
+    const state = game.getState();
+    for (const summary of state.forms) {
+      const button = formButtons.get(summary.name);
+      if (!button) {
+        continue;
+      }
+      button.classList.toggle('active', summary.active);
+      button.classList.toggle('completed', summary.completed);
+    }
+  }
+
+  function renderActiveForm() {
+    const form = game.getActiveForm();
+    if (!form) {
+      return;
+    }
+    const { svg, box } = renderGuide(document, form, {
+      prefix: `${instanceId}-${form.index}`,
+    });
+    svg.classList.add(SURFACE_CLASS);
+    svg.dataset.formName = form.name;
+    svg.setAttribute('aria-label', 'تتبع الحرف');
+    svg.addEventListener('pointerdown', onPointerDown);
+    svg.addEventListener('pointermove', onPointerMove);
+    svg.addEventListener('pointerup', onPointerUp);
+    svg.addEventListener('pointercancel', onPointerCancel);
+    svg.addEventListener('pointerleave', onPointerCancel);
+    svg.addEventListener('lostpointercapture', onPointerCancel);
+    surface = svg;
+    surfaceBox = box;
+    stage.replaceChildren(svg);
+    syncForms();
+  }
+
+  renderActiveForm();
+
+  function destroy() {
+    if (destroyed) {
+      return;
+    }
+    destroyed = true;
+    stopDrawing();
+    game.destroy();
+    if (!doneCalled) {
+      try {
+        if (audio && typeof audio.cancel === 'function') {
+          audio.cancel();
+        }
+      } catch {
+      }
+    }
+    if (typeof root.remove === 'function') {
+      root.remove();
+    } else if (root.parentNode) {
+      root.parentNode.removeChild(root);
+    }
+  }
+
+  return { destroy };
+}

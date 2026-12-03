@@ -1,0 +1,774 @@
+import { APP_NAME } from './core.js';
+import { createAudio } from './audio.js';
+import { createProgressStore } from './progress-store.js';
+import { lessonKey } from './lesson-key.js';
+import { createLessonFlow, createRewardLedger } from './lesson-flow.js';
+import { createLoadFailureView } from './load-failure.js';
+import { loadLessonData } from './lesson-data.js';
+import { createLessonScreen } from './lesson-screen.js';
+import { createCompanionPresenter, wearGift } from './reward-companion.js';
+import { choiceSpeech, tileSpeech } from './spoken-form.js';
+
+function persistentStorageManager() {
+  try {
+    if (
+      typeof navigator === 'undefined' ||
+      !navigator.storage ||
+      typeof navigator.storage.persist !== 'function'
+    ) {
+      return null;
+    }
+    return navigator;
+  } catch {
+    return null;
+  }
+}
+
+export function requestPersistentStorage(manager = persistentStorageManager()) {
+  try {
+    const storage = manager && manager.storage;
+    if (!storage || typeof storage.persist !== 'function') {
+      return Promise.resolve(false);
+    }
+    return Promise.resolve()
+      .then(() => storage.persist())
+      .then((granted) => granted === true, () => false);
+  } catch {
+    return Promise.resolve(false);
+  }
+}
+
+const audio = createAudio();
+const store = createProgressStore();
+const companionPresenter = createCompanionPresenter({
+  getState: () => store.getState(),
+});
+
+let lessons = [];
+let flow = null;
+let ledger = null;
+let loadFailure = null;
+let lessonLoadFailed = false;
+let lessonScreen = null;
+let loadedLessonData = null;
+let tileKey = null;
+let tileOrder = [];
+
+const dom = {
+  app: null,
+  homeScreen: null,
+  lessonScreen: null,
+  quizScreen: null,
+  reviewScreen: null,
+  rewardScreen: null,
+  nextLesson: null,
+  completedLessons: null,
+  homeCompanion: null,
+  giftArea: null,
+  loadFailure: null,
+  homeStatus: null,
+  lessonActivity: null,
+  lessonPicture: null,
+  lessonActions: null,
+  homeButton: null,
+  quizPicture: null,
+  quizChoices: null,
+  quizHomeButton: null,
+  reviewItems: null,
+  redoButton: null,
+  reviewHomeButton: null,
+  rewardPicture: null,
+  rewardItem: null,
+  rewardCompanion: null,
+  rewardHomeButton: null,
+};
+
+function setStatus(message) {
+  if (dom.homeStatus) {
+    dom.homeStatus.textContent = message;
+  }
+}
+
+function speak(input) {
+  try {
+    audio.cancel();
+  } catch {
+  }
+  try {
+    return audio.speak(input);
+  } catch {
+    return Promise.resolve();
+  }
+}
+
+function pictureFor(lesson) {
+  const img = document.createElement('img');
+  img.src = lesson.picture;
+  img.alt = '';
+  img.width = 400;
+  img.height = 400;
+  img.draggable = false;
+  return img;
+}
+
+function image(src, className) {
+  const img = document.createElement('img');
+  img.src = src;
+  img.alt = '';
+  img.draggable = false;
+  if (className) {
+    img.className = className;
+  }
+  return img;
+}
+
+function lessonKeyFor(lesson) {
+  try {
+    return lessonKey(lesson.subject, lesson.id);
+  } catch {
+    return null;
+  }
+}
+
+function makeLessonButton(lesson, variant) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = `lesson-button ${variant} touch-target`;
+  const key = lessonKeyFor(lesson);
+  if (key !== null) {
+    button.dataset.lessonKey = key;
+  }
+  if (lesson.sound) {
+    button.setAttribute('aria-label', lesson.sound);
+  }
+  button.append(pictureFor(lesson));
+  button.addEventListener('click', () => {
+    if (lesson.sound) {
+      speak(lesson.sound);
+    }
+    openLesson(lesson);
+  });
+  return button;
+}
+
+function makeHomeButton() {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'home-button touch-target';
+  button.setAttribute('aria-label', 'الرئيسية');
+  button.append(image('assets/home.svg'));
+  button.addEventListener('click', () => {
+    speak('الرئيسية');
+    goHome();
+  });
+  return button;
+}
+
+function makeGiftButton() {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.id = 'gift-button';
+  button.className = 'gift-button touch-target';
+  button.setAttribute('aria-label', 'هدية');
+  button.append(image('assets/gift.svg'));
+  button.addEventListener('click', () => {
+    const result = flow ? flow.gift() : { ok: false };
+    if (result && result.ok === true) {
+      if (ledger) {
+        wearGift(ledger, result.item);
+      }
+      renderReward();
+      return;
+    }
+    if (result && result.reason === 'no-balance') {
+      speak('لا توجد هدية');
+    }
+  });
+  return button;
+}
+
+function showScreen(name) {
+  const screens = {
+    home: dom.homeScreen,
+    lesson: dom.lessonScreen,
+    quiz: dom.quizScreen,
+    review: dom.reviewScreen,
+    reward: dom.rewardScreen,
+  };
+  for (const [key, screen] of Object.entries(screens)) {
+    if (screen) {
+      screen.hidden = key !== name;
+    }
+  }
+}
+
+function focusFirstLesson() {
+  const first =
+    dom.nextLesson?.querySelector('button') ||
+    dom.completedLessons?.querySelector('button');
+  if (first) {
+    first.focus();
+  }
+}
+
+function renderHome() {
+  companionPresenter.render(dom.homeCompanion, { pose: 'idle' });
+  if (!dom.nextLesson || !dom.completedLessons) {
+    return;
+  }
+  const model = flow ? flow.getHome() : { nextLesson: null, completed: [] };
+
+  dom.nextLesson.replaceChildren();
+  dom.completedLessons.replaceChildren();
+  if (dom.giftArea) {
+    dom.giftArea.replaceChildren();
+  }
+
+  if (model.nextLesson) {
+    dom.nextLesson.append(makeLessonButton(model.nextLesson, 'next-lesson-button'));
+  }
+
+  for (const lesson of model.completed) {
+    dom.completedLessons.append(makeLessonButton(lesson, 'completed-lesson-button'));
+  }
+
+  if (dom.giftArea && flow && flow.canGift()) {
+    dom.giftArea.append(makeGiftButton());
+  }
+
+  if (loadFailure) {
+    loadFailure.update(dom.loadFailure, lessonLoadFailed);
+  }
+
+  setStatus('');
+}
+
+function renderLessonActions(lesson) {
+  if (!dom.lessonActions) {
+    return;
+  }
+  dom.lessonActions.replaceChildren();
+  if (!flow || !flow.quizAvailable()) {
+    return;
+  }
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.id = 'quiz-button';
+  button.className = 'quiz-button start-button touch-target';
+  button.setAttribute('aria-label', 'اختبار');
+  button.append(image('assets/start.svg'));
+  button.addEventListener('click', () => {
+    if (lesson && lesson.sound) {
+      speak(lesson.sound);
+    }
+    if (flow && flow.startQuiz()) {
+      tileKey = null;
+      tileOrder = [];
+      renderQuiz();
+    }
+  });
+  dom.lessonActions.append(button);
+}
+
+function questionKey(question) {
+  return `${question.id}\u0000${question.attempt}`;
+}
+
+function questionSpeech(question) {
+  if (question.prompt && typeof question.prompt.text === 'string') {
+    return question.prompt.text;
+  }
+  if (question.word && typeof question.word.text === 'string') {
+    return question.word.text;
+  }
+  return '';
+}
+
+function renderQuestionPicture(question) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'quiz-question-picture touch-target';
+  if (question.picture) {
+    button.append(image(question.picture));
+  } else {
+    button.append(image('assets/speaker.svg'));
+    if (question.word && typeof question.word.text === 'string') {
+      const label = document.createElement('span');
+      label.className = 'quiz-word';
+      label.textContent = question.word.text;
+      button.append(label);
+    }
+  }
+  button.addEventListener('click', () => {
+    const speech = questionSpeech(question);
+    if (speech) {
+      speak(speech);
+    }
+  });
+  return button;
+}
+
+function renderChoices(question) {
+  question.choices.forEach((choice) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'quiz-choice touch-target';
+    if (choice.picture) {
+      button.append(image(choice.picture));
+    } else if (choice.letter) {
+      const label = document.createElement('span');
+      label.className = 'quiz-letter';
+      label.textContent = choice.letter;
+      button.append(label);
+      button.setAttribute('aria-label', choice.letter);
+    }
+    button.addEventListener('click', () => {
+      const speech = choiceSpeech(question, choice);
+      if (speech) {
+        speak(speech);
+      }
+      const result = flow.answer({
+        questionId: question.id,
+        attempt: question.attempt,
+        choice: choice.id,
+      });
+      handleAnswer(result);
+    });
+    dom.quizChoices.append(button);
+  });
+}
+
+function renderTiles(question) {
+  const order = document.createElement('div');
+  order.className = 'quiz-order';
+  order.textContent = tileOrder
+    .map((id) => {
+      const tile = question.tiles.find((entry) => entry.id === id);
+      return tile ? tile.letter ?? tile.text : '';
+    })
+    .join(' ');
+  if (order.textContent) {
+    dom.quizChoices.append(order);
+  }
+
+  question.tiles.forEach((tile) => {
+    const used = tileOrder.includes(tile.id);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'quiz-tile touch-target';
+    if (used) {
+      button.classList.add('used');
+    }
+    const label = document.createElement('span');
+    label.className = 'quiz-letter';
+    label.textContent = tile.letter ?? tile.text;
+    button.append(label);
+    button.setAttribute('aria-label', label.textContent);
+    button.addEventListener('click', () => {
+      if (used) {
+        return;
+      }
+      tileOrder.push(tile.id);
+      const speech = tileSpeech(tile);
+      if (speech) {
+        speak(speech);
+      }
+      if (tileOrder.length === question.tiles.length) {
+        const result = flow.answer({
+          questionId: question.id,
+          attempt: question.attempt,
+          order: tileOrder.slice(),
+        });
+        handleAnswer(result);
+        return;
+      }
+      renderQuiz({ speakQuestion: false });
+    });
+    dom.quizChoices.append(button);
+  });
+}
+
+function renderQuiz({ speakQuestion = true } = {}) {
+  if (!flow) {
+    return;
+  }
+  const question = flow.getQuestion();
+  if (!question) {
+    return;
+  }
+  const key = questionKey(question);
+  if (key !== tileKey) {
+    tileKey = key;
+    tileOrder = [];
+  }
+
+  dom.quizPicture.replaceChildren();
+  dom.quizChoices.replaceChildren();
+  dom.quizPicture.append(renderQuestionPicture(question));
+
+  if (Array.isArray(question.choices)) {
+    renderChoices(question);
+  } else if (Array.isArray(question.tiles)) {
+    renderTiles(question);
+  }
+
+  showScreen('quiz');
+  if (speakQuestion) {
+    const speech = questionSpeech(question);
+    if (speech) {
+      speak(speech);
+    }
+  }
+}
+
+function speakRedoQuestion() {
+  if (!flow || flow.getState().screen !== 'quiz') {
+    return;
+  }
+  const question = flow.getQuestion();
+  if (!question) {
+    return;
+  }
+  const speech = questionSpeech(question);
+  if (speech) {
+    speak(speech);
+  }
+}
+
+function renderReview() {
+  if (!flow || !dom.reviewItems) {
+    return;
+  }
+  const items = flow.getReview();
+  if (!items) {
+    return;
+  }
+  dom.reviewItems.replaceChildren();
+  for (const item of items) {
+    const card = document.createElement('div');
+    card.className = 'review-item';
+    if (item.questionPicture) {
+      card.append(image(item.questionPicture, 'review-question-picture'));
+    }
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'review-answer touch-target';
+    if (item.answerPicture) {
+      button.append(image(item.answerPicture, 'review-answer-picture'));
+    }
+    const text =
+      item.answer && typeof item.answer.letter === 'string'
+        ? item.answer.letter
+        : item.answer && Array.isArray(item.answer.order)
+          ? item.answer.order.join(' ')
+          : '';
+    if (text) {
+      const label = document.createElement('span');
+      label.className = 'review-answer-text';
+      label.textContent = text;
+      button.append(label);
+    }
+    button.addEventListener('click', () => {
+      flow.speakReview(item.id);
+    });
+    card.append(button);
+    dom.reviewItems.append(card);
+  }
+  if (dom.redoButton && flow) {
+    dom.redoButton.setAttribute('aria-label', flow.getReviewPhrase());
+  }
+  showScreen('review');
+  dom.redoButton?.focus();
+}
+
+function renderReward() {
+  if (!flow || !dom.rewardPicture || !dom.rewardItem) {
+    return;
+  }
+  const reward = flow.getReward();
+  if (!reward) {
+    renderHome();
+    showScreen('home');
+    focusFirstLesson();
+    return;
+  }
+  dom.rewardPicture.replaceChildren();
+  dom.rewardItem.replaceChildren();
+
+  if (reward.kind === 'gift') {
+    dom.rewardPicture.append(image(reward.picture, 'reward-item-picture'));
+    speak(reward.item ? reward.item.name : '');
+  } else {
+    dom.rewardPicture.append(image(reward.happyPicture, 'reward-happy-picture'));
+    if (reward.stickerPicture) {
+      dom.rewardItem.append(image(reward.stickerPicture, 'reward-sticker'));
+    }
+    dom.rewardItem.append(image('assets/star.svg', 'reward-star'));
+    const lesson = flow.getState().lesson;
+    if (lesson && lesson.sound) {
+      speak(lesson.sound);
+    }
+  }
+
+  companionPresenter.render(dom.rewardCompanion, {
+    pose: 'joy',
+    expression: 'joy',
+  });
+  showScreen('reward');
+  dom.rewardHomeButton?.focus();
+}
+
+function handleAnswer(result) {
+  if (!result) {
+    return;
+  }
+  if (result.allCorrect === true) {
+    if (flow.getReward()) {
+      renderReward();
+    } else {
+      renderHome();
+      showScreen('home');
+      focusFirstLesson();
+    }
+    return;
+  }
+  if (result.review === true) {
+    renderReview();
+    return;
+  }
+  if (result.accepted === true) {
+    renderQuiz();
+  }
+}
+
+function startQuizFromLesson() {
+  const lesson = flow ? flow.getState().lesson : null;
+  if (lesson && lesson.sound) {
+    speak(lesson.sound);
+  }
+  if (flow && flow.startQuiz()) {
+    if (lessonScreen) {
+      lessonScreen.close();
+    }
+    tileKey = null;
+    tileOrder = [];
+    renderQuiz();
+  }
+}
+
+async function openLesson(lesson) {
+  if (!flow) {
+    return;
+  }
+  if (lessonScreen) {
+    lessonScreen.close();
+  }
+  loadedLessonData = null;
+  await flow.openLesson(lesson);
+  if (flow.getState().screen !== 'lesson') {
+    return;
+  }
+  if (
+    lessonScreen &&
+    loadedLessonData &&
+    lessonScreen.open(loadedLessonData, lesson)
+  ) {
+    showScreen('lesson');
+    dom.homeButton?.focus();
+    return;
+  }
+  dom.lessonPicture.replaceChildren(pictureFor(lesson));
+  dom.lessonPicture.hidden = false;
+  renderLessonActions(lesson);
+  showScreen('lesson');
+  dom.homeButton?.focus();
+}
+
+function goHome() {
+  if (lessonScreen) {
+    lessonScreen.close();
+  }
+  if (flow) {
+    flow.goHome();
+  }
+  renderHome();
+  showScreen('home');
+  focusFirstLesson();
+}
+
+function bindDom() {
+  dom.app = document.getElementById('app');
+  dom.homeScreen = document.getElementById('home-screen');
+  dom.lessonScreen = document.getElementById('lesson-screen');
+  dom.quizScreen = document.getElementById('quiz-screen');
+  dom.reviewScreen = document.getElementById('review-screen');
+  dom.rewardScreen = document.getElementById('reward-screen');
+  dom.nextLesson = document.getElementById('next-lesson');
+  dom.completedLessons = document.getElementById('completed-lessons');
+  dom.homeCompanion = document.getElementById('home-companion');
+  dom.giftArea = document.getElementById('gift-area');
+  dom.loadFailure = document.getElementById('load-failure');
+  dom.homeStatus = document.getElementById('home-status');
+  dom.lessonActivity = document.getElementById('lesson-activity');
+  dom.lessonPicture = document.getElementById('lesson-picture');
+  dom.lessonActions = document.getElementById('lesson-actions');
+  dom.homeButton = document.getElementById('home-button');
+  dom.quizPicture = document.getElementById('quiz-picture');
+  dom.quizChoices = document.getElementById('quiz-choices');
+  dom.quizHomeButton = document.getElementById('quiz-home-button');
+  dom.reviewItems = document.getElementById('review-items');
+  dom.redoButton = document.getElementById('redo-button');
+  dom.reviewHomeButton = document.getElementById('review-home-button');
+  dom.rewardPicture = document.getElementById('reward-picture');
+  dom.rewardItem = document.getElementById('reward-item');
+  dom.rewardCompanion = document.getElementById('reward-companion');
+  dom.rewardHomeButton = document.getElementById('reward-home-button');
+
+  if (dom.app) {
+    dom.app.dataset.appName = APP_NAME;
+    dom.app.dataset.ready = 'true';
+  }
+
+  if (dom.homeButton) {
+    dom.homeButton.addEventListener('click', () => {
+      speak('الرئيسية');
+      goHome();
+    });
+  }
+  if (dom.quizHomeButton) {
+    dom.quizHomeButton.addEventListener('click', () => {
+      speak('الرئيسية');
+      goHome();
+    });
+  }
+  if (dom.reviewHomeButton) {
+    dom.reviewHomeButton.addEventListener('click', () => {
+      speak('الرئيسية');
+      goHome();
+    });
+  }
+  if (dom.rewardHomeButton) {
+    dom.rewardHomeButton.addEventListener('click', () => {
+      speak('الرئيسية');
+      goHome();
+    });
+  }
+  if (dom.redoButton) {
+    dom.redoButton.addEventListener('click', () => {
+      if (flow && flow.startAttempt()) {
+        tileKey = null;
+        tileOrder = [];
+        renderQuiz({ speakQuestion: false });
+        const settled =
+          typeof flow.whenRedoPhraseSettled === 'function'
+            ? flow.whenRedoPhraseSettled()
+            : null;
+        if (settled && typeof settled.then === 'function') {
+          settled.then(speakRedoQuestion, speakRedoQuestion);
+        } else {
+          speakRedoQuestion();
+        }
+      }
+    });
+  }
+}
+
+async function loadJson(relativePath) {
+  const response = await fetch(new URL(relativePath, import.meta.url));
+  if (!response.ok) {
+    throw new Error('data-unavailable');
+  }
+  return response.json();
+}
+
+async function loadLessons() {
+  const data = await loadJson('../data/lessons.json');
+  if (!Array.isArray(data.lessons)) {
+    throw new Error('invalid-lessons');
+  }
+  return data.lessons;
+}
+
+async function loadItems() {
+  try {
+    return await loadJson('../data/items.json');
+  } catch {
+    return null;
+  }
+}
+
+function registerServiceWorker() {
+  if (typeof navigator === 'undefined' || !navigator.serviceWorker) {
+    return;
+  }
+  const register = () => {
+    navigator.serviceWorker
+      .register(new URL('../sw.js', import.meta.url))
+      .catch(() => {});
+  };
+  if (document.readyState === 'complete') {
+    register();
+  } else {
+    window.addEventListener('load', register, { once: true });
+  }
+}
+
+async function loadContent() {
+  let loadedLessons = [];
+  let failed = false;
+  try {
+    loadedLessons = await loadLessons();
+  } catch {
+    loadedLessons = [];
+    failed = true;
+  }
+  const items = await loadItems();
+  lessons = loadedLessons;
+  lessonLoadFailed = failed;
+  ledger = createRewardLedger({ store, items });
+  const taughtLetters = lessons.map((lesson) => lesson.letter);
+  flow = createLessonFlow({
+    lessons,
+    store,
+    ledger,
+    audio,
+    taughtLetters,
+    loadLesson: async (lesson) => {
+      const data = await loadLessonData(lesson, { taughtLetters });
+      loadedLessonData = data;
+      return data;
+    },
+  });
+  renderHome();
+  showScreen('home');
+}
+
+export async function start() {
+  bindDom();
+  lessonScreen = createLessonScreen({
+    document: globalThis.document,
+    screen: dom.lessonScreen,
+    activityHost: dom.lessonActivity,
+    actionsHost: dom.lessonActions,
+    pictureHost: dom.lessonPicture,
+    audio,
+    onQuiz: startQuizFromLesson,
+  });
+  loadFailure = createLoadFailureView({
+    document: globalThis.document,
+    speak,
+    retry: () => loadContent(),
+  });
+  await loadContent();
+}
+
+if (typeof document !== 'undefined') {
+  registerServiceWorker();
+  requestPersistentStorage();
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else {
+    start();
+  }
+}

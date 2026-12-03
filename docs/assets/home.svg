@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-labelledby="home-title">
+  <title id="home-title">الرئيسية</title>
+  <rect width="400" height="400" rx="56" fill="#fff4d6"/>
+  <rect x="18" y="18" width="364" height="364" rx="46" fill="#ffffff" stroke="#15324b" stroke-width="12"/>
+  <g stroke="#15324b" stroke-width="16" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M92 208L200 112l108 96" fill="#ff7a6b"/>
+    <rect x="118" y="200" width="164" height="126" rx="18" fill="#fff7e6"/>
+    <rect x="174" y="256" width="52" height="70" rx="12" fill="#2f5d7c"/>
+  </g>
+  <circle cx="300" cy="112" r="28" fill="#ffd23f" stroke="#15324b" stroke-width="10"/>
+</svg>

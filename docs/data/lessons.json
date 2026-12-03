@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "lessons": [
+    {
+      "subject": "ar1",
+      "id": "u1-meem",
+      "letter": "م",
+      "sound": "مَ",
+      "picture": "assets/lessons/u1-meem.svg"
+    },
+    {
+      "subject": "ar1",
+      "id": "u1-baa",
+      "letter": "ب",
+      "sound": "بَ",
+      "picture": "assets/lessons/u1-baa.svg"
+    },
+    {
+      "subject": "ar1",
+      "id": "u1-laam",
+      "letter": "ل",
+      "sound": "لَ",
+      "picture": "assets/lessons/u1-laam.svg"
+    },
+    {
+      "subject": "ar1",
+      "id": "u1-daal",
+      "letter": "د",
+      "sound": "دَ",
+      "picture": "assets/lessons/u1-daal.svg"
+    },
+    {
+      "subject": "ar1",
+      "id": "u1-noon",
+      "letter": "ن",
+      "sound": "نَ",
+      "picture": "assets/lessons/u1-noon.svg"
+    },
+    {
+      "subject": "ar1",
+      "id": "u1-raa",
+      "letter": "ر",
+      "sound": "رَ",
+      "picture": "assets/lessons/u1-raa.svg"
+    }
+  ]
+}

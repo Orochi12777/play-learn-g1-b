@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="icon-title icon-desc">
+  <title id="icon-title">ألعب وأتعلم</title>
+  <desc id="icon-desc">أيقونة التطبيق: نجمة وكتاب على خلفية ملوّنة</desc>
+  <rect width="512" height="512" rx="96" fill="#ffd23f"/>
+  <rect x="24" y="24" width="464" height="464" rx="76" fill="#e8f8ff" stroke="#15324b" stroke-width="24"/>
+  <g stroke="#15324b" stroke-width="20" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M256 96l20 41 45 6-33 32 8 45-40-21-40 21 8-45-33-32 45-6z" fill="#ff7a6b"/>
+    <path d="M112 318q74-28 144 2v96q-70-30-144-2z" fill="#ffffff"/>
+    <path d="M256 320q70-30 144-2v96q-74-28-144 2z" fill="#fff3c4"/>
+    <path d="M256 320v96" fill="none"/>
+  </g>
+  <g stroke="#15324b" stroke-width="16" stroke-linejoin="round">
+    <circle cx="392" cy="160" r="40" fill="#79e0c3"/>
+    <circle cx="120" cy="160" r="40" fill="#9b8cff"/>
+  </g>
+</svg>

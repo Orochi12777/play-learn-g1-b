@@ -1,0 +1,21 @@
+{
+  "accessories": [
+    { "id": "white-cap", "name": "طاقية بيضاء" },
+    { "id": "red-ghutra", "name": "غترة حمراء بعقال" },
+    { "id": "blue-cap", "name": "كاب أزرق" },
+    { "id": "gold-crown", "name": "تاج ذهبي" },
+    { "id": "glasses", "name": "نظارة" },
+    { "id": "red-scarf", "name": "وشاح أحمر" },
+    { "id": "medal", "name": "ميدالية" },
+    { "id": "red-cape", "name": "رداء أحمر" },
+    { "id": "backpack", "name": "حقيبة ظهر" }
+  ],
+  "outfits": [
+    { "id": "shirt-blue", "name": "قميص أزرق" },
+    { "id": "shirt-red", "name": "قميص أحمر" },
+    { "id": "shirt-yellow", "name": "قميص أصفر" },
+    { "id": "shirt-purple", "name": "قميص بنفسجي" },
+    { "id": "thobe-white", "name": "ثوب أبيض" },
+    { "id": "school-uniform", "name": "زي مدرسي" }
+  ]
+}
