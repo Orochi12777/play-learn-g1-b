@@ -71,6 +71,22 @@ function safeFile(file) {
   return value;
 }
 
+function hasBeenActive() {
+  try {
+    const activation = globalThis.navigator && globalThis.navigator.userActivation;
+    return Boolean(activation && activation.hasBeenActive === true);
+  } catch {
+    return false;
+  }
+}
+
+function errorKind(event) {
+  if (event && typeof event.error === 'string' && event.error) {
+    return event.error;
+  }
+  return 'unknown';
+}
+
 export function createAudio({
   synth = globalThis.speechSynthesis,
   Utterance = globalThis.SpeechSynthesisUtterance,
@@ -81,6 +97,54 @@ export function createAudio({
   let queue = [];
   let current = null;
   let sourceFn = null;
+  let speechErrors = [];
+  let firstSpeechAfterTap = null;
+  const reportHandlers = new Set();
+
+  function copyReport() {
+    return {
+      errors: speechErrors.slice(),
+      firstSpeechAfterTap,
+    };
+  }
+
+  function notifyReport() {
+    const report = copyReport();
+    for (const handler of [...reportHandlers]) {
+      try {
+        handler(report);
+      } catch {
+        // a report listener must never break playback
+      }
+    }
+  }
+
+  function recordSpeechError(event) {
+    speechErrors.push(errorKind(event));
+    notifyReport();
+  }
+
+  function noteFirstSpeech() {
+    if (firstSpeechAfterTap !== null) {
+      return;
+    }
+    firstSpeechAfterTap = hasBeenActive();
+    notifyReport();
+  }
+
+  function getSpeechReport() {
+    return copyReport();
+  }
+
+  function subscribeSpeechReport(handler) {
+    if (typeof handler !== 'function') {
+      return () => {};
+    }
+    reportHandlers.add(handler);
+    return () => {
+      reportHandlers.delete(handler);
+    };
+  }
 
   // Only an on-device voice may speak: the app must never use the network.
   function findArabicVoice() {
@@ -421,7 +485,10 @@ export function createAudio({
     }
     item.utterance = utterance;
     const onEnd = () => settle(item, 'done', true);
-    const onError = () => settle(item, 'error', true);
+    const onError = (event) => {
+      recordSpeechError(event);
+      settle(item, 'error', true);
+    };
     item.onEnd = onEnd;
     item.onError = onError;
     try {
@@ -438,8 +505,10 @@ export function createAudio({
       return;
     }
     try {
+      noteFirstSpeech();
       synth.speak(utterance);
     } catch {
+      recordSpeechError(null);
       settle(item, 'error', true);
       return;
     }
@@ -503,5 +572,7 @@ export function createAudio({
     cancel,
     hasArabicVoice,
     setSource,
+    getSpeechReport,
+    subscribeSpeechReport,
   };
 }

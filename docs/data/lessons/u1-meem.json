@@ -200,14 +200,17 @@
         "choices": [
           {
             "picture": "assets/words/qamar.svg",
+            "text": "قَمَر",
             "correct": true
           },
           {
             "picture": "assets/words/shajara.svg",
+            "text": "شَجَرَة",
             "correct": false
           },
           {
             "picture": "assets/words/warda.svg",
+            "text": "وَرْدَة",
             "correct": false
           }
         ]
@@ -223,14 +226,17 @@
         "choices": [
           {
             "picture": "assets/words/samaka.svg",
+            "text": "سَمَكَة",
             "correct": true
           },
           {
             "picture": "assets/words/kura.svg",
+            "text": "كُرَة",
             "correct": false
           },
           {
             "picture": "assets/words/bayt.svg",
+            "text": "بَيْت",
             "correct": false
           }
         ]

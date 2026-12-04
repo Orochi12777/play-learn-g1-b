@@ -3,6 +3,7 @@ import {
   TRACE_WRONG_FEEDBACK,
   createTraceGame,
 } from './activity-trace-logic.js';
+import { resolveTraceTolerances } from './trace-judge.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const ROOT_CLASS = 'activity-trace';
@@ -12,7 +13,12 @@ const FORM_CLASS = 'activity-trace-form touch-target';
 const STAGE_CLASS = 'activity-trace-stage';
 const SURFACE_CLASS = 'activity-trace-surface';
 const GUIDE_CLASS = 'activity-trace-guide';
+const GUIDE_TINT_CLASS = 'activity-trace-guide-tint';
 const START_CLASS = 'activity-trace-start-dot';
+const START_HINT_CLASS = 'activity-trace-start-hint';
+const START_PULSE_CLASS = 'activity-trace-start-pulse';
+const INK_CLASS = 'activity-trace-ink';
+const WRONG_STATE_MS = 1000;
 
 let nextInstanceId = 1;
 
@@ -116,7 +122,7 @@ function renderGuide(document, form, { mini = false, prefix = '' } = {}) {
       marker.setAttribute('orient', 'auto');
       const arrow = createSvg(document, 'path');
       arrow.setAttribute('d', 'M 0 0 L 10 5 L 0 10 Z');
-      arrow.setAttribute('fill', '#ff7a6b');
+      arrow.setAttribute('fill', '#9b8cff');
       marker.append(arrow);
       defs.append(marker);
     }
@@ -142,7 +148,7 @@ function renderGuide(document, form, { mini = false, prefix = '' } = {}) {
   dot.setAttribute('r', mini ? '5' : '4');
   svg.append(dot);
 
-  return { svg, box };
+  return { svg, box, dot };
 }
 
 function picture(document, src, className) {
@@ -250,6 +256,37 @@ export function surfacePoint(svg, box, event) {
   return throughBoundingRect(svg, box, clientX, clientY);
 }
 
+function cssPixelsPerUnit(svg) {
+  if (!svg || typeof svg.getScreenCTM !== 'function') {
+    return null;
+  }
+  let matrix = null;
+  try {
+    matrix = svg.getScreenCTM();
+  } catch {
+    return null;
+  }
+  if (!matrix) {
+    return null;
+  }
+  const scaleX = Math.hypot(matrix.a, matrix.b);
+  const scaleY = Math.hypot(matrix.c, matrix.d);
+  const scales = [scaleX, scaleY].filter(
+    (value) => Number.isFinite(value) && value > 0,
+  );
+  if (scales.length === 0) {
+    return null;
+  }
+  return Math.min(...scales);
+}
+
+function pointDistance(a, b) {
+  if (!a || !b) {
+    return Infinity;
+  }
+  return Math.hypot(a.x - b.x, a.y - b.y);
+}
+
 export function mount(container, { lesson, audio, onDone } = {}) {
   if (!container || typeof container.append !== 'function') {
     return noopView();
@@ -271,6 +308,10 @@ export function mount(container, { lesson, audio, onDone } = {}) {
   let drawingPointer = null;
   let surface = null;
   let surfaceBox = viewBoxFor(game.getActiveForm());
+  let startDot = null;
+  let ink = null;
+  let wrongTimer = null;
+  let currentPxPerUnit = null;
 
   const root = document.createElement('div');
   root.className = ROOT_CLASS;
@@ -391,29 +432,131 @@ export function mount(container, { lesson, audio, onDone } = {}) {
     }
   }
 
+  function clearInk() {
+    if (ink && ink.element && typeof ink.element.remove === 'function') {
+      ink.element.remove();
+    }
+    ink = null;
+  }
+
+  function startInk(point) {
+    clearInk();
+    if (!surface) {
+      return;
+    }
+    const polyline = createSvg(document, 'polyline');
+    polyline.setAttribute('class', INK_CLASS);
+    polyline.setAttribute('points', `${point.x},${point.y}`);
+    surface.append(polyline);
+    ink = { element: polyline, points: [{ x: point.x, y: point.y }] };
+  }
+
+  function appendInk(point) {
+    if (!ink) {
+      return;
+    }
+    ink.points.push({ x: point.x, y: point.y });
+    ink.element.setAttribute(
+      'points',
+      ink.points.map((value) => `${value.x},${value.y}`).join(' '),
+    );
+  }
+
+  function setStartHint(show) {
+    if (startDot && typeof startDot.classList.toggle === 'function') {
+      startDot.classList.toggle(START_HINT_CLASS, Boolean(show));
+    }
+  }
+
+  function setStartPulse(show) {
+    if (startDot && typeof startDot.classList.toggle === 'function') {
+      startDot.classList.toggle(START_PULSE_CLASS, Boolean(show));
+    }
+  }
+
+  function setGuideTint(show) {
+    if (!root || typeof root.querySelectorAll !== 'function') {
+      return;
+    }
+    // Tint every letter outline, including the small form previews, so the
+    // first .activity-trace-guide in the page always shows the gentle colour.
+    for (const guide of root.querySelectorAll(`.${GUIDE_CLASS}`)) {
+      if (guide.classList && typeof guide.classList.toggle === 'function') {
+        guide.classList.toggle(GUIDE_TINT_CLASS, Boolean(show));
+      }
+    }
+  }
+
+  function clearWrongTimer() {
+    if (wrongTimer !== null) {
+      clearTimeout(wrongTimer);
+      wrongTimer = null;
+    }
+  }
+
+  function clearWrongState() {
+    clearWrongTimer();
+    setStartPulse(false);
+    setGuideTint(false);
+    delete root.dataset.feedback;
+    if (surface) {
+      surface.classList.remove('wrong');
+    }
+  }
+
+  function scheduleWrongClear() {
+    clearWrongTimer();
+    wrongTimer = setTimeout(() => {
+      wrongTimer = null;
+      clearInk();
+      setStartPulse(false);
+      setGuideTint(false);
+      delete root.dataset.feedback;
+      if (surface) {
+        surface.classList.remove('wrong');
+      }
+    }, WRONG_STATE_MS);
+  }
+
   function handleResult(result) {
     if (!result) {
+      clearInk();
       return;
     }
     if (result.status === 'wrong') {
       root.dataset.feedback = 'wrong';
+      if (surface) {
+        surface.classList.add('wrong');
+      }
+      setStartPulse(true);
+      setGuideTint(true);
+      if (Array.isArray(result.reasons) && result.reasons.includes('start-too-far')) {
+        setStartHint(true);
+      }
       speak(TRACE_WRONG_FEEDBACK);
+      scheduleWrongClear();
       return;
     }
     if (result.status === 'form-complete') {
-      delete root.dataset.feedback;
+      clearWrongState();
+      clearInk();
+      setStartHint(false);
       speak(TRACE_PRAISE);
       renderActiveForm();
       syncForms();
       return;
     }
     if (result.status === 'complete') {
-      delete root.dataset.feedback;
+      clearWrongState();
+      clearInk();
+      setStartHint(false);
       root.dataset.done = 'true';
       speak(TRACE_PRAISE);
       syncForms();
       finish();
+      return;
     }
+    clearInk();
   }
 
   function onPointerDown(event) {
@@ -440,9 +583,18 @@ export function mount(container, { lesson, audio, onDone } = {}) {
     if (!point) {
       return;
     }
-    if (game.start(point, { pointerId })) {
+    const pxPerUnit = cssPixelsPerUnit(surface);
+    currentPxPerUnit = pxPerUnit;
+    clearWrongState();
+    clearInk();
+    const form = game.getActiveForm();
+    const startTolerance = resolveTraceTolerances({ pxPerUnit }).start;
+    setStartHint(
+      Boolean(form && pointDistance(point, form.start) > startTolerance),
+    );
+    if (game.start(point, { pointerId, pxPerUnit })) {
       drawingPointer = pointerId;
-      delete root.dataset.feedback;
+      startInk(point);
       capture(pointerId);
       surface.classList.add('drawing');
     }
@@ -461,6 +613,7 @@ export function mount(container, { lesson, audio, onDone } = {}) {
     if (!point) {
       return;
     }
+    appendInk(point);
     game.move(point, { pointerId });
   }
 
@@ -473,7 +626,10 @@ export function mount(container, { lesson, audio, onDone } = {}) {
       return;
     }
     prevent(event);
-    const result = game.end({ pointerId });
+    const result = game.end({
+      pointerId,
+      pxPerUnit: currentPxPerUnit,
+    });
     stopDrawing();
     handleResult(result);
   }
@@ -489,6 +645,10 @@ export function mount(container, { lesson, audio, onDone } = {}) {
     prevent(event);
     game.cancel({ pointerId });
     stopDrawing();
+    clearInk();
+    setStartHint(false);
+    setStartPulse(false);
+    setGuideTint(false);
   }
 
   function syncForms() {
@@ -508,9 +668,11 @@ export function mount(container, { lesson, audio, onDone } = {}) {
     if (!form) {
       return;
     }
-    const { svg, box } = renderGuide(document, form, {
+    const { svg, box, dot } = renderGuide(document, form, {
       prefix: `${instanceId}-${form.index}`,
     });
+    ink = null;
+    startDot = dot;
     svg.classList.add(SURFACE_CLASS);
     svg.dataset.formName = form.name;
     svg.setAttribute('aria-label', 'تتبع الحرف');
@@ -533,6 +695,8 @@ export function mount(container, { lesson, audio, onDone } = {}) {
       return;
     }
     destroyed = true;
+    clearWrongTimer();
+    clearInk();
     stopDrawing();
     game.destroy();
     if (!doneCalled) {

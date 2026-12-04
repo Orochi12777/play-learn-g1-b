@@ -1,11 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mount as mountVowels } from '../docs/js/activity-vowels-madd.js';
 import { createVowelsMaddGame } from '../docs/js/activity-vowels-madd-logic.js';
-import { REDO_PHRASE } from '../docs/js/lesson-flow.js';
+import { createLessonFlow, REDO_PHRASE } from '../docs/js/lesson-flow.js';
+import { createQuizEngine } from '../docs/js/quiz-engine.js';
+import { validateLesson } from '../docs/js/lesson-schema.js';
 import { choiceSpeech, tileSpeech } from '../docs/js/spoken-form.js';
 import { FakeDocument, createFakeDom } from './support/fake-dom.mjs';
 
@@ -40,6 +42,47 @@ function makeRecordingAudio() {
       return Promise.resolve({ status: 'done' });
     },
   };
+}
+
+function makeInteractiveAudio() {
+  const spoken = [];
+  let pending = null;
+  const audio = {
+    spoken,
+    cancelled: 0,
+    cancel() {
+      audio.cancelled += 1;
+      if (pending) {
+        const item = pending;
+        pending = null;
+        item.finish('cancelled');
+      }
+    },
+    speak(input) {
+      const entry = {
+        text: input,
+        status: 'playing',
+        ended: false,
+        startedAfterAllEnded: spoken.every((item) => item.ended),
+      };
+      spoken.push(entry);
+      return new Promise((resolve) => {
+        entry.finish = (status = 'done') => {
+          if (entry.ended) {
+            return;
+          }
+          entry.ended = true;
+          entry.status = status;
+          if (pending === entry) {
+            pending = null;
+          }
+          resolve({ status });
+        };
+        pending = entry;
+      });
+    },
+  };
+  return audio;
 }
 
 function setGlobal(name, value) {
@@ -351,7 +394,7 @@ async function completeVowels(harness) {
   const rootElement = activityRoot(harness, 'vowels-madd');
   const activity = lesson.activities['vowels-madd'];
   const soundTexts = activity.pairs.flatMap((pair) => [pair.short.text, pair.long.text]);
-  for (let guard = 0; guard < 12 && rootElement.dataset.done !== 'true'; guard += 1) {
+  for (let guard = 0; guard < 20 && rootElement.dataset.done !== 'true'; guard += 1) {
     if (!soundTexts.includes(lastUtteranceText(harness))) {
       await waitFor(
         () => soundTexts.includes(lastUtteranceText(harness)),
@@ -359,6 +402,18 @@ async function completeVowels(harness) {
       );
     }
     const last = lastUtteranceText(harness);
+    const mark = rootElement
+      .querySelectorAll('.activity-vowels-madd-mark')
+      .find((entry) => entry.dataset.text === last);
+    if (mark) {
+      const before = harness.utterances.length;
+      mark.click();
+      await waitFor(
+        () => harness.utterances.length > before,
+        `the next sound after mark ${last}`,
+      );
+      continue;
+    }
     let kind = null;
     for (const pair of activity.pairs) {
       if (pair.short.text === last) {
@@ -397,6 +452,64 @@ function wrongOrder(letters) {
     }
   }
   return order;
+}
+
+function makeReviewFlow() {
+  const audio = makeInteractiveAudio();
+  const entry = {
+    subject: 'ar1',
+    id: 'u1-meem',
+    letter: 'م',
+    picture: 'assets/lessons/u1-meem.svg',
+  };
+  const flow = createLessonFlow({
+    lessons: [entry],
+    audio,
+    taughtLetters: ['م'],
+    loadLesson: async () => lesson,
+  });
+  return { flow, audio, entry };
+}
+
+function playWrongRun(flow) {
+  let guard = 0;
+  while (flow.getState().screen === 'quiz') {
+    const shown = flow.getQuestion();
+    const source = lesson.quiz.questions.find((question) => question.id === shown.id);
+    assert.ok(source, `unknown question ${shown.id}`);
+    if (shown.choices) {
+      const correct = source.choices.find((choice) => choice.correct);
+      const index = shown.choices.findIndex((choice) =>
+        correct.letter !== undefined
+          ? choice.letter !== correct.letter
+          : choice.picture !== correct.picture,
+      );
+      assert.notEqual(index, -1, `no wrong choice for ${shown.id}`);
+      flow.answer({
+        questionId: shown.id,
+        attempt: shown.attempt,
+        choice: index,
+      });
+    } else {
+      flow.answer({
+        questionId: shown.id,
+        attempt: shown.attempt,
+        order: wrongOrder(source.letters),
+      });
+    }
+    guard += 1;
+    assert.ok(guard <= lesson.quiz.questions.length + 1, 'the wrong run did not end');
+  }
+  assert.equal(flow.getState().screen, 'review');
+}
+
+async function openReviewFlow() {
+  const harness = makeReviewFlow();
+  const opened = await harness.flow.openLesson(harness.entry);
+  assert.equal(opened.quizAvailable, true);
+  assert.equal(harness.flow.startQuiz(), true);
+  playWrongRun(harness.flow);
+  return harness;
 }
 
 function tileWithLetter(harness, letter) {
@@ -519,7 +632,36 @@ async function driveWholeLesson({ clickReview = true } = {}) {
   return harness;
 }
 
-test('the vowels activity speaks the sound, never its audio key', () => {
+async function reachQuiz() {
+  const harness = await setupApp();
+  const nextButton = harness.document
+    .getElementById('next-lesson')
+    .querySelector('button');
+  assert.ok(nextButton, 'the first lesson button was not rendered');
+  nextButton.click();
+  await waitFor(() => activityRoot(harness, 'listen-pick'), 'listen-pick mounted');
+
+  await completeListenPick(harness);
+  await clickNext(harness, 'trace');
+  await completeTrace(harness);
+  await clickNext(harness, 'build-word');
+  await completeBuildWord(harness);
+  await clickNext(harness, 'vowels-madd');
+  await completeVowels(harness);
+
+  const quizButton = harness.document
+    .getElementById('lesson-actions')
+    .querySelector('#quiz-button');
+  assert.ok(quizButton, 'the quiz button was not shown');
+  quizButton.click();
+  await waitFor(
+    () => harness.document.getElementById('quiz-choices').children.length > 0,
+    'quiz choices',
+  );
+  return harness;
+}
+
+test('the vowels activity speaks the sound, never its audio key', async () => {
   const activity = lesson.activities['vowels-madd'];
   const keys = activity.pairs.flatMap((pair) => [pair.short.audio, pair.long.audio]);
   const texts = activity.pairs.flatMap((pair) => [pair.short.text, pair.long.text]);
@@ -535,10 +677,35 @@ test('the vowels activity speaks the sound, never its audio key', () => {
       audio,
       random: mulberry32(seed),
     });
+    const rootElement = container.querySelector('.activity-vowels-madd');
 
-    assert.deepEqual(audio.spoken, [expected.text], `seed ${seed}`);
     assert.ok(texts.includes(audio.spoken[0]), `seed ${seed} did not speak a sound text`);
     assert.equal(keys.includes(audio.spoken[0]), false, `seed ${seed} spoke an audio key`);
+
+    let guard = 0;
+    while (rootElement.querySelector('.activity-vowels-madd-marks')) {
+      assert.ok(guard < 20, `seed ${seed} part one did not finish`);
+      guard += 1;
+      const current = audio.spoken.at(-1);
+      const button = rootElement
+        .querySelectorAll('.activity-vowels-madd-mark')
+        .find((entry) => entry.dataset.text === current);
+      assert.ok(button, `seed ${seed} has no written mark for ${current}`);
+      const before = audio.spoken.length;
+      button.click();
+      await waitFor(
+        () => audio.spoken.length > before,
+        `seed ${seed} the sound after ${current}`,
+      );
+    }
+
+    assert.equal(audio.spoken.at(-1), expected.text, `seed ${seed}`);
+    assert.ok(texts.includes(audio.spoken.at(-1)), `seed ${seed} did not speak a sound text`);
+    assert.equal(
+      keys.includes(audio.spoken.at(-1)),
+      false,
+      `seed ${seed} spoke an audio key`,
+    );
     view.destroy();
   }
 });
@@ -610,10 +777,10 @@ test('the review speaks an ordering answer as the whole word', async () => {
 test('the redo phrase is not cut off by the first question', async () => {
   const harness = await driveWholeLesson({ clickReview: false });
   await waitFor(
-    () => {
-      const last = harness.utterances[harness.utterances.length - 1];
-      return last && last.text === REDO_PHRASE && last.ended;
-    },
+    () =>
+      harness.utterances.some(
+        (entry) => entry.text === REDO_PHRASE && entry.ended,
+      ),
     'the review phrase to finish',
   );
 
@@ -635,5 +802,213 @@ test('the redo phrase is not cut off by the first question', async () => {
     question.allPreviousEnded,
     true,
     'the first question was spoken before the redo phrase finished',
+  );
+});
+
+test('the review speaks each right answer after the encouragement', async () => {
+  const { flow, audio } = await openReviewFlow();
+  assert.equal(audio.spoken.length, 1);
+  assert.equal(audio.spoken[0].text, REDO_PHRASE);
+  await flush();
+  assert.equal(
+    audio.spoken.length,
+    1,
+    'a review answer was spoken before the encouragement finished',
+  );
+
+  const expected = flow
+    .getReview()
+    .map((item) => item.speech)
+    .filter((speech) => typeof speech === 'string' && speech.length > 0);
+  assert.ok(expected.length > 0, 'the review has no right answer to speak');
+
+  audio.spoken[0].finish();
+  for (let index = 0; index < expected.length; index += 1) {
+    await waitFor(
+      () => audio.spoken.length >= index + 2,
+      `review answer ${index + 1}`,
+    );
+    const entry = audio.spoken[index + 1];
+    assert.equal(entry.text, expected[index], `review answer ${index + 1} text`);
+    assert.equal(
+      entry.startedAfterAllEnded,
+      true,
+      `review answer ${index + 1} started before the previous sound finished`,
+    );
+    entry.finish();
+  }
+
+  await flush();
+  assert.equal(
+    audio.spoken.length,
+    expected.length + 1,
+    'the review spoke more than its right answers',
+  );
+  assert.equal(
+    audio.spoken.every((entry) => entry.ended),
+    true,
+    'a review answer was left unfinished',
+  );
+});
+
+test('leaving the review stops its spoken answers', async () => {
+  {
+    const { flow, audio } = await openReviewFlow();
+    audio.spoken[0].finish();
+    await waitFor(() => audio.spoken.length >= 2, 'the first review answer');
+    const before = audio.spoken.length;
+    const current = audio.spoken[before - 1];
+    flow.goHome();
+    assert.equal(current.ended, true, 'home left the answer playing');
+    assert.equal(current.status, 'cancelled', 'home did not stop the answer');
+    await flush();
+    await flush();
+    assert.equal(
+      audio.spoken.length,
+      before,
+      'home kept speaking the rest of the review answers',
+    );
+  }
+
+  {
+    const { flow, audio } = await openReviewFlow();
+    audio.spoken[0].finish();
+    await waitFor(() => audio.spoken.length >= 2, 'the first review answer');
+    const before = audio.spoken.length;
+    const expected = flow
+      .getReview()
+      .map((item) => item.speech)
+      .filter((speech) => typeof speech === 'string' && speech.length > 0);
+    assert.equal(flow.startAttempt(), true);
+    await flush();
+    await flush();
+    const added = audio.spoken.slice(before);
+    assert.equal(added.length, 1, 'redo kept speaking the old review answers');
+    assert.equal(added[0].text, REDO_PHRASE);
+    assert.equal(
+      added.some((entry) => expected.includes(entry.text)),
+      false,
+      'an old review answer was spoken after redo',
+    );
+    added[0].finish();
+  }
+});
+
+test('the letter-order question speaks its word without showing it', async () => {
+  const harness = await reachQuiz();
+  const orderQuestion = lesson.quiz.questions.find(
+    (question) => question.type === 'order-letters',
+  );
+  assert.ok(orderQuestion, 'the lesson has no ordering question');
+  const orderIndex = lesson.quiz.questions.indexOf(orderQuestion);
+
+  for (let index = 0; index < orderIndex; index += 1) {
+    const choices = harness.document
+      .getElementById('quiz-choices')
+      .querySelectorAll('.quiz-choice');
+    assert.ok(choices.length > 0, `no choices before question ${index}`);
+    const before = harness.utterances.length;
+    choices[0].click();
+    await waitFor(
+      () => harness.utterances.length > before,
+      `speech after question ${index}`,
+    );
+    if (index === orderIndex - 1) {
+      const last = harness.utterances[harness.utterances.length - 1];
+      assert.equal(
+        last.text,
+        orderQuestion.word.text,
+        'the ordering question did not speak its word',
+      );
+    }
+  }
+
+  const quizScreen = harness.document.getElementById('quiz-screen');
+  assert.equal(
+    quizScreen.textContent.includes(orderQuestion.word.text),
+    false,
+    'the ordering question showed its word on screen',
+  );
+  assert.equal(
+    harness.document
+      .getElementById('quiz-picture')
+      .querySelectorAll('.quiz-word').length,
+    0,
+    'the ordering question rendered a word label',
+  );
+});
+
+test('a tapped picture choice speaks its own word', () => {
+  const engine = createQuizEngine(lesson);
+  const shown = engine.getQuestion();
+  const source = lesson.quiz.questions.find((question) => question.id === shown.id);
+  const picture = 'assets/words/shajara.svg';
+  const choice = shown.choices.find((entry) => entry.picture === picture);
+  assert.ok(choice, 'the tapped picture choice was not presented');
+  const sourceChoice = source.choices.find((entry) => entry.picture === picture);
+  assert.ok(sourceChoice, 'the tapped picture choice has no lesson data');
+
+  assert.equal(typeof sourceChoice.text, 'string');
+  assert.equal(choiceSpeech(shown, choice), sourceChoice.text);
+  assert.notEqual(choiceSpeech(shown, choice), source.prompt.text);
+});
+
+test('every picture choice in a lesson quiz has its vowelled word', () => {
+  const expected = new Map([
+    ['assets/words/qamar.svg', 'قَمَر'],
+    ['assets/words/shajara.svg', 'شَجَرَة'],
+    ['assets/words/warda.svg', 'وَرْدَة'],
+    ['assets/words/samaka.svg', 'سَمَكَة'],
+    ['assets/words/kura.svg', 'كُرَة'],
+    ['assets/words/bayt.svg', 'بَيْت'],
+  ]);
+  let pictureChoices = 0;
+  for (const question of lesson.quiz.questions) {
+    if (!Array.isArray(question.choices)) {
+      continue;
+    }
+    for (const choice of question.choices) {
+      if (typeof choice.picture !== 'string') {
+        continue;
+      }
+      pictureChoices += 1;
+      assert.equal(
+        typeof choice.text,
+        'string',
+        `${question.id} ${choice.picture} has no spoken word`,
+      );
+      assert.match(
+        choice.text,
+        /[\u064b-\u0652\u0670]/,
+        `${question.id} ${choice.picture} is not vowelled`,
+      );
+      if (expected.has(choice.picture)) {
+        assert.equal(
+          choice.text,
+          expected.get(choice.picture),
+          `${choice.picture} has the wrong spoken word`,
+        );
+      }
+    }
+  }
+  assert.equal(pictureChoices, expected.size, 'unexpected number of picture choices');
+
+  const assetExists = (path) => existsSync(resolve(docs, path));
+  assert.deepEqual(
+    validateLesson(lesson, { taughtLetters: ['م'], assetExists }),
+    [],
+  );
+
+  const missing = JSON.parse(JSON.stringify(lesson));
+  delete missing.quiz.questions[0].choices[0].text;
+  const errors = validateLesson(missing, {
+    taughtLetters: ['م'],
+    assetExists: () => true,
+  });
+  assert.ok(
+    errors.some((error) =>
+      error.includes('lesson.quiz.questions[0].choices[0].text'),
+    ),
+    'a quiz picture choice without its text was accepted',
   );
 });

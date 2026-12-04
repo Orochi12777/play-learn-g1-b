@@ -63,14 +63,14 @@
  *         "type": "listen-pick-picture",
  *         "picture": "assets/lessons/u1-meem.svg",
  *         "prompt": { "kind": "letter", "text": "مَ", "audio": "letters/meem-fatha" },
- *         "choices": [ { "picture": "...", "correct": true }, ... ]
+ *         "choices": [ { "picture": "...", "text": "قَمَر", "correct": true }, ... ]
  *       },
  *       {
  *         "id": "q-match",
  *         "type": "match-word-picture",
  *         "picture": "assets/lessons/u1-meem.svg",
  *         "word": { "text": "مَامَا", "audio": "words/maama" },
- *         "choices": [ { "picture": "...", "correct": true }, ... ]
+ *         "choices": [ { "picture": "...", "text": "سَمَكَة", "correct": true }, ... ]
  *       },
  *       {
  *         "id": "q-pick-letter",
@@ -99,6 +99,9 @@
  * Rules enforced here:
  * - Every activity and every quiz question has a picture.
  * - Every choice question has exactly 3 choices and exactly one correct choice.
+ * - Every picture choice in a quiz has its own fully vowelled text. That text is
+ *   only spoken, never built or read, so it is exempt from the taught-letters
+ *   rule (which still applies to every other word).
  * - Every word has a text, picture, and audio key.
  * - Pictures are safe relative paths inside the site and pass assetExists.
  * - Words used by build-word and order-letters contain only taught letters.
@@ -361,7 +364,7 @@ function validateWordReference(errors, word, path) {
   validateAudioKey(errors, word.audio, `${path}.audio`);
 }
 
-function validateChoices(errors, choices, path, kind, assetExists) {
+function validateChoices(errors, choices, path, kind, assetExists, requirePictureText = false) {
   if (!requireArray(errors, choices, path)) {
     return;
   }
@@ -387,6 +390,9 @@ function validateChoices(errors, choices, path, kind, assetExists) {
     let signature = null;
     if (kind === 'picture') {
       validatePicture(errors, choice.picture, `${choicePath}.picture`, assetExists);
+      if (requirePictureText || choice.text !== undefined) {
+        validateVowelledText(errors, choice.text, `${choicePath}.text`);
+      }
       if (isNonEmptyString(choice.picture)) {
         signature = `picture:${choice.picture}`;
       }
@@ -695,7 +701,14 @@ function validateQuestion(errors, question, path, assetExists, taught, addId) {
     } else {
       validateWordReference(errors, question.word, `${path}.word`);
     }
-    validateChoices(errors, question.choices, `${path}.choices`, kind, assetExists);
+    validateChoices(
+      errors,
+      question.choices,
+      `${path}.choices`,
+      kind,
+      assetExists,
+      kind === 'picture',
+    );
     if (question.type === 'pick-letter-in-word' && Array.isArray(question.choices)) {
       const wordLetters = baseLetters(question.word && question.word.text);
       question.choices.forEach((choice, index) => {

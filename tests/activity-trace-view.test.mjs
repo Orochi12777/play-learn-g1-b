@@ -249,6 +249,36 @@ function traceForm(rootElement, form, options) {
   }
 }
 
+function inkPolyline(rootElement) {
+  return surface(rootElement).querySelector('.activity-trace-ink');
+}
+
+function inkPoints(element) {
+  const value = element.getAttribute('points') || '';
+  return value
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((pair) => {
+      const [x, y] = pair.split(',').map(Number);
+      return { x, y };
+    });
+}
+
+function assertPointsClose(actual, expected) {
+  assert.equal(actual.length, expected.length);
+  for (let index = 0; index < expected.length; index += 1) {
+    assert.ok(
+      Math.abs(actual[index].x - expected[index].x) < 1e-6,
+      `point ${index} x: ${actual[index].x} != ${expected[index].x}`,
+    );
+    assert.ok(
+      Math.abs(actual[index].y - expected[index].y) < 1e-6,
+      `point ${index} y: ${actual[index].y} != ${expected[index].y}`,
+    );
+  }
+}
+
 test('a mounted activity shows the picture, four form pictures, and the tracing guide', () => {
   const activity = makeActivity();
   const { audio, rootElement } = setup({ activity });
@@ -527,4 +557,134 @@ test('the trace modules use only the injected audio module, no network, and no s
     assert.doesNotMatch(source, /localStorage|sessionStorage|indexedDB/);
     assert.doesNotMatch(source, /assets\/star\.svg/);
   }
+});
+
+test("trace: the finger's line is drawn while dragging", () => {
+  const activity = makeActivity();
+  const { rootElement } = setup({ activity });
+  const form = activity.forms.find((entry) => entry.name === 'isolated');
+  const points = pointsForStroke(form.strokes[0]);
+
+  down(surface(rootElement), points[0]);
+  const drawn = [points[0]];
+  for (const point of points.slice(1, 7)) {
+    move(surface(rootElement), point);
+    drawn.push(point);
+  }
+
+  const ink = inkPolyline(rootElement);
+  assert.ok(ink, 'no .activity-trace-ink polyline in the surface while dragging');
+  assert.equal(ink.tagName, 'POLYLINE');
+  assert.ok(ink.classList.contains('activity-trace-ink'));
+  assertPointsClose(inkPoints(ink), drawn);
+});
+
+test('trace: a wrong attempt is visible without sound', async () => {
+  const silentAudio = {
+    cancel() {},
+    speak() {
+      return Promise.resolve({ status: 'silent' });
+    },
+  };
+  const { container } = createFakeDom();
+  const view = mount(container, {
+    lesson: makeLesson(),
+    audio: silentAudio,
+  });
+  const activity = makeActivity();
+  const rootElement = container.querySelector('.activity-trace');
+  const form = activity.forms.find((entry) => entry.name === 'isolated');
+
+  traceStroke(surface(rootElement), form.strokes[0], { reverse: true });
+
+  assert.equal(rootElement.dataset.feedback, 'wrong');
+  assert.ok(surface(rootElement).classList.contains('wrong'));
+  const ink = inkPolyline(rootElement);
+  assert.ok(ink, 'the wrong stroke disappeared immediately');
+  assert.equal(rootElement.textContent, '', 'the wrong state added visible text');
+
+  await new Promise((resolve) => setTimeout(resolve, 1200));
+
+  assert.equal(inkPolyline(rootElement), null, 'the wrong ink never cleared');
+  assert.equal(rootElement.dataset.feedback, undefined);
+  assert.equal(surface(rootElement).classList.contains('wrong'), false);
+  assert.equal(container.childNodes.length, 1);
+  view.destroy();
+});
+
+test('trace: a touch-down far from the start dot shows where to start', () => {
+  const activity = makeActivity();
+  const { rootElement } = setup({ activity });
+  const target = surface(rootElement);
+  const form = activity.forms.find((entry) => entry.name === 'isolated');
+  const dot = target.querySelector('.activity-trace-start-dot');
+
+  assert.equal(dot.classList.contains('activity-trace-start-hint'), false);
+
+  down(target, { x: form.start.x + 70, y: form.start.y + 70 });
+
+  assert.ok(
+    dot.classList.contains('activity-trace-start-hint'),
+    'the start dot did not show the hint on a far touch-down',
+  );
+});
+
+test('trace: every wrong attempt pulses the start dot and tints the letter outline', async () => {
+  const activity = makeActivity();
+  const { rootElement } = setup({ activity });
+  const target = surface(rootElement);
+  const form = activity.forms.find((entry) => entry.name === 'isolated');
+  const points = pointsForStroke(form.strokes[0]);
+  const stop = Math.max(2, Math.floor(points.length / 3));
+
+  down(target, points[0]);
+  for (const point of points.slice(1, stop)) {
+    move(target, point);
+  }
+  up(target, points[stop - 1]);
+
+  assert.equal(rootElement.dataset.feedback, 'wrong');
+  const dot = target.querySelector('.activity-trace-start-dot');
+  assert.ok(
+    dot.classList.contains('activity-trace-start-pulse'),
+    'the start dot did not pulse after a wrong attempt',
+  );
+  for (const guide of guidePaths(rootElement)) {
+    assert.ok(
+      guide.classList.contains('activity-trace-guide-tint'),
+      'the letter outline was not tinted after a wrong attempt',
+    );
+  }
+  assert.ok(
+    rootElement
+      .querySelector('.activity-trace-guide')
+      .classList.contains('activity-trace-guide-tint'),
+    'the first letter outline in the page was not tinted after a wrong attempt',
+  );
+  assert.ok(inkPolyline(rootElement), 'the wrong ink was not kept visible');
+
+  await new Promise((resolve) => setTimeout(resolve, 1200));
+
+  assert.equal(
+    dot.classList.contains('activity-trace-start-pulse'),
+    false,
+    'the start dot kept pulsing after the wrong state ended',
+  );
+  for (const guide of guidePaths(rootElement)) {
+    assert.equal(
+      guide.classList.contains('activity-trace-guide-tint'),
+      false,
+      'the letter outline kept its tint after the wrong state ended',
+    );
+  }
+  assert.equal(
+    rootElement
+      .querySelector('.activity-trace-guide')
+      .classList.contains('activity-trace-guide-tint'),
+    false,
+    'the first letter outline kept its tint after the wrong state ended',
+  );
+  assert.equal(inkPolyline(rootElement), null, 'the wrong ink never cleared');
+  assert.equal(rootElement.dataset.feedback, undefined);
+  assert.equal(target.classList.contains('wrong'), false);
 });

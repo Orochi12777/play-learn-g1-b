@@ -35,6 +35,9 @@ export function choiceSpeech(question, choice) {
   if (choice && typeof choice.letter === 'string') {
     return spokenLetter(choice.letter);
   }
+  if (choice && typeof choice.text === 'string') {
+    return spokenLetter(choice.text);
+  }
   if (question && question.prompt && typeof question.prompt.text === 'string') {
     return question.prompt.text;
   }

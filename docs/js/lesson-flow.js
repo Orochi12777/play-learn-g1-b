@@ -80,6 +80,7 @@ export function createLessonFlow({
   let engine = null;
   let reward = null;
   let redoSpeech = null;
+  let reviewSpeechToken = 0;
 
   function speak(input) {
     if (!audio) {
@@ -160,9 +161,6 @@ export function createLessonFlow({
       }
     }
 
-    if (typeof lesson.sound === 'string' && lesson.sound.trim()) {
-      speak(lesson.sound);
-    }
     return { screen, quizAvailable: engine !== null };
   }
 
@@ -222,9 +220,34 @@ export function createLessonFlow({
     } else if (result && result.review === true) {
       reward = null;
       screen = 'review';
-      speak(REDO_PHRASE);
+      const phrase = speak(REDO_PHRASE);
+      startReviewSpeech(phrase);
     }
     return result;
+  }
+
+  function startReviewSpeech(phrase) {
+    const token = ++reviewSpeechToken;
+    const items = getReview();
+    return Promise.resolve(phrase)
+      .catch(() => {})
+      .then(async () => {
+        if (!Array.isArray(items)) {
+          return;
+        }
+        for (const item of items) {
+          if (token !== reviewSpeechToken || screen !== 'review') {
+            return;
+          }
+          if (!item.speech) {
+            continue;
+          }
+          try {
+            await speak(item.speech);
+          } catch {
+          }
+        }
+      });
   }
 
   function getReview() {
@@ -248,6 +271,7 @@ export function createLessonFlow({
     if (!item || !item.speech) {
       return false;
     }
+    reviewSpeechToken += 1;
     speak(item.speech);
     return true;
   }
@@ -259,6 +283,7 @@ export function createLessonFlow({
     if (engine.redo() !== true) {
       return false;
     }
+    reviewSpeechToken += 1;
     screen = 'quiz';
     reward = null;
     const phrase = speak(REDO_PHRASE);
@@ -319,6 +344,14 @@ export function createLessonFlow({
   }
 
   function goHome() {
+    const wasReview = screen === 'review';
+    reviewSpeechToken += 1;
+    if (wasReview && audio && typeof audio.cancel === 'function') {
+      try {
+        audio.cancel();
+      } catch {
+      }
+    }
     screen = 'home';
     selected = null;
     selectedKey = null;

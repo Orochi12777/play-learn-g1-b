@@ -3,8 +3,10 @@ export class FakeText {
     this.nodeType = 3;
     this.nodeName = '#text';
     this.tagName = '#text';
-    this.ownerDocument = ownerDocument || null;
-    this.parentNode = null;
+    // Upward links are non-enumerable so util.inspect (and a failing assertion's printout, which ignores custom
+    // inspect) only walks the finite child tree, never back up through the whole document.
+    Object.defineProperty(this, 'ownerDocument', { value: ownerDocument || null, writable: true, enumerable: false, configurable: true });
+    Object.defineProperty(this, 'parentNode', { value: null, writable: true, enumerable: false, configurable: true });
     this.data = text === null || text === undefined ? '' : String(text);
   }
 
@@ -59,13 +61,25 @@ export function matches(node, selector) {
 }
 
 export class FakeElement {
+  // A failing assertion makes node print its actual value with util.inspect. A fake element links to the whole fake
+  // document (parentNode, childNodes, ownerDocument ...) and inspect detects cycles only along the current path, so
+  // printing ONE element of a mounted activity grows to megabytes; on 2026-12-04 one failing view assertion used more
+  // than 15 GB and the kernel killed the build line. Print a short tag instead.
+  [Symbol.for('nodejs.util.inspect.custom')]() {
+    const cls = this.className ? ` class="${this.className}"` : '';
+    const id = this.id ? ` id="${this.id}"` : '';
+    return `<${this.tagName.toLowerCase()}${id}${cls}> (${this.childNodes.length} children)`;
+  }
+
   constructor(tagName, ownerDocument) {
     this.nodeType = 1;
     this.tagName = String(tagName).toUpperCase();
     this.nodeName = this.tagName;
-    this.ownerDocument = ownerDocument || null;
+    // Upward links are non-enumerable so util.inspect (and a failing assertion's printout, which ignores custom
+    // inspect) only walks the finite child tree, never back up through the whole document.
+    Object.defineProperty(this, 'ownerDocument', { value: ownerDocument || null, writable: true, enumerable: false, configurable: true });
+    Object.defineProperty(this, 'parentNode', { value: null, writable: true, enumerable: false, configurable: true });
     this.childNodes = [];
-    this.parentNode = null;
     this.attributes = new Map();
     this.listeners = new Map();
     this.dataset = Object.create(null);
@@ -302,6 +316,10 @@ export class FakeElement {
 }
 
 export class FakeDocument {
+  [Symbol.for('nodejs.util.inspect.custom')]() {
+    return '<fake document>';
+  }
+
   constructor() {
     this.readyState = 'complete';
     this.activeElement = null;

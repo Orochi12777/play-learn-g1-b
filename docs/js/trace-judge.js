@@ -10,6 +10,9 @@ const TOO_FAST_MS = 0;
 const TOO_SLOW_MS = Infinity;
 const MAX_PATH_LENGTH = 100000;
 const MAX_COVERAGE_SAMPLES = 20000;
+const START_PX_FLOOR = 40;
+const OFF_PATH_PX_FLOOR = 24;
+const END_PX_FLOOR = 32;
 
 export const TRACE_FORM_NAMES = Object.freeze([
   'isolated',
@@ -39,6 +42,34 @@ function isPlainObject(value) {
 
 function isFinitePoint(value) {
   return isPlainObject(value) && Number.isFinite(value.x) && Number.isFinite(value.y);
+}
+
+function readPxPerUnit(options) {
+  if (!isPlainObject(options)) {
+    return null;
+  }
+  const value = options.pxPerUnit;
+  return Number.isFinite(value) && value > 0 ? value : null;
+}
+
+function flooredTolerance(base, floorPx, pxPerUnit) {
+  if (pxPerUnit === null) {
+    return base;
+  }
+  return Math.max(base, floorPx / pxPerUnit);
+}
+
+export function resolveTraceTolerances(options = {}) {
+  const pxPerUnit = readPxPerUnit(options);
+  return {
+    start: flooredTolerance(START_TOLERANCE, START_PX_FLOOR, pxPerUnit),
+    offPath: flooredTolerance(
+      OFF_PATH_TOLERANCE,
+      OFF_PATH_PX_FLOOR,
+      pxPerUnit,
+    ),
+    end: flooredTolerance(END_TOLERANCE, END_PX_FLOOR, pxPerUnit),
+  };
 }
 
 function distance(a, b) {
@@ -609,19 +640,23 @@ function durationOf(points, options) {
   return duration >= 0 ? duration : null;
 }
 
-function firstCoverageIndexes(attempt, samples) {
+function firstCoverageIndexes(
+  attempt,
+  samples,
+  offPathTolerance = OFF_PATH_TOLERANCE,
+) {
   const indexes = [];
   for (const sample of samples) {
     let found = null;
     if (attempt.length === 1) {
-      if (distance(sample, attempt[0]) <= OFF_PATH_TOLERANCE) {
+      if (distance(sample, attempt[0]) <= offPathTolerance) {
         found = 0;
       }
     } else {
       for (let index = 1; index < attempt.length; index += 1) {
         if (
           distanceToSegment(sample, attempt[index - 1], attempt[index]) <=
-          OFF_PATH_TOLERANCE
+          offPathTolerance
         ) {
           found = index;
           break;
@@ -633,7 +668,12 @@ function firstCoverageIndexes(attempt, samples) {
   return indexes;
 }
 
-function projectionCandidates(point, points, totalLength) {
+function projectionCandidates(
+  point,
+  points,
+  totalLength,
+  offPathTolerance = OFF_PATH_TOLERANCE,
+) {
   if (!Array.isArray(points) || points.length === 0) {
     return [{ distance: Infinity, u: 0 }];
   }
@@ -656,7 +696,7 @@ function projectionCandidates(point, points, totalLength) {
     }
     const projected = { x: a.x + t * dx, y: a.y + t * dy };
     const candidateDistance = distance(point, projected);
-    if (candidateDistance <= OFF_PATH_TOLERANCE) {
+    if (candidateDistance <= offPathTolerance) {
       const u =
         totalLength === 0 ? 0 : (along + segmentLength * t) / totalLength;
       let duplicate = null;
@@ -681,9 +721,18 @@ function projectionCandidates(point, points, totalLength) {
   return candidates;
 }
 
-function orderedWrongDirection(attempt, ideal) {
+function orderedWrongDirection(
+  attempt,
+  ideal,
+  offPathTolerance = OFF_PATH_TOLERANCE,
+) {
   const candidates = attempt.map((point) =>
-    projectionCandidates(point, ideal.points, ideal.length),
+    projectionCandidates(
+      point,
+      ideal.points,
+      ideal.length,
+      offPathTolerance,
+    ),
   );
   const parents = [];
   let costs = candidates[0].map(() => 0);
@@ -732,6 +781,20 @@ function orderedWrongDirection(attempt, ideal) {
   return chosen[chosen.length - 1] - chosen[0] < MIN_FORWARD_PROGRESS;
 }
 
+function startZoneAttempt(attempt, target) {
+  const points = [
+    {
+      x: target.x,
+      y: target.y,
+      t: Number.isFinite(attempt[0].t) ? attempt[0].t : null,
+    },
+  ];
+  for (let index = 1; index < attempt.length; index += 1) {
+    points.push(attempt[index]);
+  }
+  return points;
+}
+
 function judgeStroke(attempt, ideal, options = {}) {
   const reasons = [];
   if (!Array.isArray(attempt) || attempt.length === 0) {
@@ -741,7 +804,16 @@ function judgeStroke(attempt, ideal, options = {}) {
     return ['invalid-point'];
   }
 
-  const drawnLength = polylineLength(attempt);
+  const tolerances = resolveTraceTolerances(options);
+  const target = options.start || ideal.points[0];
+  let points = attempt;
+  if (options.checkStart) {
+    if (distance(attempt[0], target) <= tolerances.start) {
+      points = startZoneAttempt(attempt, target);
+    }
+  }
+
+  const drawnLength = polylineLength(points);
   if (
     ideal.length > DOT_MAX_LENGTH &&
     drawnLength < ideal.length * MIN_LENGTH_RATIO
@@ -751,7 +823,11 @@ function judgeStroke(attempt, ideal, options = {}) {
 
   if (!reasons.includes('too-short') && ideal.length > DOT_MAX_LENGTH) {
     if (ideal.closed) {
-      const indexes = firstCoverageIndexes(attempt, ideal.samples);
+      const indexes = firstCoverageIndexes(
+        points,
+        ideal.samples,
+        tolerances.offPath,
+      );
       let forward = 0;
       let backward = 0;
       for (let index = 1; index < indexes.length; index += 1) {
@@ -769,28 +845,27 @@ function judgeStroke(attempt, ideal, options = {}) {
       if (backward > forward) {
         reasons.push('wrong-direction');
       }
-    } else if (orderedWrongDirection(attempt, ideal)) {
+    } else if (orderedWrongDirection(points, ideal, tolerances.offPath)) {
       reasons.push('wrong-direction');
     }
   }
 
   if (options.checkStart) {
-    const target = options.start || ideal.points[0];
-    if (distance(attempt[0], target) > START_TOLERANCE) {
+    if (distance(attempt[0], target) > tolerances.start) {
       reasons.push('start-too-far');
     }
   }
 
   if (
     distance(attempt[attempt.length - 1], ideal.points[ideal.points.length - 1]) >
-    END_TOLERANCE
+    tolerances.end
   ) {
     reasons.push('end-too-far');
   }
 
   let offPath = false;
-  for (const point of attempt) {
-    if (distanceToPolyline(point, ideal.points) > OFF_PATH_TOLERANCE) {
+  for (const point of points) {
+    if (distanceToPolyline(point, ideal.points) > tolerances.offPath) {
       offPath = true;
       break;
     }
@@ -801,7 +876,7 @@ function judgeStroke(attempt, ideal, options = {}) {
 
   let missingCoverage = false;
   for (const sample of ideal.samples) {
-    if (distanceToPolyline(sample, attempt) > OFF_PATH_TOLERANCE) {
+    if (distanceToPolyline(sample, points) > tolerances.offPath) {
       missingCoverage = true;
       break;
     }
@@ -918,6 +993,7 @@ export function judgeTrace(form, attempt, options = {}) {
           checkStart: index === 0,
           start: normalizedForm.start,
           durationMs: strokes[index].durationMs,
+          pxPerUnit: readPxPerUnit(options),
         },
       );
       for (const reason of strokeReasons) {
@@ -955,6 +1031,8 @@ export function judgeTrace(form, attempt, options = {}) {
 
 export function createTraceSession(form, options = {}) {
   const normalized = normalizeForm(form);
+  const basePxPerUnit = readPxPerUnit(options);
+  let strokePxPerUnit = basePxPerUnit;
   let status = normalized ? 'ready' : 'invalid';
   let completed = 0;
   let current = null;
@@ -1005,6 +1083,9 @@ export function createTraceSession(form, options = {}) {
         return false;
       }
       const time = readTime(startOptions, read);
+      const startPxPerUnit = readPxPerUnit(startOptions);
+      strokePxPerUnit =
+        startPxPerUnit === null ? basePxPerUnit : startPxPerUnit;
       current = {
         pointerId: readPointer(startOptions),
         points: [{ x: read.x, y: read.y, t: time }],
@@ -1049,10 +1130,13 @@ export function createTraceSession(form, options = {}) {
         return false;
       }
       const ideal = normalized.strokes[completed];
+      const endPxPerUnit = readPxPerUnit(endOptions);
       const strokeReasons = judgeStroke(current.points, ideal, {
         checkStart: completed === 0,
         start: normalized.start,
         durationMs: durationOf(current.points, endOptions),
+        pxPerUnit:
+          endPxPerUnit === null ? strokePxPerUnit : endPxPerUnit,
       });
       current = null;
       if (strokeReasons.length > 0) {

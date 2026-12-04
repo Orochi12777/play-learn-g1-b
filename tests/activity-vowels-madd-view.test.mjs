@@ -101,7 +101,57 @@ function spoken(audio) {
     .map((event) => event.input);
 }
 
-test('a mounted activity shows two picture-only bars and speaks the chosen sound', () => {
+function markButtons(rootElement) {
+  return rootElement.querySelectorAll('.activity-vowels-madd-mark');
+}
+
+function markByText(rootElement, text) {
+  return markButtons(rootElement).find((button) => button.dataset.text === text);
+}
+
+function waitFor(predicate, label, timeout = 2000) {
+  return new Promise((resolveWait, rejectWait) => {
+    const started = Date.now();
+    const tick = () => {
+      if (predicate()) {
+        resolveWait();
+        return;
+      }
+      if (Date.now() - started > timeout) {
+        rejectWait(new Error(`timed out waiting for ${label}`));
+        return;
+      }
+      setTimeout(tick, 2);
+    };
+    tick();
+  });
+}
+
+async function completeMarks(rootElement, audio) {
+  let guard = 0;
+  while (rootElement.querySelector('.activity-vowels-madd-marks')) {
+    assert.ok(guard < 20, 'part one did not finish');
+    guard += 1;
+    const current = spoken(audio).at(-1);
+    const button = markByText(rootElement, current);
+    assert.ok(button, `no written mark for the heard sound ${current}`);
+    const before = spoken(audio).length;
+    button.click();
+    if (rootElement.querySelector('.activity-vowels-madd-marks')) {
+      await waitFor(() => spoken(audio).length > before, 'the next mark sound');
+    } else {
+      await waitFor(
+        () =>
+          rootElement.querySelector('.activity-vowels-madd-bars') &&
+          spoken(audio).length > before,
+        'part two to be spoken',
+      );
+    }
+  }
+  assert.ok(rootElement.querySelector('.activity-vowels-madd-bars'));
+}
+
+test('a mounted activity asks its marks, then shows two bars and speaks the chosen sound', async () => {
   const activity = makeActivity();
   const expected = expectedCurrent(activity, 3);
   const { audio, rootElement } = setup({ activity, random: mulberry32(3) });
@@ -110,6 +160,8 @@ test('a mounted activity shows two picture-only bars and speaks the chosen sound
   const picture = rootElement.querySelector('.activity-vowels-madd-picture');
   assert.equal(picture.getAttribute('src'), activity.picture);
 
+  await completeMarks(rootElement, audio);
+
   const buttons = barButtons(rootElement);
   assert.deepEqual(
     buttons.map((button) => button.dataset.kind),
@@ -117,9 +169,14 @@ test('a mounted activity shows two picture-only bars and speaks the chosen sound
   );
   for (const button of buttons) {
     assert.ok(button.classList.contains('touch-target'));
-    assert.equal(button.textContent, '', 'every bar button must be a picture only');
-    assert.equal(button.querySelectorAll('img').length, 0);
+    assert.equal(button.querySelectorAll('img').length, 0, 'every bar is written');
     assert.equal(button.querySelectorAll('.activity-vowels-madd-bar').length, 1);
+    const syllable = button.querySelector('.activity-vowels-madd-syllable');
+    assert.ok(syllable, 'every bar has its written syllable');
+    assert.equal(
+      syllable.textContent,
+      activity.pairs[0][button.dataset.kind].text,
+    );
   }
   assert.ok(
     barWithKind(rootElement, SHORT_KIND)
@@ -132,30 +189,33 @@ test('a mounted activity shows two picture-only bars and speaks the chosen sound
       .classList.contains('activity-vowels-madd-bar-long'),
   );
 
-  assert.deepEqual(spoken(audio), [expected.text]);
-  assert.deepEqual(audio.events.map((event) => event.type), ['cancel', 'speak']);
+  assert.equal(spoken(audio).at(-1), expected.text);
 });
 
-test('the view speaks the sound chosen by the injected random', () => {
+test('the view speaks the sound chosen by the injected random', async () => {
   const activity = makeActivity();
   const kinds = new Set();
   for (let seed = 0; seed < 40; seed += 1) {
     const expected = expectedCurrent(activity, seed);
-    const { audio } = setup({ activity, random: mulberry32(seed) });
-    assert.deepEqual(spoken(audio), [expected.text], `seed ${seed}`);
+    const { audio, rootElement } = setup({ activity, random: mulberry32(seed) });
+    await completeMarks(rootElement, audio);
+    assert.equal(spoken(audio).at(-1), expected.text, `seed ${seed}`);
     kinds.add(expected.target);
   }
   assert.deepEqual([...kinds].sort(), [LONG_KIND, SHORT_KIND]);
 });
 
-test('a wrong bar replays the same sound and never reports done', () => {
+test('a wrong bar replays the same sound and never reports done', async () => {
   const activity = makeActivity();
   const expected = expectedCurrent(activity, 5);
   const { audio, calls, rootElement } = setup({ activity, random: mulberry32(5) });
+  await completeMarks(rootElement, audio);
+  const heardBefore = spoken(audio).filter((value) => value === expected.text).length;
   const wrong = barWithKind(rootElement, opposite(expected.target));
   const before = audio.events.length;
 
   wrong.click();
+  await waitFor(() => audio.events.length > before, 'the repeated sound');
 
   assert.deepEqual(calls, []);
   assert.equal(rootElement.dataset.feedback, 'wrong');
@@ -164,8 +224,8 @@ test('a wrong bar replays the same sound and never reports done', () => {
   assert.equal(spoken(audio).at(-1), expected.text);
   assert.equal(
     spoken(audio).filter((value) => value === expected.text).length,
-    2,
-    'the sound must be heard on mount and again after the wrong pick',
+    heardBefore + 1,
+    'the sound must be repeated after the wrong pick',
   );
   assert.deepEqual(
     audio.events.slice(before).map((event) => event.type),
@@ -173,7 +233,7 @@ test('a wrong bar replays the same sound and never reports done', () => {
   );
 });
 
-test('a right bar moves to the next pair and speaks its sound', () => {
+test('a right bar moves to the next pair and speaks its sound', async () => {
   const activity = makeActivity();
   activity.pairs = makePairs(3);
   const seed = 8;
@@ -181,8 +241,11 @@ test('a right bar moves to the next pair and speaks its sound', () => {
   const current = expectedGame.getCurrent();
   const next = expectedGame.answer(current.target);
   const { audio, calls, rootElement } = setup({ activity, random: mulberry32(seed) });
+  await completeMarks(rootElement, audio);
+  const before = spoken(audio).length;
 
   barWithKind(rootElement, current.target).click();
+  await waitFor(() => spoken(audio).length > before, 'the next pair sound');
 
   assert.deepEqual(calls, []);
   assert.equal(rootElement.dataset.done, undefined);
@@ -195,15 +258,17 @@ test('a right bar moves to the next pair and speaks its sound', () => {
   assert.equal(barButtons(rootElement).length, 2);
 });
 
-test('the last right bar shows a happy picture, praises, and reports done once', () => {
+test('the last right bar shows a happy picture, praises, and reports done once', async () => {
   const activity = makeActivity();
   const expected = expectedCurrent(activity, 11);
   const { audio, calls, rootElement } = setup({ activity, random: mulberry32(11) });
+  await completeMarks(rootElement, audio);
   const correct = barWithKind(rootElement, expected.target);
 
   correct.click();
   correct.click();
   correct.click();
+  await waitFor(() => spoken(audio).at(-1) === PRAISE, 'the praise');
 
   assert.deepEqual(calls, ['done']);
   assert.equal(rootElement.dataset.done, 'true');
@@ -216,14 +281,16 @@ test('the last right bar shows a happy picture, praises, and reports done once',
   assert.equal(rootElement.querySelectorAll('img[src="assets/star.svg"]').length, 0);
 });
 
-test('a single-pair view mounts and completes for either played sound', () => {
+test('a single-pair view mounts and completes for either played sound', async () => {
   const activity = makeActivity();
   const kinds = new Set();
   for (let seed = 0; seed < 40; seed += 1) {
     const expected = expectedCurrent(activity, seed);
-    const { calls, rootElement } = setup({ activity, random: mulberry32(seed) });
+    const { audio, calls, rootElement } = setup({ activity, random: mulberry32(seed) });
     assert.ok(rootElement, `seed ${seed} did not mount`);
+    await completeMarks(rootElement, audio);
     barWithKind(rootElement, expected.target).click();
+    await waitFor(() => calls.length > 0, `seed ${seed} done`);
     assert.deepEqual(calls, ['done'], `seed ${seed}`);
     assert.equal(
       rootElement.querySelector('.activity-vowels-madd-picture').getAttribute('src'),
@@ -247,7 +314,7 @@ test('an empty pair list mounts nothing and speaks nothing', () => {
   assert.doesNotThrow(() => view.destroy());
 });
 
-test('a destroyed view ignores late taps and removes itself without reporting done', () => {
+test('a destroyed view ignores late taps and removes itself without reporting done', async () => {
   const activity = makeActivity();
   activity.pairs = makePairs(3);
   const lesson = makeLesson(activity);
@@ -256,6 +323,7 @@ test('a destroyed view ignores late taps and removes itself without reporting do
     lesson,
     random: mulberry32(13),
   });
+  await completeMarks(rootElement, audio);
   const expectedGame = createVowelsMaddGame(activity, { random: mulberry32(13) });
   const targets = [];
   while (expectedGame.getState().status !== 'done') {
@@ -295,7 +363,11 @@ test('the activity modules speak only through the injected audio module and use 
 
 test('every vowels-madd button has a 64px touch target', () => {
   const { rootElement } = setup();
-  for (const button of barButtons(rootElement)) {
+  const speaker = rootElement.querySelector('.activity-vowels-madd-speaker');
+  assert.ok(speaker, 'the speaker button is missing');
+  assert.ok(speaker.classList.contains('touch-target'));
+  assert.ok(markButtons(rootElement).length > 0);
+  for (const button of markButtons(rootElement)) {
     assert.ok(button.classList.contains('touch-target'));
   }
   const css = readFileSync(resolve(root, 'docs/css/base.css'), 'utf8');
@@ -307,12 +379,16 @@ test('every vowels-madd button has a 64px touch target', () => {
   assert.match(css, /\.activity-vowels-madd-bar-long\s*\{/);
 });
 
-test('the activity shows no star, score, count, or button text', () => {
+test('the activity shows no star, score, or count', async () => {
   const { audio, rootElement } = setup();
+  await completeMarks(rootElement, audio);
   assert.equal(rootElement.querySelectorAll('img[src="assets/star.svg"]').length, 0);
   assert.doesNotMatch(rootElement.textContent, /star|score|count|نجمة|نقاط/i);
   for (const button of barButtons(rootElement)) {
-    assert.equal(button.textContent, '');
+    assert.equal(
+      button.textContent,
+      button.querySelector('.activity-vowels-madd-syllable').textContent,
+    );
   }
   assert.equal(spoken(audio).some((value) => /نجمة|نقاط/.test(value)), false);
 });

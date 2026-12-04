@@ -144,7 +144,7 @@ export function createTraceGame(input) {
     };
   }
 
-  function result(kind, entry) {
+  function result(kind, entry, reasons = []) {
     return {
       status: kind,
       feedback,
@@ -153,6 +153,7 @@ export function createTraceGame(input) {
       completedCount: completedCount(),
       total: entries.length,
       correct: status === 'done',
+      reasons,
     };
   }
 
@@ -226,8 +227,9 @@ export function createTraceGame(input) {
     if (!accepted) {
       if (state.status === 'wrong') {
         feedback = 'wrong';
+        const reasons = state.reasons.slice();
         entry.session.reset();
-        return result('wrong', entry);
+        return result('wrong', entry, reasons);
       }
       return result('not-accepted', entry);
     }

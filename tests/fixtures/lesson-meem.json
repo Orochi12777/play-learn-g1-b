@@ -136,14 +136,17 @@
         "choices": [
           {
             "picture": "assets/lessons/u1-meem.svg",
+            "text": "مَامَا",
             "correct": true
           },
           {
             "picture": "assets/home.svg",
+            "text": "بَابَا",
             "correct": false
           },
           {
             "picture": "assets/start.svg",
+            "text": "تِين",
             "correct": false
           }
         ]
@@ -159,14 +162,17 @@
         "choices": [
           {
             "picture": "assets/lessons/u1-meem.svg",
+            "text": "مَامَا",
             "correct": true
           },
           {
             "picture": "assets/home.svg",
+            "text": "بَابَا",
             "correct": false
           },
           {
             "picture": "assets/start.svg",
+            "text": "تِين",
             "correct": false
           }
         ]

@@ -41,8 +41,12 @@
  *   - `listen-pick-picture` and `match-word-picture` carry no question
  *     `picture` (it could equal a choice's picture). Their choices are the
  *     pictures. The other three types carry `picture`.
- *   - `order-letters` carries `word.audio` only, never `word.text` (that text
- *     is the letters in the expected order).
+ *   - `order-letters` carries `word.audio` only in its enumerable form, never
+ *     `word.text` (that text is the letters in the expected order). The text
+ *     stays on the object as a non-enumerable field so the question can be
+ *     spoken without being rendered.
+ *   Picture choices likewise carry their own fully vowelled word as a
+ *   non-enumerable `text`, for the tapped choice's speech only.
  *
  * answer({ questionId, attempt, choice })
  * answer({ questionId, attempt, order })
@@ -153,7 +157,12 @@ function readChoices(value, kind) {
       if (!picture) {
         return null;
       }
-      choices.push({ correct: raw.correct, picture });
+      const text = isNonEmptyString(raw.text) ? raw.text : null;
+      choices.push({
+        correct: raw.correct,
+        picture,
+        ...(text !== null ? { text } : {}),
+      });
     } else {
       if (!isArabicLetter(raw.letter)) {
         return null;
@@ -343,6 +352,7 @@ function present(question, attempt, index, count, random) {
       id: position,
       correct: choice.correct,
       ...(choice.letter !== undefined ? { letter: choice.letter } : { picture: choice.picture }),
+      ...(choice.text !== undefined ? { text: choice.text } : {}),
     }));
     return base;
   }
@@ -368,6 +378,19 @@ function present(question, attempt, index, count, random) {
   return base;
 }
 
+function withHiddenText(target, text) {
+  if (typeof text !== 'string') {
+    return target;
+  }
+  Object.defineProperty(target, 'text', {
+    value: text,
+    enumerable: false,
+    configurable: true,
+    writable: false,
+  });
+  return target;
+}
+
 function publicQuestion(presentation) {
   const copy = {
     id: presentation.id,
@@ -385,15 +408,17 @@ function publicQuestion(presentation) {
   if (presentation.word) {
     copy.word =
       presentation.type === 'order-letters'
-        ? { audio: presentation.word.audio }
+        ? withHiddenText({ audio: presentation.word.audio }, presentation.word.text)
         : { ...presentation.word };
   }
   if (presentation.choices) {
-    copy.choices = presentation.choices.map((choice) =>
-      choice.letter !== undefined
-        ? { id: choice.id, letter: choice.letter }
-        : { id: choice.id, picture: choice.picture },
-    );
+    copy.choices = presentation.choices.map((choice) => {
+      const shown =
+        choice.letter !== undefined
+          ? { id: choice.id, letter: choice.letter }
+          : { id: choice.id, picture: choice.picture };
+      return withHiddenText(shown, choice.text);
+    });
   }
   if (presentation.tiles) {
     copy.tiles = presentation.tiles.map((tile) =>

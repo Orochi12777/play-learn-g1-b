@@ -53,6 +53,7 @@ let lessonScreen = null;
 let loadedLessonData = null;
 let tileKey = null;
 let tileOrder = [];
+let noVoiceNoticeDismissed = false;
 
 const dom = {
   app: null,
@@ -66,6 +67,8 @@ const dom = {
   homeCompanion: null,
   giftArea: null,
   loadFailure: null,
+  noVoiceNotice: null,
+  noVoiceNoticeClose: null,
   homeStatus: null,
   lessonActivity: null,
   lessonPicture: null,
@@ -86,6 +89,48 @@ const dom = {
 function setStatus(message) {
   if (dom.homeStatus) {
     dom.homeStatus.textContent = message;
+  }
+}
+
+function updateNoVoiceNotice(hasVoice) {
+  if (!dom.noVoiceNotice) {
+    return;
+  }
+  dom.noVoiceNotice.hidden = hasVoice === true || noVoiceNoticeDismissed;
+}
+
+function checkArabicVoice() {
+  let pending;
+  try {
+    pending = audio.hasArabicVoice();
+  } catch {
+    updateNoVoiceNotice(false);
+    return;
+  }
+  Promise.resolve(pending).then(
+    (hasVoice) => updateNoVoiceNotice(hasVoice),
+    () => updateNoVoiceNotice(false),
+  );
+}
+
+function diagRequested() {
+  try {
+    const search = (globalThis.location && globalThis.location.search) || '';
+    return new URLSearchParams(search).get('diag') === '1';
+  } catch {
+    return false;
+  }
+}
+
+async function loadDiagnostics() {
+  if (!diagRequested()) {
+    return;
+  }
+  try {
+    const { mountDiag } = await import('./diag.js');
+    mountDiag({ audio });
+  } catch {
+    // diagnostics are optional and must never break the lesson
   }
 }
 
@@ -143,9 +188,6 @@ function makeLessonButton(lesson, variant) {
   }
   button.append(pictureFor(lesson));
   button.addEventListener('click', () => {
-    if (lesson.sound) {
-      speak(lesson.sound);
-    }
     openLesson(lesson);
   });
   return button;
@@ -577,6 +619,9 @@ async function openLesson(lesson) {
     dom.homeButton?.focus();
     return;
   }
+  if (lesson.sound) {
+    speak(lesson.sound);
+  }
   dom.lessonPicture.replaceChildren(pictureFor(lesson));
   dom.lessonPicture.hidden = false;
   renderLessonActions(lesson);
@@ -608,6 +653,8 @@ function bindDom() {
   dom.homeCompanion = document.getElementById('home-companion');
   dom.giftArea = document.getElementById('gift-area');
   dom.loadFailure = document.getElementById('load-failure');
+  dom.noVoiceNotice = document.getElementById('no-voice-notice');
+  dom.noVoiceNoticeClose = document.getElementById('no-voice-notice-close');
   dom.homeStatus = document.getElementById('home-status');
   dom.lessonActivity = document.getElementById('lesson-activity');
   dom.lessonPicture = document.getElementById('lesson-picture');
@@ -629,6 +676,15 @@ function bindDom() {
     dom.app.dataset.ready = 'true';
   }
 
+  if (dom.noVoiceNoticeClose) {
+    dom.noVoiceNoticeClose.addEventListener('click', () => {
+      noVoiceNoticeDismissed = true;
+      if (dom.noVoiceNotice) {
+        dom.noVoiceNotice.hidden = true;
+      }
+    });
+  }
+
   if (dom.homeButton) {
     dom.homeButton.addEventListener('click', () => {
       speak('الرئيسية');
@@ -643,8 +699,8 @@ function bindDom() {
   }
   if (dom.reviewHomeButton) {
     dom.reviewHomeButton.addEventListener('click', () => {
-      speak('الرئيسية');
       goHome();
+      speak('الرئيسية');
     });
   }
   if (dom.rewardHomeButton) {
@@ -745,6 +801,8 @@ async function loadContent() {
 
 export async function start() {
   bindDom();
+  loadDiagnostics();
+  checkArabicVoice();
   lessonScreen = createLessonScreen({
     document: globalThis.document,
     screen: dom.lessonScreen,

@@ -734,3 +734,187 @@ test('each meem trace form passes with finger jitter', () => {
     }
   }
 });
+
+test('trace: a first point inside the start zone counts as the start', () => {
+  const forms = lesson.activities.trace.forms;
+  const directions = [];
+  for (let index = 0; index < 8; index += 1) {
+    const angle = (index * Math.PI) / 4;
+    directions.push({ x: Math.cos(angle), y: Math.sin(angle) });
+  }
+  for (const form of forms) {
+    const strokes = form.strokes.map((stroke) => sampleDetailedPath(stroke));
+    for (const distance of [9, 12, 17]) {
+      for (const direction of directions) {
+        const attempt = strokes.map((points) =>
+          points.map((point) => ({ x: point.x, y: point.y })),
+        );
+        attempt[0][0].x += direction.x * distance;
+        attempt[0][0].y += direction.y * distance;
+        const result = judgeTrace(form, attempt);
+        assert.equal(
+          result.correct,
+          true,
+          `${form.name} first point ${distance} units off was rejected: ${result.reasons.join(', ')}`,
+        );
+      }
+    }
+    for (const direction of directions) {
+      const attempt = strokes.map((points) =>
+        points.map((point) => ({ x: point.x, y: point.y })),
+      );
+      attempt[0][0].x += direction.x * 25;
+      attempt[0][0].y += direction.y * 25;
+      const result = judgeTrace(form, attempt);
+      assert.equal(
+        result.correct,
+        false,
+        `${form.name} first point 25 units off was accepted`,
+      );
+    }
+  }
+});
+
+test('trace: tolerances have a CSS pixel floor', () => {
+  const tenUnitsBeside = between({ x: 0, y: 10 }, { x: 100, y: 10 });
+  const sixteenUnitsBeside = between({ x: 0, y: 16 }, { x: 100, y: 16 });
+
+  const floored = judgeTrace(lineForm, [tenUnitsBeside], { pxPerUnit: 2 });
+  assert.equal(
+    floored.correct,
+    true,
+    `10 units beside was rejected with the floor: ${floored.reasons.join(', ')}`,
+  );
+  const outside = judgeTrace(lineForm, [sixteenUnitsBeside], { pxPerUnit: 2 });
+  assert.equal(outside.correct, false, '16 units beside was accepted');
+
+  const today = judgeTrace(lineForm, [tenUnitsBeside]);
+  assert.equal(today.correct, false, '10 units beside was accepted without a floor');
+
+  const session = createTraceSession(lineForm, { pxPerUnit: 2 });
+  assert.equal(draw(session, tenUnitsBeside), true);
+  assert.equal(session.getState().correct, true);
+
+  const todaySession = createTraceSession(lineForm);
+  assert.equal(draw(todaySession, tenUnitsBeside), false);
+  assert.ok(todaySession.getState().reasons.includes('off-path'));
+});
+
+test('trace: reversed and wrong shapes are still rejected', () => {
+  const forms = lesson.activities.trace.forms;
+  for (const options of [undefined, { pxPerUnit: 2 }]) {
+    for (const form of forms) {
+      const strokes = form.strokes.map((stroke) => sampleDetailedPath(stroke));
+      const backwards = strokes.map((points) => reversed(points));
+      const result = judgeTrace(form, backwards, options);
+      assert.equal(
+        result.correct,
+        false,
+        `reversed ${form.name} was accepted with ${JSON.stringify(options)}`,
+      );
+    }
+
+    const loop = judgeTrace(loopForm, [reversed(loopPoints())], options);
+    assert.equal(
+      loop.correct,
+      false,
+      `reversed closed loop was accepted with ${JSON.stringify(options)}`,
+    );
+    assert.ok(
+      loop.reasons.includes('wrong-direction'),
+      `reversed closed loop was not rejected for direction: ${loop.reasons.join(', ')}`,
+    );
+
+    const straight = judgeTrace(
+      bowedForm,
+      [[{ x: 0, y: 0 }, { x: 100, y: 0 }]],
+      options,
+    );
+    assert.equal(
+      straight.correct,
+      false,
+      `straight chord was accepted with ${JSON.stringify(options)}`,
+    );
+  }
+});
+
+test('trace: a finger 30 px off the start dot on the phone layout is accepted', () => {
+  const forms = lesson.activities.trace.forms;
+  const pxPerUnit = 1.99;
+  const directions = [];
+  for (let index = 0; index < 8; index += 1) {
+    const angle = (index * Math.PI) / 4;
+    directions.push({ x: Math.cos(angle), y: Math.sin(angle) });
+  }
+  for (const form of forms) {
+    const strokes = form.strokes.map((stroke) => sampleDetailedPath(stroke));
+    for (const direction of directions) {
+      const attempt = strokes.map((points) =>
+        points.map((point) => ({ x: point.x, y: point.y })),
+      );
+      attempt[0][0].x += (direction.x * 30) / pxPerUnit;
+      attempt[0][0].y += (direction.y * 30) / pxPerUnit;
+      const result = judgeTrace(form, attempt, { pxPerUnit });
+      assert.equal(
+        result.correct,
+        true,
+        `${form.name} first point 30 px off was rejected: ${result.reasons.join(', ')}`,
+      );
+    }
+  }
+});
+
+test('trace: far strokes are still rejected with the pixel floor', () => {
+  const forms = lesson.activities.trace.forms;
+  const pxPerUnit = 1.99;
+  const beside = 60 / pxPerUnit;
+  const offDot = 70 / pxPerUnit;
+  for (const form of forms) {
+    const strokes = form.strokes.map((stroke) => sampleDetailedPath(stroke));
+
+    const shifted = strokes.map((points) =>
+      points.map((point) => ({ x: point.x, y: point.y + beside })),
+    );
+    const besideResult = judgeTrace(form, shifted, { pxPerUnit });
+    assert.equal(
+      besideResult.correct,
+      false,
+      `${form.name} was accepted 60 px beside the path`,
+    );
+
+    const movedStart = strokes.map((points) =>
+      points.map((point) => ({ x: point.x, y: point.y })),
+    );
+    movedStart[0][0].x += offDot;
+    const startResult = judgeTrace(form, movedStart, { pxPerUnit });
+    assert.equal(
+      startResult.correct,
+      false,
+      `${form.name} was accepted with its first point 70 px off the dot`,
+    );
+    assert.ok(
+      startResult.reasons.includes('start-too-far'),
+      `${form.name} first point 70 px off did not report start-too-far: ${startResult.reasons.join(', ')}`,
+    );
+
+    const backwards = strokes.map((points) => reversed(points));
+    const reversedResult = judgeTrace(form, backwards, { pxPerUnit });
+    assert.equal(
+      reversedResult.correct,
+      false,
+      `reversed ${form.name} was accepted with the pixel floor`,
+    );
+  }
+
+  const loop = loopPoints();
+  const withoutTail = loop.slice(
+    0,
+    loop.findIndex((point) => point.x === 0 && point.y === 100) + 1,
+  );
+  const loopResult = judgeTrace(loopForm, [withoutTail], { pxPerUnit });
+  assert.equal(
+    loopResult.correct,
+    false,
+    'a closed loop without its tail was accepted with the pixel floor',
+  );
+});
