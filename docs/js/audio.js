@@ -1,5 +1,17 @@
 const VOICES_TIMEOUT_MS = 3000;
 const SAFETY_TIMEOUT_MS = 15000;
+const CLIP_GRACE_MS = 3000;
+
+// A recorded clip that has not ended within its own length + 3 s is stalled.
+// Without a known length (or with an absurd one) the app-wide safety timeout
+// is the bound.
+function clipLimit(seconds) {
+  const value = Number(seconds);
+  if (seconds === null || seconds === undefined || !Number.isFinite(value) || value <= 0) {
+    return SAFETY_TIMEOUT_MS;
+  }
+  return Math.min(SAFETY_TIMEOUT_MS, Math.ceil(value * 1000) + CLIP_GRACE_MS);
+}
 
 function safeGetVoices(synth) {
   if (!synth || typeof synth.getVoices !== 'function') {
@@ -121,6 +133,11 @@ export function createAudio({
 
   function recordSpeechError(event) {
     speechErrors.push(errorKind(event));
+    notifyReport();
+  }
+
+  function recordClipError(kind) {
+    speechErrors.push(kind);
     notifyReport();
   }
 
@@ -246,7 +263,7 @@ export function createAudio({
     });
   }
 
-  function normalise(input) {
+  function readInput(input) {
     if (typeof input === 'string') {
       return { text: input, file: null, valid: true };
     }
@@ -389,44 +406,89 @@ export function createAudio({
       settle(item, 'error', true);
       return;
     }
-    let file = item.file;
-    if (!file && sourceFn) {
-      try {
-        const mapped = sourceFn(item.text);
-        if (mapped && typeof mapped.file === 'string' && mapped.file.trim()) {
-          file = mapped.file;
-        }
-      } catch {
-        file = null;
-      }
-    }
-    if (file) {
-      const safe = safeFile(file);
+    // An explicit { file } plays as given, with no fallback (it has no phrase).
+    if (item.file) {
+      const safe = safeFile(item.file);
       if (!safe) {
         settle(item, 'error', true);
         return;
       }
-      startFile(item, safe);
+      startFile(item, safe, null);
+      return;
+    }
+    // A phrase plays its recorded clip first; the device voice is the fallback.
+    let clip = null;
+    if (sourceFn) {
+      try {
+        const mapped = sourceFn(item.text);
+        if (mapped && typeof mapped.file === 'string' && mapped.file.trim()) {
+          clip = { file: mapped.file, limit: clipLimit(mapped.seconds) };
+        }
+      } catch {
+        clip = null;
+      }
+    }
+    if (clip) {
+      const safe = safeFile(clip.file);
+      if (!safe) {
+        settle(item, 'error', true);
+        return;
+      }
+      startFile(item, safe, clip);
       return;
     }
     startSpeech(item).catch(() => settle(item, 'error', true));
   }
 
-  function startFile(item, file) {
-    let player;
+  // The player could not give this item its sound. A manifest clip falls back
+  // to the same phrase with the device voice; an explicit file settles 'error'.
+  function playerFailed(item, player, clip, kind) {
+    if (item.settled || current !== item || item.player !== player) {
+      return;
+    }
+    if (item.timer !== null) {
+      clearTimer(item.timer);
+      item.timer = null;
+    }
+    // Detach first: stopping may fire 'ended'/'error' synchronously.
+    detachPlayer(item);
+    if (player) {
+      stopPlayer(player);
+    }
+    item.player = null;
+    item.onEnd = null;
+    item.onError = null;
+    recordClipError(kind);
+    if (!clip) {
+      settle(item, 'error', true);
+      return;
+    }
+    startSpeech(item).catch(() => settle(item, 'error', true));
+  }
+
+  function startFile(item, file, clip) {
+    let player = null;
     try {
       player = createPlayer(file);
     } catch {
-      settle(item, 'error', true);
-      return;
+      player = null;
     }
     if (!player || typeof player.play !== 'function') {
-      settle(item, 'error', true);
+      playerFailed(item, null, clip, 'clip:error');
       return;
     }
     item.player = player;
-    const onEnd = () => settle(item, 'done', true);
-    const onError = () => settle(item, 'error', true);
+    const live = () => !item.settled && current === item && item.player === player;
+    const onEnd = () => {
+      if (live()) {
+        settle(item, 'done', true);
+      }
+    };
+    const onError = () => {
+      if (live()) {
+        playerFailed(item, player, clip, 'clip:error');
+      }
+    };
     item.onEnd = onEnd;
     item.onError = onError;
     try {
@@ -437,20 +499,33 @@ export function createAudio({
         player.addEventListener('error', onError);
       }
     } catch {
-      settle(item, 'error', true);
+      playerFailed(item, player, clip, 'clip:error');
       return;
     }
     let result;
     try {
+      noteFirstSpeech();
       result = player.play();
     } catch {
-      settle(item, 'error', true);
+      playerFailed(item, player, clip, 'clip:refused');
       return;
     }
     if (result && typeof result.catch === 'function') {
-      result.catch(() => settle(item, 'error', true));
+      result.catch(() => {
+        if (live()) {
+          playerFailed(item, player, clip, 'clip:refused');
+        }
+      });
     }
-    if (item.settled || current !== item) {
+    if (!live()) {
+      return;
+    }
+    if (clip) {
+      item.timer = setTimer(() => {
+        if (live()) {
+          playerFailed(item, player, clip, 'clip:stalled');
+        }
+      }, clip.limit);
       return;
     }
     item.timer = setTimer(() => expire(item), SAFETY_TIMEOUT_MS);
@@ -522,7 +597,7 @@ export function createAudio({
     return new Promise((resolve) => {
       let data;
       try {
-        data = normalise(input);
+        data = readInput(input);
       } catch {
         data = { text: '', file: null, valid: false };
       }

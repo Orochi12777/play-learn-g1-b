@@ -8,6 +8,7 @@ import { loadLessonData } from './lesson-data.js';
 import { createLessonScreen } from './lesson-screen.js';
 import { createCompanionPresenter, wearGift } from './reward-companion.js';
 import { choiceSpeech, tileSpeech } from './spoken-form.js';
+import { createClipLookup } from './voice-clips.js';
 
 function persistentStorageManager() {
   try {
@@ -745,6 +746,17 @@ async function loadLessons() {
   return data.lessons;
 }
 
+// The recorded voice clips (same origin, precached). Without them every
+// phrase still goes to the device voice, as before.
+async function loadVoiceClips() {
+  try {
+    const manifest = await loadJson('../audio/manifest.json');
+    audio.setSource(createClipLookup(manifest));
+  } catch {
+    // no clips: the device voice speaks
+  }
+}
+
 async function loadItems() {
   try {
     return await loadJson('../data/items.json');
@@ -800,6 +812,7 @@ async function loadContent() {
 }
 
 export async function start() {
+  const clipsReady = loadVoiceClips();
   bindDom();
   loadDiagnostics();
   checkArabicVoice();
@@ -818,6 +831,7 @@ export async function start() {
     retry: () => loadContent(),
   });
   await loadContent();
+  await clipsReady;
 }
 
 if (typeof document !== 'undefined') {

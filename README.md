@@ -5,7 +5,9 @@
 
 - الكلمات والجُمل كُتبت لهذا التطبيق، وصور الكلمات والأيقونات رُسمت له (ملفات SVG أصلية).
 - جسم الشخصية وأطرافها مأخوذة من مجموعة Kenney «Toon Characters 1» (رخصة CC0)، والرأس والملابس والهدايا أُعدّت لهذا التطبيق.
-- لا نصوص ولا صور ولا أصوات من أي كتاب مدرسي. النطق بصوت الجهاز نفسه.
+- لا نصوص ولا صور ولا أصوات من أي كتاب مدرسي.
+- النطق بمقاطع صوتية قصيرة أُنتجت مرة واحدة لهذا التطبيق بمحرّك تحويل النص إلى كلام (ليست تسجيلًا لشخص)، وتعمل بلا إنترنت؛
+  وإن تعذّر مقطع نطق صوتُ الجهاز العبارة نفسها.
 - لا مكتبات خارجية ولا طلبات إلى أي خادم آخر.
 
 التطبيق في مجلد `docs/` (منشور عبر GitHub Pages). الاختبارات: `node --test tests/`
@@ -19,4 +21,6 @@ project; no textbook content.*
 
 - Companion character: body and limbs from **Kenney, "Toon Characters 1"** (https://kenney.nl), released under
   **CC0 1.0** (public domain); head, outfits and gift items made for this project on top of it.
+- Voice clips (`docs/audio/`): generated once for this project with a text-to-speech engine (synthetic voice, not a
+  recording of a person); the device's own voice is used only when a clip cannot play.
 - Everything else (words, word pictures, icons, code): made for this project.

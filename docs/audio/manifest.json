@@ -1,0 +1,307 @@
+{
+ "voice": "stella",
+ "normalise": "NFC; trim; inner white space -> one space; drop trailing . ! ? ؟ ، , … (any number)",
+ "clips": [
+  {
+   "text": "أحسنت",
+   "source_text": "أحسنت!",
+   "file": "audio/stella/ui/praise.mp3",
+   "key": "praise",
+   "seconds": 0.667
+  },
+  {
+   "text": "حاول مرة أخرى",
+   "source_text": "حاول مرة أخرى",
+   "file": "audio/stella/ui/try-again.mp3",
+   "key": "try-again",
+   "seconds": 0.962
+  },
+  {
+   "text": "هيا نحاول مرة أخرى",
+   "source_text": "هيا نحاول مرة أخرى",
+   "file": "audio/stella/ui/try-again-lets.mp3",
+   "key": "try-again-lets",
+   "seconds": 1.843
+  },
+  {
+   "text": "التالي",
+   "source_text": "التالي",
+   "file": "audio/stella/ui/next.mp3",
+   "key": "next",
+   "seconds": 0.537
+  },
+  {
+   "text": "الرئيسية",
+   "source_text": "الرئيسية",
+   "file": "audio/stella/ui/home.mp3",
+   "key": "home",
+   "seconds": 0.735
+  },
+  {
+   "text": "لا توجد هدية",
+   "source_text": "لا توجد هدية",
+   "file": "audio/stella/ui/no-gift.mp3",
+   "key": "no-gift",
+   "seconds": 1.082
+  },
+  {
+   "text": "مَ",
+   "source_text": "مَ.",
+   "file": "audio/stella/letters/meem-fatha.mp3",
+   "key": "meem-fatha",
+   "seconds": 0.474
+  },
+  {
+   "text": "مَوْز",
+   "source_text": "مَوْز",
+   "file": "audio/stella/words/mawz.mp3",
+   "key": "mawz",
+   "seconds": 0.533
+  },
+  {
+   "text": "مِفْتَاح",
+   "source_text": "مِفْتَاح",
+   "file": "audio/stella/words/miftaah.mp3",
+   "key": "miftaah",
+   "seconds": 0.615
+  },
+  {
+   "text": "قَمَر",
+   "source_text": "قَمَر",
+   "file": "audio/stella/words/qamar.mp3",
+   "key": "qamar",
+   "seconds": 0.487
+  },
+  {
+   "text": "سَمَكَة",
+   "source_text": "سَمَكَة",
+   "file": "audio/stella/words/samaka.mp3",
+   "key": "samaka",
+   "seconds": 0.54
+  },
+  {
+   "text": "جَمَل",
+   "source_text": "جَمَل",
+   "file": "audio/stella/words/jamal.mp3",
+   "key": "jamal",
+   "seconds": 0.62
+  },
+  {
+   "text": "شَمْس",
+   "source_text": "شَمْس",
+   "file": "audio/stella/words/shams.mp3",
+   "key": "shams",
+   "seconds": 0.818
+  },
+  {
+   "text": "قَلَم",
+   "source_text": "قَلَم",
+   "file": "audio/stella/words/qalam.mp3",
+   "key": "qalam",
+   "seconds": 0.532
+  },
+  {
+   "text": "فَم",
+   "source_text": "فَم",
+   "file": "audio/stella/words/fam.mp3",
+   "key": "fam",
+   "seconds": 0.437
+  },
+  {
+   "text": "مَامَا",
+   "source_text": "مَامَا",
+   "file": "audio/stella/words/maama.mp3",
+   "key": "maama",
+   "seconds": 0.493
+  },
+  {
+   "text": "مَا",
+   "source_text": "مَا.",
+   "file": "audio/stella/letters/meem-alef.mp3",
+   "key": "meem-alef",
+   "seconds": 0.43
+  },
+  {
+   "text": "مُ",
+   "source_text": "مُ.",
+   "file": "audio/stella/letters/meem-damma.mp3",
+   "key": "meem-damma",
+   "seconds": 0.381
+  },
+  {
+   "text": "مُو",
+   "source_text": "مُو.",
+   "file": "audio/stella/letters/meem-waw.mp3",
+   "key": "meem-waw",
+   "seconds": 0.374
+  },
+  {
+   "text": "مِ",
+   "source_text": "مِ.",
+   "file": "audio/stella/letters/meem-kasra.mp3",
+   "key": "meem-kasra",
+   "seconds": 0.383
+  },
+  {
+   "text": "مِي",
+   "source_text": "مِي.",
+   "file": "audio/stella/letters/meem-yaa.mp3",
+   "key": "meem-yaa",
+   "seconds": 0.396
+  },
+  {
+   "text": "شَجَرَة",
+   "source_text": "شَجَرَة",
+   "file": "audio/stella/words/shajara.mp3",
+   "key": "shajara",
+   "seconds": 0.791
+  },
+  {
+   "text": "وَرْدَة",
+   "source_text": "وَرْدَة",
+   "file": "audio/stella/words/warda.mp3",
+   "key": "warda",
+   "seconds": 0.489
+  },
+  {
+   "text": "كُرَة",
+   "source_text": "كُرَة",
+   "file": "audio/stella/words/kura.mp3",
+   "key": "kura",
+   "seconds": 0.386
+  },
+  {
+   "text": "بَيْت",
+   "source_text": "بَيْت",
+   "file": "audio/stella/words/bayt.mp3",
+   "key": "bayt",
+   "seconds": 0.522
+  },
+  {
+   "text": "بَ",
+   "source_text": "بَ.",
+   "file": "audio/stella/letters/baa-fatha.mp3",
+   "key": "baa-fatha",
+   "seconds": 0.298
+  },
+  {
+   "text": "لَ",
+   "source_text": "لَ.",
+   "file": "audio/stella/letters/laam-fatha.mp3",
+   "key": "laam-fatha",
+   "seconds": 0.378
+  },
+  {
+   "text": "نَ",
+   "source_text": "نَ.",
+   "file": "audio/stella/letters/noon-fatha.mp3",
+   "key": "noon-fatha",
+   "seconds": 0.365
+  },
+  {
+   "text": "طاقية بيضاء",
+   "source_text": "طاقية بيضاء",
+   "file": "audio/stella/gifts/white-cap.mp3",
+   "key": "white-cap",
+   "seconds": 1.147
+  },
+  {
+   "text": "غترة حمراء بعقال",
+   "source_text": "غترة حمراء بعقال",
+   "file": "audio/stella/gifts/red-ghutra.mp3",
+   "key": "red-ghutra",
+   "seconds": 1.952
+  },
+  {
+   "text": "كاب أزرق",
+   "source_text": "كاب أزرق",
+   "file": "audio/stella/gifts/blue-cap.mp3",
+   "key": "blue-cap",
+   "seconds": 0.849
+  },
+  {
+   "text": "تاج ذهبي",
+   "source_text": "تاج ذهبي",
+   "file": "audio/stella/gifts/gold-crown.mp3",
+   "key": "gold-crown",
+   "seconds": 0.842
+  },
+  {
+   "text": "نظارة",
+   "source_text": "نظارة",
+   "file": "audio/stella/gifts/glasses.mp3",
+   "key": "glasses",
+   "seconds": 0.621
+  },
+  {
+   "text": "وشاح أحمر",
+   "source_text": "وشاح أحمر",
+   "file": "audio/stella/gifts/red-scarf.mp3",
+   "key": "red-scarf",
+   "seconds": 0.92
+  },
+  {
+   "text": "ميدالية",
+   "source_text": "ميدالية",
+   "file": "audio/stella/gifts/medal.mp3",
+   "key": "medal",
+   "seconds": 0.559
+  },
+  {
+   "text": "رداء أحمر",
+   "source_text": "رداء أحمر",
+   "file": "audio/stella/gifts/red-cape.mp3",
+   "key": "red-cape",
+   "seconds": 0.855
+  },
+  {
+   "text": "حقيبة ظهر",
+   "source_text": "حقيبة ظهر",
+   "file": "audio/stella/gifts/backpack.mp3",
+   "key": "backpack",
+   "seconds": 0.854
+  },
+  {
+   "text": "قميص أزرق",
+   "source_text": "قميص أزرق",
+   "file": "audio/stella/gifts/shirt-blue.mp3",
+   "key": "shirt-blue",
+   "seconds": 0.659
+  },
+  {
+   "text": "قميص أحمر",
+   "source_text": "قميص أحمر",
+   "file": "audio/stella/gifts/shirt-red.mp3",
+   "key": "shirt-red",
+   "seconds": 0.801
+  },
+  {
+   "text": "قميص أصفر",
+   "source_text": "قميص أصفر",
+   "file": "audio/stella/gifts/shirt-yellow.mp3",
+   "key": "shirt-yellow",
+   "seconds": 0.726
+  },
+  {
+   "text": "قميص بنفسجي",
+   "source_text": "قميص بنفسجي",
+   "file": "audio/stella/gifts/shirt-purple.mp3",
+   "key": "shirt-purple",
+   "seconds": 0.962
+  },
+  {
+   "text": "ثوب أبيض",
+   "source_text": "ثوب أبيض",
+   "file": "audio/stella/gifts/thobe-white.mp3",
+   "key": "thobe-white",
+   "seconds": 0.888
+  },
+  {
+   "text": "زي مدرسي",
+   "source_text": "زي مدرسي",
+   "file": "audio/stella/gifts/school-uniform.mp3",
+   "key": "school-uniform",
+   "seconds": 0.788
+  }
+ ]
+}
