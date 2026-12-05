@@ -280,6 +280,24 @@ function cssPixelsPerUnit(svg) {
   return Math.min(...scales);
 }
 
+// The points a pointermove carries in getCoalescedEvents(), or null when the
+// browser gives none (no such method, an error, or an empty list).
+function coalescedMoves(event) {
+  if (!event || typeof event.getCoalescedEvents !== 'function') {
+    return null;
+  }
+  let list = null;
+  try {
+    list = event.getCoalescedEvents();
+  } catch {
+    return null;
+  }
+  if (!list || typeof list.length !== 'number' || list.length === 0) {
+    return null;
+  }
+  return Array.from(list);
+}
+
 function pointDistance(a, b) {
   if (!a || !b) {
     return Infinity;
@@ -609,12 +627,17 @@ export function mount(container, { lesson, audio, onDone } = {}) {
       return;
     }
     prevent(event);
-    const point = localPoint(event);
-    if (!point) {
-      return;
+    // A busy device merges several finger moves into one pointermove and
+    // keeps every point in getCoalescedEvents(); use them all, in order.
+    const moves = coalescedMoves(event) || [event];
+    for (const entry of moves) {
+      const point = localPoint(entry);
+      if (!point) {
+        continue;
+      }
+      appendInk(point);
+      game.move(point, { pointerId });
     }
-    appendInk(point);
-    game.move(point, { pointerId });
   }
 
   function onPointerUp(event) {
