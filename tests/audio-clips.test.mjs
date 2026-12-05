@@ -564,7 +564,8 @@ test('voice: a refused or stalled clip falls back and never leaves speak() pendi
     assert.deepEqual(audio.getSpeechReport().errors, ['clip:refused']);
   }
 
-  // Stalled: no 'ended' within the clip's length + 3 s.
+  // Stalled: no 'ended' within the clip's length + 3 s after it started playing (18x: the end
+  // limit counts from the 'playing' event, not from play()).
   {
     const { audio, synth, timers, players } = makeAudio();
     const clip = clipFor('أحسنت');
@@ -572,6 +573,7 @@ test('voice: a refused or stalled clip falls back and never leaves speak() pendi
     const result = audio.speak('أحسنت!');
     await flush();
     assert.equal(players.length, 1);
+    players[0].fire('playing');
     timers.advance(limit - 1);
     await flush();
     assert.equal(synth.spoken.length, 0, 'the clip was given up before its length + 3 s');
@@ -593,6 +595,7 @@ test('voice: a refused or stalled clip falls back and never leaves speak() pendi
     const first = audio.speak('هيا نحاول مرة أخرى');
     const second = audio.speak('التالي');
     await flush();
+    players[0].fire('playing');
     timers.advance(Math.ceil(clip.seconds * 1000) + 3000);
     await flush();
     timers.advance(3000);

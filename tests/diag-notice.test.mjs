@@ -351,7 +351,7 @@ function dataFilePath(target) {
 
 let appCase = 0;
 
-async function setupApp(voices) {
+async function setupApp(voices, { manifestFails = false } = {}) {
   const storage = makeStorage();
   const synth = {
     getVoices() {
@@ -386,7 +386,7 @@ async function setupApp(voices) {
   setGlobal('location', { search: '' });
   setGlobal('fetch', async (url) => {
     const path = dataFilePath(url);
-    if (!path) {
+    if (!path || (manifestFails && path.endsWith('/audio/manifest.json'))) {
       return { ok: false, json: async () => ({}) };
     }
     try {
@@ -417,7 +417,7 @@ async function waitFor(predicate, label, timeout = 4500) {
 }
 
 test('notice: shown with no Arabic voice, absent with one, closable', async () => {
-  const noVoice = await setupApp([]);
+  const noVoice = await setupApp([], { manifestFails: true });
   const notice = noVoice.document.getElementById('no-voice-notice');
   const close = noVoice.document.getElementById('no-voice-notice-close');
   assert.ok(notice, 'the no-voice notice is missing');

@@ -8,6 +8,7 @@ import { loadLessonData } from './lesson-data.js';
 import { createLessonScreen } from './lesson-screen.js';
 import { createCompanionPresenter, wearGift } from './reward-companion.js';
 import { choiceSpeech, tileSpeech } from './spoken-form.js';
+import { createSwUpdate } from './sw-update.js';
 import { createClipLookup } from './voice-clips.js';
 
 function persistentStorageManager() {
@@ -55,6 +56,10 @@ let loadedLessonData = null;
 let tileKey = null;
 let tileOrder = [];
 let noVoiceNoticeDismissed = false;
+let hasArabicDeviceVoice = null;
+let clipsReady = false;
+let clipsSettled = false;
+let updates = null;
 
 const dom = {
   app: null,
@@ -93,11 +98,43 @@ function setStatus(message) {
   }
 }
 
-function updateNoVoiceNotice(hasVoice) {
+function hasClipFailure() {
+  try {
+    const report = audio.getSpeechReport();
+    return Boolean(
+      report &&
+        Array.isArray(report.errors) &&
+        report.errors.some(
+          (kind) => typeof kind === 'string' && kind.startsWith('clip:'),
+        ),
+    );
+  } catch {
+    return false;
+  }
+}
+
+function updateNoVoiceNotice() {
   if (!dom.noVoiceNotice) {
     return;
   }
-  dom.noVoiceNotice.hidden = hasVoice === true || noVoiceNoticeDismissed;
+  const checking = hasArabicDeviceVoice === null;
+  const clipsSuppress = clipsReady && !hasClipFailure();
+  dom.noVoiceNotice.hidden =
+    noVoiceNoticeDismissed ||
+    hasArabicDeviceVoice === true ||
+    checking ||
+    !clipsSettled ||
+    clipsSuppress;
+}
+
+function watchClipFailures() {
+  try {
+    audio.subscribeSpeechReport(() => {
+      updateNoVoiceNotice();
+    });
+  } catch {
+    // a report listener is optional
+  }
 }
 
 function checkArabicVoice() {
@@ -105,12 +142,19 @@ function checkArabicVoice() {
   try {
     pending = audio.hasArabicVoice();
   } catch {
-    updateNoVoiceNotice(false);
+    hasArabicDeviceVoice = false;
+    updateNoVoiceNotice();
     return;
   }
   Promise.resolve(pending).then(
-    (hasVoice) => updateNoVoiceNotice(hasVoice),
-    () => updateNoVoiceNotice(false),
+    (hasVoice) => {
+      hasArabicDeviceVoice = hasVoice === true;
+      updateNoVoiceNotice();
+    },
+    () => {
+      hasArabicDeviceVoice = false;
+      updateNoVoiceNotice();
+    },
   );
 }
 
@@ -129,7 +173,7 @@ async function loadDiagnostics() {
   }
   try {
     const { mountDiag } = await import('./diag.js');
-    mountDiag({ audio });
+    mountDiag({ audio, updates });
   } catch {
     // diagnostics are optional and must never break the lesson
   }
@@ -194,15 +238,14 @@ function makeLessonButton(lesson, variant) {
   return button;
 }
 
-function makeHomeButton() {
+export function makeHomeButton() {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'home-button touch-target';
   button.setAttribute('aria-label', 'الرئيسية');
   button.append(image('assets/home.svg'));
   button.addEventListener('click', () => {
-    speak('الرئيسية');
-    goHome();
+    goHomeAndSay();
   });
   return button;
 }
@@ -243,6 +286,21 @@ function showScreen(name) {
       screen.hidden = key !== name;
     }
   }
+  // a new version that took over during a lesson, quiz or reward is loaded now, on home
+  if (name === 'home' && updates) {
+    updates.homeShown();
+  }
+}
+
+// Home only: the flow is on home AND the home screen is the one showing. Lesson (and its trace),
+// quiz, review, reward and the loading moment before the flow exists are all "not home".
+function homeIsShowing() {
+  return Boolean(
+    flow &&
+      flow.getState().screen === 'home' &&
+      dom.homeScreen &&
+      dom.homeScreen.hidden === false,
+  );
 }
 
 function focusFirstLesson() {
@@ -639,7 +697,15 @@ function goHome() {
   }
   renderHome();
   showScreen('home');
+  updateNoVoiceNotice();
   focusFirstLesson();
+}
+
+// Every home button goes home FIRST and speaks «الرئيسية» SECOND: going home
+// closes the lesson screen and flow, and that cancels whatever was speaking.
+function goHomeAndSay() {
+  goHome();
+  speak('الرئيسية');
 }
 
 function bindDom() {
@@ -688,26 +754,22 @@ function bindDom() {
 
   if (dom.homeButton) {
     dom.homeButton.addEventListener('click', () => {
-      speak('الرئيسية');
-      goHome();
+      goHomeAndSay();
     });
   }
   if (dom.quizHomeButton) {
     dom.quizHomeButton.addEventListener('click', () => {
-      speak('الرئيسية');
-      goHome();
+      goHomeAndSay();
     });
   }
   if (dom.reviewHomeButton) {
     dom.reviewHomeButton.addEventListener('click', () => {
-      goHome();
-      speak('الرئيسية');
+      goHomeAndSay();
     });
   }
   if (dom.rewardHomeButton) {
     dom.rewardHomeButton.addEventListener('click', () => {
-      speak('الرئيسية');
-      goHome();
+      goHomeAndSay();
     });
   }
   if (dom.redoButton) {
@@ -752,8 +814,12 @@ async function loadVoiceClips() {
   try {
     const manifest = await loadJson('../audio/manifest.json');
     audio.setSource(createClipLookup(manifest));
+    clipsReady = true;
   } catch {
-    // no clips: the device voice speaks
+    clipsReady = false;
+  } finally {
+    clipsSettled = true;
+    updateNoVoiceNotice();
   }
 }
 
@@ -765,13 +831,40 @@ async function loadItems() {
   }
 }
 
-function registerServiceWorker() {
+function sessionStore() {
+  try {
+    return globalThis.sessionStorage || null;
+  } catch {
+    return null;
+  }
+}
+
+export function registerServiceWorker() {
   if (typeof navigator === 'undefined' || !navigator.serviceWorker) {
     return;
+  }
+  if (!updates) {
+    try {
+      updates = createSwUpdate({
+        container: navigator.serviceWorker,
+        storage: sessionStore(),
+        reload: () => globalThis.location.reload(),
+        isHome: homeIsShowing,
+        // the reload waits until the spoken «الرئيسية» has finished (at most 4 s)
+        audioIdle: audio,
+      });
+    } catch {
+      updates = null;
+    }
   }
   const register = () => {
     navigator.serviceWorker
       .register(new URL('../sw.js', import.meta.url))
+      .then((registration) => {
+        if (updates) {
+          updates.attach(registration);
+        }
+      })
       .catch(() => {});
   };
   if (document.readyState === 'complete') {
@@ -812,8 +905,10 @@ async function loadContent() {
 }
 
 export async function start() {
-  const clipsReady = loadVoiceClips();
+  const clipsLoad = loadVoiceClips();
   bindDom();
+  watchClipFailures();
+  updateNoVoiceNotice();
   loadDiagnostics();
   checkArabicVoice();
   lessonScreen = createLessonScreen({
@@ -831,7 +926,7 @@ export async function start() {
     retry: () => loadContent(),
   });
   await loadContent();
-  await clipsReady;
+  await clipsLoad;
 }
 
 if (typeof document !== 'undefined') {

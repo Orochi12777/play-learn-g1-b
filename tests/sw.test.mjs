@@ -163,8 +163,15 @@ function createHarness({ fetchImpl } = {}) {
         claimCalls.push(true);
       },
     },
+    // records what was stored at the moment the worker asked to take over
     async skipWaiting() {
-      skipWaitingCalls.push(true);
+      const current = caches.byName.get(internals.CACHE_NAME);
+      skipWaitingCalls.push({
+        names: [...caches.byName.keys()],
+        complete:
+          Boolean(current) &&
+          Array.from(internals.PRECACHE).every((file) => current.entries.has(toUrl(file))),
+      });
     },
   };
 
@@ -213,6 +220,10 @@ function createHarness({ fetchImpl } = {}) {
     return pending ? pending : undefined;
   }
 
+  function dispatchMessage(event) {
+    runListeners('message', event);
+  }
+
   const internals = vm.runInContext(
     '({ CACHE_PREFIX, APP_VERSION, CACHE_REVISION, CACHE_VERSION, CACHE_NAME, STAGING_CACHE_NAME, INDEX_URL, PRECACHE })',
     context,
@@ -235,6 +246,7 @@ function createHarness({ fetchImpl } = {}) {
     skipWaitingCalls,
     dispatchLifecycle,
     dispatchFetch,
+    dispatchMessage,
     seed,
     setFetch(fn) {
       currentFetch = fn;
@@ -285,7 +297,7 @@ test('install caches every file once and leaves no staging cache', async () => {
 
   assert.deepEqual(await caches.keys(), [internals.CACHE_NAME]);
   assert.equal(fetchCalls.length - before, internals.PRECACHE.length);
-  assert.equal(skipWaitingCalls.length, 0, 'install must not skipWaiting');
+  assert.equal(skipWaitingCalls.length, 1, 'a complete install takes over once');
 
   const cache = await caches.open(internals.CACHE_NAME);
   for (const file of internals.PRECACHE) {
@@ -413,11 +425,102 @@ test('the service worker never touches saved progress', () => {
   }
 });
 
-test('app registers sw.js and neither it nor the worker reloads or skipWaiting', () => {
+test('app registers sw.js; only the worker skips waiting and the only page reload goes through sw-update', () => {
+  const updateSource = readFileSync(resolve(docs, 'js/sw-update.js'), 'utf8');
   assert.match(appSource, /navigator\.serviceWorker/);
   assert.match(appSource, /\.register\(\s*new URL\('\.\.\/sw\.js', import\.meta\.url\)/);
   assert.doesNotMatch(appSource, /skipWaiting/);
   assert.doesNotMatch(appSource, /controllerchange/);
-  assert.doesNotMatch(appSource, /location\.reload|\.reload\(/);
-  assert.doesNotMatch(swSource, /skipWaiting\s*\(/);
+  assert.equal((appSource.match(/\.reload\(/g) || []).length, 1, 'app.js reloads in exactly one place');
+  assert.match(appSource, /reload: \(\) => globalThis\.location\.reload\(\)/);
+  assert.doesNotMatch(updateSource, /skipWaiting|location\.reload|localStorage|indexedDB/);
+  assert.equal((swSource.match(/skipWaiting\s*\(/g) || []).length, 1, 'sw.js takes over in exactly one place');
+});
+
+test('sw update: a successfully installed new worker takes over without closing the app', async () => {
+  const oldName = 'lughati-g1-v0-old';
+  const harness = createHarness();
+  const { internals, caches, skipWaitingCalls, claimCalls } = harness;
+  await harness.seed(oldName, { 'index.html': 'old-index', 'js/app.js': 'old-app' });
+
+  await harness.dispatchLifecycle('install');
+
+  assert.equal(skipWaitingCalls.length, 1, 'the new worker must not wait for every tab to close');
+  const [call] = skipWaitingCalls;
+  assert.equal(call.complete, true, 'skipWaiting came before every PRECACHE entry was stored');
+  assert.ok(!call.names.includes(internals.STAGING_CACHE_NAME), 'skipWaiting came before the staging cache was removed');
+  assert.ok(call.names.includes(oldName), 'the old version was removed before the new one took over');
+
+  await harness.dispatchLifecycle('activate');
+  assert.equal(claimCalls.length, 1, 'the new worker must take the open pages');
+  assert.deepEqual(await caches.keys(), [internals.CACHE_NAME], 'only the new version is left');
+
+  harness.setFetch(async () => {
+    throw new Error('offline');
+  });
+  const before = harness.fetchCalls.length;
+  const page = await harness.dispatchFetch(makeRequest(BASE, { mode: 'navigate' }));
+  assert.equal(await page.text(), `network:${BASE}index.html`, 'a reload must get the new index.html');
+  const app = await harness.dispatchFetch(makeRequest('js/app.js'));
+  assert.equal(await app.text(), `network:${BASE}js/app.js`, 'a reload must get the new app code');
+  assert.equal(harness.fetchCalls.length, before, 'the new version plays offline');
+});
+
+test('sw update: a failed install leaves the old version in charge', async () => {
+  const oldName = 'lughati-g1-v0-old';
+  const failures = [
+    ['a 404', (url) => url.endsWith('/css/base.css'), () => new FakeResponse('missing', { ok: false, status: 404 })],
+    ['a network drop', (url) => url.endsWith('/js/app.js'), () => {
+      throw new TypeError('network down');
+    }],
+    ['the very last file', null, () => new FakeResponse('error', { ok: false, status: 500 })],
+  ];
+  for (const [label, failsFor, failure] of failures) {
+    let lastUrl = null;
+    const harness = createHarness({
+      fetchImpl: async (request) => {
+        const url = toUrl(request);
+        if (failsFor ? failsFor(url) : url === lastUrl) {
+          return failure();
+        }
+        return new FakeResponse(`network:${url}`);
+      },
+    });
+    const { internals, caches, skipWaitingCalls, claimCalls } = harness;
+    lastUrl = toUrl(internals.PRECACHE[internals.PRECACHE.length - 1]);
+    await harness.seed(oldName, { 'index.html': 'old-index', 'js/app.js': 'old-app' });
+
+    await assert.rejects(harness.dispatchLifecycle('install'), `${label}: the install must fail`);
+
+    assert.equal(skipWaitingCalls.length, 0, `${label}: a failed install must not take over`);
+    assert.equal(claimCalls.length, 0, `${label}: a failed install must not claim the pages`);
+    assert.deepEqual(await caches.keys(), [oldName], `${label}: only the old version may remain`);
+    const oldCache = await caches.open(oldName);
+    assert.equal(await (await oldCache.match('index.html')).text(), 'old-index', `${label}: old index changed`);
+    assert.equal(await (await oldCache.match('js/app.js')).text(), 'old-app', `${label}: old app changed`);
+  }
+});
+
+test('the worker tells the page which cache it serves and answers nothing else', async () => {
+  const harness = createHarness();
+  const { internals, caches } = harness;
+  const replies = [];
+  const port = {
+    postMessage(message) {
+      replies.push(message);
+    },
+  };
+
+  harness.dispatchMessage({ data: { type: 'lughati-g1:version' }, ports: [port] });
+  assert.deepEqual(JSON.parse(JSON.stringify(replies)), [
+    { type: 'lughati-g1:version', cacheName: internals.CACHE_NAME },
+  ]);
+
+  harness.dispatchMessage({ data: { type: 'something-else' }, ports: [port] });
+  harness.dispatchMessage({ data: null, ports: [port] });
+  harness.dispatchMessage({ data: { type: 'lughati-g1:version' }, ports: [] });
+  harness.dispatchMessage({ data: { type: 'lughati-g1:version' } });
+  assert.equal(replies.length, 1, 'only a version request with a port is answered');
+  assert.deepEqual(await caches.keys(), [], 'answering must not open or change any cache');
+  assert.equal(harness.fetchCalls.length, 0);
 });

@@ -1,10 +1,22 @@
 const VOICES_TIMEOUT_MS = 3000;
 const SAFETY_TIMEOUT_MS = 15000;
 const CLIP_GRACE_MS = 3000;
+// A recorded clip that has not STARTED playing (no 'playing' event) within
+// this long after play() is stalled. A slow phone can need more than 3 s to
+// begin the first clip of a lesson.
+const CLIP_START_MS = 8000;
 
-// A recorded clip that has not ended within its own length + 3 s is stalled.
-// Without a known length (or with an absurd one) the app-wide safety timeout
-// is the bound.
+// One clip item (a phrase with a recorded clip), and the one timer it runs:
+//   asked     play() called, no 'playing' yet    START timer (CLIP_START_MS)
+//   started   the first 'playing' event came     END timer (clipLimit)
+//   ended     'ended'                            none (settled 'done')
+//   failed    'error', play() refused/threw,     none for the clip; the
+//             or the START/END timer ran out     device voice takes over
+//   cancelled cancel()                           none (settled 'cancelled')
+//
+// A recorded clip that has not ended within its own length + 3 s, counted
+// from when it really started playing, is stalled. Without a known length
+// (or with an absurd one) the app-wide safety timeout is the bound.
 function clipLimit(seconds) {
   const value = Number(seconds);
   if (seconds === null || seconds === undefined || !Number.isFinite(value) || value <= 0) {
@@ -112,6 +124,54 @@ export function createAudio({
   let speechErrors = [];
   let firstSpeechAfterTap = null;
   const reportHandlers = new Set();
+  const idleHandlers = new Set();
+  let idleTimer = null;
+
+  // Idle: nothing playing and nothing queued.
+  function isIdle() {
+    return current === null && queue.length === 0;
+  }
+
+  // Checked on a later turn, so a cancel() followed at once by speak() (what
+  // every caller does) is not reported as idle in between.
+  function scheduleIdleCheck() {
+    if (idleTimer !== null || idleHandlers.size === 0) {
+      return;
+    }
+    try {
+      idleTimer = setTimer(() => {
+        idleTimer = null;
+        if (!isIdle()) {
+          return;
+        }
+        const handlers = [...idleHandlers];
+        idleHandlers.clear();
+        for (const handler of handlers) {
+          try {
+            handler();
+          } catch {
+            // an idle listener must never break playback
+          }
+        }
+      }, 0);
+    } catch {
+      idleTimer = null;
+    }
+  }
+
+  // Calls handler once, on a later turn, the first time the module is idle
+  // then (also when it is idle already). Returns a function that stops it.
+  function whenIdle(handler) {
+    if (typeof handler !== 'function') {
+      return () => {};
+    }
+    const entry = () => handler();
+    idleHandlers.add(entry);
+    scheduleIdleCheck();
+    return () => {
+      idleHandlers.delete(entry);
+    };
+  }
 
   function copyReport() {
     return {
@@ -311,6 +371,7 @@ export function createAudio({
     try {
       player.onended = null;
       player.onerror = null;
+      player.onplaying = null;
     } catch {
       // ignore
     }
@@ -318,6 +379,7 @@ export function createAudio({
       if (typeof player.removeEventListener === 'function') {
         player.removeEventListener('ended', item.onEnd);
         player.removeEventListener('error', item.onError);
+        player.removeEventListener('playing', item.onPlaying);
       }
     } catch {
       // ignore
@@ -384,6 +446,7 @@ export function createAudio({
     if (continueQueue) {
       pump();
     }
+    scheduleIdleCheck();
   }
 
   function pump() {
@@ -458,6 +521,7 @@ export function createAudio({
     item.player = null;
     item.onEnd = null;
     item.onError = null;
+    item.onPlaying = null;
     recordClipError(kind);
     if (!clip) {
       settle(item, 'error', true);
@@ -489,14 +553,37 @@ export function createAudio({
         playerFailed(item, player, clip, 'clip:error');
       }
     };
+    const stalled = () => {
+      if (live()) {
+        playerFailed(item, player, clip, 'clip:stalled');
+      }
+    };
+    // asked -> started: the first 'playing' stops the START timer and starts
+    // the END timer (clip length + grace). A later 'playing' (after a
+    // rebuffer) changes nothing.
+    let started = false;
+    const onPlaying = () => {
+      if (!clip || started || !live()) {
+        return;
+      }
+      started = true;
+      if (item.timer !== null) {
+        clearTimer(item.timer);
+        item.timer = null;
+      }
+      item.timer = setTimer(stalled, clip.limit);
+    };
     item.onEnd = onEnd;
     item.onError = onError;
+    item.onPlaying = onPlaying;
     try {
       player.onended = onEnd;
       player.onerror = onError;
+      player.onplaying = onPlaying;
       if (typeof player.addEventListener === 'function') {
         player.addEventListener('ended', onEnd);
         player.addEventListener('error', onError);
+        player.addEventListener('playing', onPlaying);
       }
     } catch {
       playerFailed(item, player, clip, 'clip:error');
@@ -521,11 +608,10 @@ export function createAudio({
       return;
     }
     if (clip) {
-      item.timer = setTimer(() => {
-        if (live()) {
-          playerFailed(item, player, clip, 'clip:stalled');
-        }
-      }, clip.limit);
+      // asked: the clip has CLIP_START_MS to start (unless it already did).
+      if (!started) {
+        item.timer = setTimer(stalled, CLIP_START_MS);
+      }
       return;
     }
     item.timer = setTimer(() => expire(item), SAFETY_TIMEOUT_MS);
@@ -612,6 +698,7 @@ export function createAudio({
         timer: null,
         onEnd: null,
         onError: null,
+        onPlaying: null,
       };
       queue.push(item);
       pump();
@@ -649,5 +736,7 @@ export function createAudio({
     setSource,
     getSpeechReport,
     subscribeSpeechReport,
+    isIdle,
+    whenIdle,
   };
 }

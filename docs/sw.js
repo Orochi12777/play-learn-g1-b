@@ -1,10 +1,11 @@
 const CACHE_PREFIX = 'lughati-g1-';
 const APP_VERSION = 'v1';
-const CACHE_REVISION = 'cb3954b2d38302691d016f644630e607102fad07ddd2551722c952b8736c6324';
+const CACHE_REVISION = '882f9d4c925f3f288ec061b1d5896eb9c51d1795abf1b4bfd4d66f3f7cdc0df9';
 const CACHE_VERSION = `${APP_VERSION}-${CACHE_REVISION}`;
 const CACHE_NAME = `${CACHE_PREFIX}${CACHE_VERSION}`;
 const STAGING_CACHE_NAME = `${CACHE_NAME}--staging`;
 const INDEX_URL = 'index.html';
+const VERSION_MESSAGE = 'lughati-g1:version';
 
 const PRECACHE = Object.freeze([
   'index.html',
@@ -81,11 +82,14 @@ const PRECACHE = Object.freeze([
   'js/reward-companion.js',
   'js/reward-ledger.js',
   'js/spoken-form.js',
+  'js/sw-update.js',
   'js/trace-judge.js',
   'js/voice-clips.js',
   'data/items.json',
   'data/lessons.json',
   'data/lessons/u1-meem.json',
+  'LICENSES/credits.json',
+  'LICENSES/fluent-emoji-MIT.txt',
   'assets/character/idle/body-default.svg',
   'assets/character/idle/body-school-uniform.svg',
   'assets/character/idle/body-shirt-blue.svg',
@@ -183,6 +187,17 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(activate());
 });
 
+// Read only: tells a page which cache (and so which build) this worker serves. Diag shows it and
+// js/sw-update.js uses it to reload into a new version once per tab session.
+self.addEventListener('message', (event) => {
+  const data = event ? event.data : null;
+  const port = event && event.ports ? event.ports[0] : null;
+  if (!data || data.type !== VERSION_MESSAGE || !port || typeof port.postMessage !== 'function') {
+    return;
+  }
+  port.postMessage({ type: VERSION_MESSAGE, cacheName: CACHE_NAME });
+});
+
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (!request || request.method !== 'GET') {
@@ -228,6 +243,9 @@ async function install() {
     throw error;
   }
   await caches.delete(STAGING_CACHE_NAME);
+  // Only a complete install gets here: every PRECACHE entry is stored. Take over now instead of
+  // waiting for every tab of the app to close. A failed install threw above and never reaches this.
+  await self.skipWaiting();
 }
 
 async function activate() {

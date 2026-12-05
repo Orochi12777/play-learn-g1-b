@@ -1,0 +1,123 @@
+{
+ "version": 1,
+ "sources": {
+  "original": "Made for this app.",
+  "kenney-cc0": "Kenney, Toon Characters 1 (body and limbs), CC0 1.0 public domain; head, outfits and gifts made for this app.",
+  "fluent-emoji-mit": "Microsoft Fluent Emoji (Flat), from @iconify-json/fluent-emoji-flat 1.2.6, MIT licence: LICENSES/fluent-emoji-MIT.txt"
+ },
+ "files": [
+  {
+   "path": "assets/character/**",
+   "source": "kenney-cc0"
+  },
+  {
+   "path": "assets/items/**",
+   "source": "original"
+  },
+  {
+   "path": "assets/lessons/**",
+   "source": "original"
+  },
+  {
+   "path": "assets/favicon.svg",
+   "source": "original"
+  },
+  {
+   "path": "assets/gift.svg",
+   "source": "original"
+  },
+  {
+   "path": "assets/happy.svg",
+   "source": "original"
+  },
+  {
+   "path": "assets/home.svg",
+   "source": "original"
+  },
+  {
+   "path": "assets/icon.svg",
+   "source": "original"
+  },
+  {
+   "path": "assets/retry.svg",
+   "source": "original"
+  },
+  {
+   "path": "assets/speaker.svg",
+   "source": "original"
+  },
+  {
+   "path": "assets/star.svg",
+   "source": "original"
+  },
+  {
+   "path": "assets/start.svg",
+   "source": "original"
+  },
+  {
+   "path": "assets/words/bayt.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "house"
+  },
+  {
+   "path": "assets/words/fam.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "mouth"
+  },
+  {
+   "path": "assets/words/jamal.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "camel"
+  },
+  {
+   "path": "assets/words/kura.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "soccer-ball"
+  },
+  {
+   "path": "assets/words/maama.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "woman-with-headscarf-medium"
+  },
+  {
+   "path": "assets/words/mawz.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "banana"
+  },
+  {
+   "path": "assets/words/miftaah.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "key"
+  },
+  {
+   "path": "assets/words/qalam.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "pencil"
+  },
+  {
+   "path": "assets/words/qamar.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "crescent-moon"
+  },
+  {
+   "path": "assets/words/samaka.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "fish"
+  },
+  {
+   "path": "assets/words/shajara.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "deciduous-tree"
+  },
+  {
+   "path": "assets/words/shams.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "sun"
+  },
+  {
+   "path": "assets/words/warda.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "rose"
+  }
+ ]
+}

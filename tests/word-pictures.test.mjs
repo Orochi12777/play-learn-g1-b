@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 
@@ -153,3 +154,4 @@ test('every word picture is in the offline list', () => {
     assert.ok(entries.includes(relativePath), `${relativePath} is missing from PRECACHE`);
   }
 });
+

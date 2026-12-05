@@ -86,6 +86,7 @@ export function mountDiag({
   navigator: nav = globalThis.navigator,
   Utterance = globalThis.SpeechSynthesisUtterance,
   audio = null,
+  updates = null,
 } = {}) {
   if (!doc) {
     return null;
@@ -129,6 +130,15 @@ export function mountDiag({
   const ua = addText(doc, body, 'p', '', 'diag-ua', 'diag-line');
   const viewport = addText(doc, body, 'p', '', 'diag-viewport', 'diag-line');
   const support = addText(doc, body, 'p', '', 'diag-speech-support', 'diag-line');
+  const versionLine = addText(doc, body, 'p', 'version: unknown', 'diag-version', 'diag-line');
+  const waitingLine = addText(
+    doc,
+    body,
+    'p',
+    'new version waiting: no',
+    'diag-update-waiting',
+    'diag-line',
+  );
 
   addText(doc, body, 'p', 'Voices:', 'diag-voices-label', 'diag-label');
   const voicesList = doc.createElement('ul');
@@ -200,6 +210,7 @@ export function mountDiag({
 
   let diagFirstSpeech = null;
   let unsubscribeReport = null;
+  let unsubscribeUpdates = null;
   const counts = {
     pointerdown: 0,
     pointermove: 0,
@@ -253,6 +264,20 @@ export function mountDiag({
         : first
           ? 'first speech: after a tap'
           : 'first speech: not after a tap';
+  }
+
+  // The build RUNNING in this page (not the newest one in the cache) and whether a newer one waits.
+  function renderUpdate() {
+    let status = null;
+    try {
+      status = updates && typeof updates.getStatus === 'function' ? updates.getStatus() : null;
+    } catch {
+      status = null;
+    }
+    const running =
+      status && typeof status.running === 'string' && status.running ? status.running : 'unknown';
+    versionLine.textContent = `version: ${running}`;
+    waitingLine.textContent = `new version waiting: ${status && status.waiting === true ? 'yes' : 'no'}`;
   }
 
   function appendSpeechEvent(text) {
@@ -395,6 +420,7 @@ export function mountDiag({
 
   renderVoices();
   renderReport();
+  renderUpdate();
   renderPointerLog();
 
   speakTest.addEventListener('click', runSpeakTest);
@@ -406,10 +432,21 @@ export function mountDiag({
   if (audio && typeof audio.subscribeSpeechReport === 'function') {
     unsubscribeReport = audio.subscribeSpeechReport(renderReport);
   }
+  if (updates && typeof updates.subscribe === 'function') {
+    try {
+      unsubscribeUpdates = updates.subscribe(renderUpdate);
+    } catch {
+      unsubscribeUpdates = null;
+    }
+  }
   root.__diagCleanup = () => {
     if (unsubscribeReport) {
       unsubscribeReport();
       unsubscribeReport = null;
+    }
+    if (typeof unsubscribeUpdates === 'function') {
+      unsubscribeUpdates();
+      unsubscribeUpdates = null;
     }
   };
 
