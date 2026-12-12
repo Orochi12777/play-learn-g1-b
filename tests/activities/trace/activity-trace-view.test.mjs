@@ -9,6 +9,7 @@ import {
   TRACE_FORM_ORDER,
   TRACE_PRAISE,
   TRACE_WRONG_FEEDBACK,
+  traceTouchAimOffset,
 } from '../../../docs/activities/trace/activity-trace-logic.js';
 import { createFakeDom } from '../../support/fake-dom.mjs';
 import { activityData, lessonWith } from '../../support/lesson-activities.mjs';
@@ -165,6 +166,13 @@ function pointsForStroke(stroke) {
 const SCREEN_SCALE = 3.5;
 const SCREEN_LEFT = 37;
 const SCREEN_TOP = 112;
+// These fake touch events carry no contact height, so the touch aim lift is the
+// documented fallback (40 px -> 10 px), converted into viewBox units.
+const TOUCH_LIFT = traceTouchAimOffset('touch', undefined) / SCREEN_SCALE;
+
+function lifted(point) {
+  return { x: point.x, y: point.y - TOUCH_LIFT };
+}
 
 function screenMatrix(surfaceElement) {
   const [minX, minY] = surfaceElement
@@ -579,7 +587,7 @@ test("trace: the finger's line is drawn while dragging", () => {
   assert.ok(ink, 'no .activity-trace-ink polyline in the surface while dragging');
   assert.equal(ink.tagName, 'POLYLINE');
   assert.ok(ink.classList.contains('activity-trace-ink'));
-  assertPointsClose(inkPoints(ink), drawn);
+  assertPointsClose(inkPoints(ink), drawn.map(lifted));
 });
 
 test('trace: a wrong attempt is visible without sound', async () => {

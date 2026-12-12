@@ -28,6 +28,30 @@ export const TRACE_LOUPE_GAP = 60;
 export const TRACE_LOUPE_MARGIN = 8;
 export const TRACE_LOUPE_ZOOM = 2.5;
 
+// A touchscreen reports the middle of the finger's contact, a little below the
+// point the child aims at with the fingertip. For touch only, lift every point
+// by k CSS px before it is mapped into the surface. The amount grows a little
+// with the contact height (a bigger contact means a bigger finger), but stays
+// within a small, safe range. Pen and mouse are reported exactly and get k = 0.
+export const TRACE_TOUCH_AIM_MIN_PX = 6;
+export const TRACE_TOUCH_AIM_MAX_PX = 14;
+export const TRACE_TOUCH_AIM_FALLBACK_HEIGHT = 40;
+
+export function traceTouchAimOffset(pointerType, height) {
+  if (pointerType !== 'touch') {
+    return 0;
+  }
+  const contactHeight =
+    Number.isFinite(height) && height > 1
+      ? height
+      : TRACE_TOUCH_AIM_FALLBACK_HEIGHT;
+  const aim = Math.round(0.25 * contactHeight);
+  return Math.min(
+    TRACE_TOUCH_AIM_MAX_PX,
+    Math.max(TRACE_TOUCH_AIM_MIN_PX, aim),
+  );
+}
+
 function finiteNumber(value) {
   return Number.isFinite(value) ? value : null;
 }

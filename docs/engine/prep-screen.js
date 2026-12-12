@@ -74,6 +74,7 @@ export function createPrepScreen({
   registry = DEFAULT_ACTIVITY_REGISTRY,
   showScreen,
   onHome,
+  resumeStore,
 } = {}) {
   const document =
     doc ||
@@ -89,6 +90,51 @@ export function createPrepScreen({
   let advanceTimer = null;
   let activityApi = null;
   let activityView = null;
+
+  function resumeIndexFor(game) {
+    if (!resumeStore || !game || typeof game.id !== 'string') {
+      return 0;
+    }
+    let point = null;
+    try {
+      point = resumeStore.getPrep(game.id);
+    } catch {
+      point = null;
+    }
+    if (!point) {
+      return 0;
+    }
+    const total = Array.isArray(game.activities) ? game.activities.length : 0;
+    const index = point.activityIndex;
+    if (!Number.isSafeInteger(index) || index < 0 || index > total) {
+      try {
+        resumeStore.clearPrep(game.id);
+      } catch {
+      }
+      return 0;
+    }
+    return index;
+  }
+
+  function rememberRound(index) {
+    if (!resumeStore || !currentGame || typeof currentGame.id !== 'string') {
+      return;
+    }
+    try {
+      resumeStore.setPrep(currentGame.id, { activityIndex: index });
+    } catch {
+    }
+  }
+
+  function forgetRound(gameId) {
+    if (!resumeStore || typeof gameId !== 'string') {
+      return;
+    }
+    try {
+      resumeStore.clearPrep(gameId);
+    } catch {
+    }
+  }
 
   function show(name) {
     if (typeof showScreen === 'function') {
@@ -218,6 +264,7 @@ export function createPrepScreen({
       return;
     }
     activityDone = true;
+    rememberRound(activityIndex + 1);
     if (nextButton) {
       nextButton.hidden = false;
     }
@@ -235,12 +282,22 @@ export function createPrepScreen({
     clearAdvanceTimer();
     clearActivity();
     currentGame = game;
-    activityIndex = 0;
+    activityIndex = resumeIndexFor(game);
     activityDone = false;
     if (gameScreen) {
       gameScreen.hidden = false;
     }
     show('prepGame');
+    if (activityIndex >= game.activities.length) {
+      // Every round was reported done but the game was never ticked. Do not
+      // finish (and speak the praise) behind the child's back: show the last
+      // round's «next» so one tap finishes the game, as before.
+      activityDone = true;
+      if (nextButton) {
+        nextButton.hidden = false;
+      }
+      return;
+    }
     mountRound();
   }
 
@@ -280,6 +337,7 @@ export function createPrepScreen({
     speakFinalPraise();
     if (game && typeof game.id === 'string') {
       saveDone(game.id);
+      forgetRound(game.id);
     }
     currentGame = null;
     activityIndex = 0;
@@ -302,6 +360,7 @@ export function createPrepScreen({
     }
     activityIndex += 1;
     if (activityIndex < currentGame.activities.length) {
+      rememberRound(activityIndex);
       mountRound();
     } else {
       finishGame();

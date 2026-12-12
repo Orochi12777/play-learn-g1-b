@@ -671,9 +671,106 @@ export function createQuizEngine(input, options = {}) {
     return beginRun(source);
   }
 
+  // A JSON-safe snapshot of a run that is not finished. It names questions by
+  // id, so it is refused when the lesson file no longer has those questions.
+  function exportState() {
+    if (status !== 'ready' && status !== 'active' && status !== 'review') {
+      return null;
+    }
+    return {
+      status,
+      attempt,
+      index,
+      questionIds: runQuestions.map((question) => question.id),
+      verdicts: verdicts.slice(),
+    };
+  }
+
+  function restoreState(value) {
+    if (!isPlainObject(value)) {
+      return false;
+    }
+    const savedStatus = value.status;
+    if (savedStatus !== 'ready' && savedStatus !== 'active' && savedStatus !== 'review') {
+      return false;
+    }
+    if (!Number.isSafeInteger(value.attempt) || value.attempt < 1) {
+      return false;
+    }
+    if (!Number.isSafeInteger(value.index)) {
+      return false;
+    }
+    if (!Array.isArray(value.questionIds) || value.questionIds.length === 0) {
+      return false;
+    }
+    if (
+      !Array.isArray(value.verdicts) ||
+      value.verdicts.length !== value.questionIds.length ||
+      !value.verdicts.every((verdict) => typeof verdict === 'boolean')
+    ) {
+      return false;
+    }
+    if (!questions) {
+      return false;
+    }
+    // A snapshot must name the whole quiz in its current order. A shorter list
+    // that merely uses real ids would let a corrupt value finish the lesson
+    // after skipping questions the child never saw.
+    if (
+      value.questionIds.length !== questions.length ||
+      questions.some((question, position) => value.questionIds[position] !== question.id)
+    ) {
+      return false;
+    }
+    const byId = new Map(questions.map((question) => [question.id, question]));
+    const seen = new Set();
+    const restoredQuestions = [];
+    for (const id of value.questionIds) {
+      if (typeof id !== 'string' || seen.has(id) || !byId.has(id)) {
+        return false;
+      }
+      seen.add(id);
+      restoredQuestions.push(byId.get(id));
+    }
+    if (value.index < 0 || value.index >= restoredQuestions.length) {
+      return false;
+    }
+    if (savedStatus === 'ready' && (value.index !== 0 || value.verdicts.some(Boolean))) {
+      return false;
+    }
+    // In an unfinished run, every question from `index` on is still unanswered.
+    if (savedStatus === 'active' && value.verdicts.slice(value.index).some(Boolean)) {
+      return false;
+    }
+    // A review only exists after at least one wrong answer; an all-correct
+    // review snapshot would show nothing and its redo could never start.
+    if (savedStatus === 'review' && value.verdicts.every(Boolean)) {
+      return false;
+    }
+    if (savedStatus === 'review' && value.index !== restoredQuestions.length - 1) {
+      return false;
+    }
+    let restoredPresentations;
+    try {
+      restoredPresentations = restoredQuestions.map((question, position) =>
+        present(question, value.attempt, position, restoredQuestions.length, randomFn),
+      );
+    } catch {
+      return false;
+    }
+    runQuestions = restoredQuestions;
+    presentations = restoredPresentations;
+    verdicts = value.verdicts.slice();
+    attempt = value.attempt;
+    index = value.index;
+    status = savedStatus;
+    review = savedStatus === 'review' ? buildReview() : null;
+    return true;
+  }
+
   if (questions) {
     beginRun(questions);
   }
 
-  return { getState, getQuestion, getReview, answer, redo };
+  return { getState, getQuestion, getReview, answer, redo, exportState, restoreState };
 }

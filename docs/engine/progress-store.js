@@ -1,4 +1,5 @@
 import { lessonKey } from './lesson-key.js';
+import { RESUME_STORAGE_KEY } from './resume-store.js';
 
 export const PROGRESS_VERSION = 4;
 export const PROGRESS_STORAGE_KEY = 'lughati-g1.progress';
@@ -609,6 +610,11 @@ export function createProgressStore({ storage } = {}) {
       }
     } catch {
       // The main key is already cleared; an old backup is harmless.
+    }
+    try {
+      backend.removeItem(RESUME_STORAGE_KEY);
+    } catch {
+      // The main key is already cleared; an old resume point is harmless.
     }
     state = defaultState();
     mode = 'normal';

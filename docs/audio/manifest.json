@@ -673,6 +673,398 @@
    "file": "audio/stella/stories/s6-p3.mp3",
    "key": "s6-p3",
    "seconds": 2.263
+  },
+  {
+   "text": "بُ",
+   "source_text": "بُ.",
+   "file": "audio/stella/letters/baa-damma.mp3",
+   "key": "baa-damma",
+   "seconds": 0.314
+  },
+  {
+   "text": "بِ",
+   "source_text": "بِ.",
+   "file": "audio/stella/letters/baa-kasra.mp3",
+   "key": "baa-kasra",
+   "seconds": 0.392
+  },
+  {
+   "text": "بَا",
+   "source_text": "بَا.",
+   "file": "audio/stella/letters/baa-alef.mp3",
+   "key": "baa-alef",
+   "seconds": 0.486
+  },
+  {
+   "text": "بُو",
+   "source_text": "بُو.",
+   "file": "audio/stella/letters/baa-waw.mp3",
+   "key": "baa-waw",
+   "seconds": 0.37
+  },
+  {
+   "text": "بِي",
+   "source_text": "بِي.",
+   "file": "audio/stella/letters/baa-yaa.mp3",
+   "key": "baa-yaa",
+   "seconds": 0.319
+  },
+  {
+   "text": "بَاب",
+   "source_text": "بَاب",
+   "file": "audio/stella/words/baab.mp3",
+   "key": "baab",
+   "seconds": 0.514
+  },
+  {
+   "text": "بَقَرَة",
+   "source_text": "بَقَرَة",
+   "file": "audio/stella/words/baqara.mp3",
+   "key": "baqara",
+   "seconds": 0.484
+  },
+  {
+   "text": "كِتَاب",
+   "source_text": "كِتَاب",
+   "file": "audio/stella/words/kitaab.mp3",
+   "key": "kitaab",
+   "seconds": 0.484
+  },
+  {
+   "text": "عِنَب",
+   "source_text": "عِنَب",
+   "file": "audio/stella/words/inab.mp3",
+   "key": "inab",
+   "seconds": 0.433
+  },
+  {
+   "text": "بَحْر",
+   "source_text": "بَحْر",
+   "file": "audio/stella/words/bahr.mp3",
+   "key": "bahr",
+   "seconds": 0.409
+  },
+  {
+   "text": "بَطَّة",
+   "source_text": "بَطَّة",
+   "file": "audio/stella/words/batta.mp3",
+   "key": "batta",
+   "seconds": 0.504
+  },
+  {
+   "text": "دُبّ",
+   "source_text": "دُبّ",
+   "file": "audio/stella/words/dubb.mp3",
+   "key": "dubb",
+   "seconds": 0.319
+  },
+  {
+   "text": "لُ",
+   "source_text": "لُ.",
+   "file": "audio/stella/letters/laam-damma.mp3",
+   "key": "laam-damma",
+   "seconds": 0.393
+  },
+  {
+   "text": "لِ",
+   "source_text": "لِ.",
+   "file": "audio/stella/letters/laam-kasra.mp3",
+   "key": "laam-kasra",
+   "seconds": 0.465
+  },
+  {
+   "text": "لَا",
+   "source_text": "لَا.",
+   "file": "audio/stella/letters/laam-alef.mp3",
+   "key": "laam-alef",
+   "seconds": 0.463
+  },
+  {
+   "text": "لُو",
+   "source_text": "لُو.",
+   "file": "audio/stella/letters/laam-waw.mp3",
+   "key": "laam-waw",
+   "seconds": 0.392
+  },
+  {
+   "text": "لِي",
+   "source_text": "لِي.",
+   "file": "audio/stella/letters/laam-yaa.mp3",
+   "key": "laam-yaa",
+   "seconds": 0.387
+  },
+  {
+   "text": "لَيْمُون",
+   "source_text": "لَيْمُون",
+   "file": "audio/stella/words/laymoon.mp3",
+   "key": "laymoon",
+   "seconds": 0.579
+  },
+  {
+   "text": "فِيل",
+   "source_text": "فِيل",
+   "file": "audio/stella/words/feel.mp3",
+   "key": "feel",
+   "seconds": 0.53
+  },
+  {
+   "text": "نَحْلَة",
+   "source_text": "نَحْلَة",
+   "file": "audio/stella/words/nahla.mp3",
+   "key": "nahla",
+   "seconds": 0.603
+  },
+  {
+   "text": "لَبَن",
+   "source_text": "لَبَن",
+   "file": "audio/stella/words/laban.mp3",
+   "key": "laban",
+   "seconds": 0.465
+  },
+  {
+   "text": "بُلْبُل",
+   "source_text": "بُلْبُل",
+   "file": "audio/stella/words/bulbul.mp3",
+   "key": "bulbul",
+   "seconds": 0.571
+  },
+  {
+   "text": "بُرْتُقَال",
+   "source_text": "بُرْتُقَال",
+   "file": "audio/stella/words/burtuqaal.mp3",
+   "key": "burtuqaal",
+   "seconds": 0.767
+  },
+  {
+   "text": "دَ",
+   "source_text": "دَ.",
+   "file": "audio/stella/letters/daal-fatha.mp3",
+   "key": "daal-fatha",
+   "seconds": 0.56
+  },
+  {
+   "text": "دُ",
+   "source_text": "دُ.",
+   "file": "audio/stella/letters/daal-damma.mp3",
+   "key": "daal-damma",
+   "seconds": 0.502
+  },
+  {
+   "text": "دِ",
+   "source_text": "دِ.",
+   "file": "audio/stella/letters/daal-kasra.mp3",
+   "key": "daal-kasra",
+   "seconds": 0.346
+  },
+  {
+   "text": "دَا",
+   "source_text": "دَا.",
+   "file": "audio/stella/letters/daal-alef.mp3",
+   "key": "daal-alef",
+   "seconds": 0.611
+  },
+  {
+   "text": "دُو",
+   "source_text": "دُو.",
+   "file": "audio/stella/letters/daal-waw.mp3",
+   "key": "daal-waw",
+   "seconds": 0.368
+  },
+  {
+   "text": "دِي",
+   "source_text": "دِي.",
+   "file": "audio/stella/letters/daal-yaa.mp3",
+   "key": "daal-yaa",
+   "seconds": 0.347
+  },
+  {
+   "text": "دِيك",
+   "source_text": "دِيك",
+   "file": "audio/stella/words/deek.mp3",
+   "key": "deek",
+   "seconds": 0.603
+  },
+  {
+   "text": "دَجَاجَة",
+   "source_text": "دَجَاجَة",
+   "file": "audio/stella/words/dajaaja.mp3",
+   "key": "dajaaja",
+   "seconds": 0.573
+  },
+  {
+   "text": "وَلَد",
+   "source_text": "وَلَد",
+   "file": "audio/stella/words/walad.mp3",
+   "key": "walad",
+   "seconds": 0.54
+  },
+  {
+   "text": "يَد",
+   "source_text": "يَد",
+   "file": "audio/stella/words/yad.mp3",
+   "key": "yad",
+   "seconds": 0.499
+  },
+  {
+   "text": "قِرْد",
+   "source_text": "قِرْد",
+   "file": "audio/stella/words/qird.mp3",
+   "key": "qird",
+   "seconds": 0.458
+  },
+  {
+   "text": "دَفْتَر",
+   "source_text": "دَفْتَر",
+   "file": "audio/stella/words/daftar.mp3",
+   "key": "daftar",
+   "seconds": 0.619
+  },
+  {
+   "text": "دَلْو",
+   "source_text": "دَلْو",
+   "file": "audio/stella/words/dalw.mp3",
+   "key": "dalw",
+   "seconds": 0.415
+  },
+  {
+   "text": "نُ",
+   "source_text": "نُ.",
+   "file": "audio/stella/letters/noon-damma.mp3",
+   "key": "noon-damma",
+   "seconds": 0.5
+  },
+  {
+   "text": "نِ",
+   "source_text": "نِ.",
+   "file": "audio/stella/letters/noon-kasra.mp3",
+   "key": "noon-kasra",
+   "seconds": 0.356
+  },
+  {
+   "text": "نَا",
+   "source_text": "نَا.",
+   "file": "audio/stella/letters/noon-alef.mp3",
+   "key": "noon-alef",
+   "seconds": 0.451
+  },
+  {
+   "text": "نُو",
+   "source_text": "نُو.",
+   "file": "audio/stella/letters/noon-waw.mp3",
+   "key": "noon-waw",
+   "seconds": 0.51
+  },
+  {
+   "text": "نِي",
+   "source_text": "نِي.",
+   "file": "audio/stella/letters/noon-yaa.mp3",
+   "key": "noon-yaa",
+   "seconds": 0.323
+  },
+  {
+   "text": "نَمِر",
+   "source_text": "نَمِر",
+   "file": "audio/stella/words/namir.mp3",
+   "key": "namir",
+   "seconds": 0.461
+  },
+  {
+   "text": "نَجْمَة",
+   "source_text": "نَجْمَة",
+   "file": "audio/stella/words/najma.mp3",
+   "key": "najma",
+   "seconds": 0.519
+  },
+  {
+   "text": "عَيْن",
+   "source_text": "عَيْن",
+   "file": "audio/stella/words/ayn.mp3",
+   "key": "ayn",
+   "seconds": 0.554
+  },
+  {
+   "text": "سِنّ",
+   "source_text": "سِنّ",
+   "file": "audio/stella/words/sinn.mp3",
+   "key": "sinn",
+   "seconds": 0.532
+  },
+  {
+   "text": "فِنْجَان",
+   "source_text": "فِنْجَان",
+   "file": "audio/stella/words/finjaan.mp3",
+   "key": "finjaan",
+   "seconds": 0.492
+  },
+  {
+   "text": "رَ",
+   "source_text": "رَ.",
+   "file": "audio/stella/letters/raa-fatha.mp3",
+   "key": "raa-fatha",
+   "seconds": 0.406
+  },
+  {
+   "text": "رُ",
+   "source_text": "رُ.",
+   "file": "audio/stella/letters/raa-damma.mp3",
+   "key": "raa-damma",
+   "seconds": 0.396
+  },
+  {
+   "text": "رِ",
+   "source_text": "رِ.",
+   "file": "audio/stella/letters/raa-kasra.mp3",
+   "key": "raa-kasra",
+   "seconds": 0.282
+  },
+  {
+   "text": "رَا",
+   "source_text": "رَا.",
+   "file": "audio/stella/letters/raa-alef.mp3",
+   "key": "raa-alef",
+   "seconds": 0.375
+  },
+  {
+   "text": "رُو",
+   "source_text": "رُو.",
+   "file": "audio/stella/letters/raa-waw.mp3",
+   "key": "raa-waw",
+   "seconds": 0.406
+  },
+  {
+   "text": "رِي",
+   "source_text": "رِي.",
+   "file": "audio/stella/letters/raa-yaa.mp3",
+   "key": "raa-yaa",
+   "seconds": 0.511
+  },
+  {
+   "text": "أَرْنَب",
+   "source_text": "أَرْنَب",
+   "file": "audio/stella/words/arnab.mp3",
+   "key": "arnab",
+   "seconds": 0.54
+  },
+  {
+   "text": "زَرَافَة",
+   "source_text": "زَرَافَة",
+   "file": "audio/stella/words/zaraafa.mp3",
+   "key": "zaraafa",
+   "seconds": 0.544
+  },
+  {
+   "text": "جَزَر",
+   "source_text": "جَزَر",
+   "file": "audio/stella/words/jazar.mp3",
+   "key": "jazar",
+   "seconds": 0.487
+  },
+  {
+   "text": "رِيشَة",
+   "source_text": "رِيشَة",
+   "file": "audio/stella/words/reesha.mp3",
+   "key": "reesha",
+   "seconds": 0.536
   }
  ]
 }

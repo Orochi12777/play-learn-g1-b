@@ -14,10 +14,12 @@ function orderOf(order) {
   return order.slice();
 }
 
-export function createLessonSteps({ order } = {}) {
+export function createLessonSteps({ order, startIndex = 0 } = {}) {
   const activities = orderOf(order);
   const total = activities.length;
-  let index = 0;
+  let index = Number.isSafeInteger(startIndex)
+    ? Math.min(Math.max(startIndex, 0), total)
+    : 0;
   let done = false;
 
   function current() {

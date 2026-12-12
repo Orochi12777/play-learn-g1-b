@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mount } from '../../../docs/activities/trace/activity-trace.js';
 import { createActivityApi } from '../../../docs/engine/activity-api.js';
-import { TRACE_PRAISE } from '../../../docs/activities/trace/activity-trace-logic.js';
+import { TRACE_PRAISE, traceTouchAimOffset } from '../../../docs/activities/trace/activity-trace-logic.js';
 import { createFakeDom } from '../../support/fake-dom.mjs';
 import { activityData } from '../../support/lesson-activities.mjs';
 
@@ -74,6 +74,13 @@ function meemFingerPoints() {
 const SCREEN_SCALE = 3.5;
 const SCREEN_LEFT = 37;
 const SCREEN_TOP = 112;
+// These fake touch events carry no contact height, so the touch aim lift is the
+// documented fallback (40 px -> 10 px), converted into viewBox units.
+const TOUCH_LIFT = traceTouchAimOffset('touch', undefined) / SCREEN_SCALE;
+
+function lifted(points) {
+  return points.map((point) => ({ x: point.x, y: point.y - TOUCH_LIFT }));
+}
 
 function screenMatrix(surfaceElement) {
   const [minX, minY] = surfaceElement
@@ -250,7 +257,7 @@ test('trace: a stroke whose moves arrive coalesced is drawn and judged from ever
     assert.equal(event.preventCalls, 1, 'a one-point move was not prevented once');
   }
   const singleInk = inkPoints(single.rootElement);
-  assertPointsClose(singleInk, points, 'one by one');
+  assertPointsClose(singleInk, lifted(points), 'one by one');
   up(singleSurface, last);
   assertAccepted(single, 'one by one');
   single.view.destroy();
@@ -312,7 +319,7 @@ test('trace: without getCoalescedEvents, or with an empty list, the event itself
     assert.equal(typeof event.getCoalescedEvents, 'undefined');
     assert.equal(event.preventCalls, 1, 'a move without coalesced points was not prevented once');
   }
-  assertPointsClose(inkPoints(plain.rootElement), points, 'without getCoalescedEvents');
+  assertPointsClose(inkPoints(plain.rootElement), lifted(points), 'without getCoalescedEvents');
   up(plainSurface, last);
   assertAccepted(plain, 'without getCoalescedEvents');
   plain.view.destroy();
@@ -327,7 +334,7 @@ test('trace: without getCoalescedEvents, or with an empty list, the event itself
     emptySurface.dispatchEvent(event);
     assert.equal(event.preventCalls, 1, 'a move with an empty list was not prevented once');
   }
-  assertPointsClose(inkPoints(empty.rootElement), points, 'with an empty list');
+  assertPointsClose(inkPoints(empty.rootElement), lifted(points), 'with an empty list');
   up(emptySurface, last);
   assertAccepted(empty, 'with an empty list');
   empty.view.destroy();

@@ -10,6 +10,7 @@ import {
   TRACE_LOUPE_SIZE,
   TRACE_LOUPE_ZOOM,
   placeTraceLoupe,
+  traceTouchAimOffset,
 } from '../../../docs/activities/trace/activity-trace-logic.js';
 import { createActivityApi } from '../../../docs/engine/activity-api.js';
 import { createFakeDom } from '../../support/fake-dom.mjs';
@@ -23,6 +24,9 @@ const fixture = JSON.parse(
 const SCREEN_SCALE = 3.5;
 const SCREEN_LEFT = 37;
 const SCREEN_TOP = 112;
+// These fake touch events carry no contact height, so the touch aim lift is the
+// documented fallback (40 px -> 10 px), converted into viewBox units.
+const TOUCH_LIFT = traceTouchAimOffset('touch', undefined) / SCREEN_SCALE;
 const LOUPE_CONTENT = TRACE_LOUPE_SIZE - 2 * TRACE_LOUPE_BORDER;
 
 function makeActivity() {
@@ -347,14 +351,18 @@ test('trace loupe: it copies the guide and the child\'s line, centred on the fin
   assert.ok(loupeInk, 'the loupe has no ink polyline');
   assert.equal(loupeInk.tagName, 'POLYLINE');
   assertPointsClose(inkPoints(loupeInk), inkPoints(surfaceInk), 'loupe ink');
-  assertPointsClose(inkPoints(loupeInk), drawn, 'loupe ink follows the finger');
+  const moved = drawn.map((point) => ({
+    x: point.x,
+    y: point.y - TOUCH_LIFT,
+  }));
+  assertPointsClose(inkPoints(loupeInk), moved, 'loupe ink follows the moved finger');
 
   const box = viewBoxOf(svg);
-  const last = drawn[drawn.length - 1];
+  const last = moved[moved.length - 1];
   assert.ok(
     Math.abs(box.minX + box.width / 2 - last.x) < 1e-6 &&
       Math.abs(box.minY + box.height / 2 - last.y) < 1e-6,
-    'the loupe viewBox is not centred on the finger',
+    'the loupe viewBox is not centred on the moved point',
   );
   const loupeScale = LOUPE_CONTENT / box.width;
   assert.ok(
@@ -371,7 +379,7 @@ test('trace loupe: it copies the guide and the child\'s line, centred on the fin
   assert.ok(Math.abs(Number(mark.getAttribute('cx')) - last.x) < 1e-6);
   assert.ok(Math.abs(Number(mark.getAttribute('cy')) - last.y) < 1e-6);
 
-  up(target, last, { pointerType: 'touch' });
+  up(target, drawn[drawn.length - 1], { pointerType: 'touch' });
   view.destroy();
 });
 

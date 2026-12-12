@@ -1,0 +1,313 @@
+{
+  "subject": "ar1",
+  "id": "u1-noon",
+  "letter": "ن",
+  "sounds": {
+    "short": {
+      "fatha": "نَ",
+      "damma": "نُ",
+      "kasra": "نِ"
+    },
+    "long": {
+      "alef": "نَا",
+      "waw": "نُو",
+      "yaa": "نِي"
+    }
+  },
+  "words": [
+    {
+      "id": "word-nahla",
+      "text": "نَحْلَة",
+      "picture": "assets/words/nahla.svg",
+      "audio": "words/nahla"
+    },
+    {
+      "id": "word-namir",
+      "text": "نَمِر",
+      "picture": "assets/words/namir.svg",
+      "audio": "words/namir"
+    },
+    {
+      "id": "word-najma",
+      "text": "نَجْمَة",
+      "picture": "assets/words/najma.svg",
+      "audio": "words/najma"
+    },
+    {
+      "id": "word-laymoon",
+      "text": "لَيْمُون",
+      "picture": "assets/words/laymoon.svg",
+      "audio": "words/laymoon"
+    },
+    {
+      "id": "word-ayn",
+      "text": "عَيْن",
+      "picture": "assets/words/ayn.svg",
+      "audio": "words/ayn"
+    },
+    {
+      "id": "word-sinn",
+      "text": "سِنّ",
+      "picture": "assets/words/sinn.svg",
+      "audio": "words/sinn"
+    },
+    {
+      "id": "word-finjaan",
+      "text": "فِنْجَان",
+      "picture": "assets/words/finjaan.svg",
+      "audio": "words/finjaan"
+    },
+    {
+      "id": "word-laban",
+      "text": "لَبَن",
+      "picture": "assets/words/laban.svg",
+      "audio": "words/laban"
+    }
+  ],
+  "activities": [
+    {
+      "type": "listen-pick",
+      "data": {
+        "picture": "assets/lessons/u1-noon.svg",
+        "prompt": {
+          "kind": "letter",
+          "text": "نَ",
+          "audio": "letters/noon-fatha"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/najma.svg",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/bayt.svg",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/qamar.svg",
+            "correct": false
+          }
+        ]
+      }
+    },
+    {
+      "type": "trace",
+      "data": {
+        "picture": "assets/lessons/u1-noon.svg",
+        "forms": [
+          {
+            "name": "isolated",
+            "start": {
+              "x": 165,
+              "y": 70
+            },
+            "strokes": [
+              "M 165 70 C 168 120 150 135 100 135 C 50 135 32 120 35 70",
+              "M 103 52 L 97 52"
+            ]
+          },
+          {
+            "name": "initial",
+            "start": {
+              "x": 150,
+              "y": 76
+            },
+            "strokes": [
+              "M 150 76 L 145 100 L 60 100",
+              "M 148 56 L 142 56"
+            ]
+          },
+          {
+            "name": "middle",
+            "start": {
+              "x": 185,
+              "y": 100
+            },
+            "strokes": [
+              "M 185 100 L 128 100 L 120 66 L 112 100 L 55 100",
+              "M 123 56 L 117 56"
+            ]
+          },
+          {
+            "name": "final",
+            "start": {
+              "x": 185,
+              "y": 100
+            },
+            "strokes": [
+              "M 185 100 L 162 100 C 160 125 145 135 100 135 C 55 135 35 122 36 72",
+              "M 103 70 L 97 70"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "build-word",
+      "data": {
+        "picture": "assets/words/laban.svg",
+        "word": "لَبَن",
+        "letters": [
+          "ل",
+          "ب",
+          "ن"
+        ]
+      }
+    },
+    {
+      "type": "vowels-madd",
+      "data": {
+        "picture": "assets/lessons/u1-noon.svg",
+        "pairs": [
+          {
+            "short": {
+              "text": "نَ",
+              "audio": "letters/noon-fatha"
+            },
+            "long": {
+              "text": "نَا",
+              "audio": "letters/noon-alef"
+            }
+          },
+          {
+            "short": {
+              "text": "نُ",
+              "audio": "letters/noon-damma"
+            },
+            "long": {
+              "text": "نُو",
+              "audio": "letters/noon-waw"
+            }
+          },
+          {
+            "short": {
+              "text": "نِ",
+              "audio": "letters/noon-kasra"
+            },
+            "long": {
+              "text": "نِي",
+              "audio": "letters/noon-yaa"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "quiz": {
+    "questions": [
+      {
+        "id": "q-listen",
+        "type": "listen-pick-picture",
+        "picture": "assets/speaker.svg",
+        "prompt": {
+          "kind": "word",
+          "text": "نَمِر",
+          "audio": "words/namir"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/namir.svg",
+            "text": "نَمِر",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/baqara.svg",
+            "text": "بَقَرَة",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/kura.svg",
+            "text": "كُرَة",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-match",
+        "type": "match-word-picture",
+        "picture": "assets/speaker.svg",
+        "word": {
+          "text": "فِنْجَان",
+          "audio": "words/finjaan"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/finjaan.svg",
+            "text": "فِنْجَان",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/kura.svg",
+            "text": "كُرَة",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/bayt.svg",
+            "text": "بَيْت",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-letter-start",
+        "type": "pick-letter-in-word",
+        "picture": "assets/words/nahla.svg",
+        "word": {
+          "text": "نَحْلَة",
+          "audio": "words/nahla"
+        },
+        "choices": [
+          {
+            "letter": "ن",
+            "correct": true
+          },
+          {
+            "letter": "ب",
+            "correct": false
+          },
+          {
+            "letter": "م",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-letter-end",
+        "type": "pick-letter-in-word",
+        "picture": "assets/words/laymoon.svg",
+        "word": {
+          "text": "لَيْمُون",
+          "audio": "words/laymoon"
+        },
+        "choices": [
+          {
+            "letter": "ن",
+            "correct": true
+          },
+          {
+            "letter": "ب",
+            "correct": false
+          },
+          {
+            "letter": "د",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-order",
+        "type": "order-letters",
+        "picture": "assets/words/laban.svg",
+        "word": {
+          "text": "لَبَن",
+          "audio": "words/laban"
+        },
+        "letters": [
+          "ل",
+          "ب",
+          "ن"
+        ]
+      }
+    ]
+  }
+}

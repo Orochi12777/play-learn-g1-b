@@ -10,6 +10,7 @@ import {
   createTraceGame,
   placeTraceLoupe,
   traceDemoAt,
+  traceTouchAimOffset,
 } from './activity-trace-logic.js';
 import { resolveTraceTolerances } from './trace-judge.js';
 
@@ -271,16 +272,23 @@ function throughBoundingRect(svg, box, clientX, clientY) {
 }
 
 // Maps a pointer event to the surface's viewBox units. Only clientX/clientY
-// are used: event.x/y are viewport pixels too, and offsetX/Y are CSS pixels.
+// are used for the position (event.x/y are viewport pixels too, and offsetX/Y
+// are CSS pixels); pointerType and height only decide the touch aim lift.
 export function surfacePoint(svg, box, event) {
   if (!event || !svg || !box) {
     return null;
   }
   const clientX = event.clientX;
-  const clientY = event.clientY;
-  if (!Number.isFinite(clientX) || !Number.isFinite(clientY)) {
+  const reportedY = event.clientY;
+  if (!Number.isFinite(clientX) || !Number.isFinite(reportedY)) {
     return null;
   }
+  // The finger's contact sits below the fingertip the child aims with, so a
+  // touch is lifted here, before it is mapped, for the ink, the judge, the
+  // start hint and the loupe view alike. This is the one place a client point
+  // is read. Pen and mouse are lifted by 0.
+  const clientY =
+    reportedY - traceTouchAimOffset(event.pointerType, event.height);
   const fromMatrix = throughScreenMatrix(svg, clientX, clientY);
   if (fromMatrix) {
     return fromMatrix;

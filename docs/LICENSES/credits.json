@@ -465,6 +465,96 @@
    "path": "assets/words/zahra.svg",
    "source": "fluent-emoji-mit",
    "icon": "tulip"
+  },
+  {
+   "path": "assets/words/batta.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "duck"
+  },
+  {
+   "path": "assets/words/dubb.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "bear"
+  },
+  {
+   "path": "assets/words/laban.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "glass-of-milk"
+  },
+  {
+   "path": "assets/words/bulbul.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "bird"
+  },
+  {
+   "path": "assets/words/burtuqaal.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "tangerine"
+  },
+  {
+   "path": "assets/words/deek.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "rooster"
+  },
+  {
+   "path": "assets/words/dajaaja.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "chicken"
+  },
+  {
+   "path": "assets/words/walad.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "boy-medium"
+  },
+  {
+   "path": "assets/words/yad.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "raised-hand-medium"
+  },
+  {
+   "path": "assets/words/dalw.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "bucket"
+  },
+  {
+   "path": "assets/words/namir.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "tiger-face"
+  },
+  {
+   "path": "assets/words/najma.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "star"
+  },
+  {
+   "path": "assets/words/ayn.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "eye"
+  },
+  {
+   "path": "assets/words/finjaan.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "hot-beverage"
+  },
+  {
+   "path": "assets/words/arnab.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "rabbit-face"
+  },
+  {
+   "path": "assets/words/zaraafa.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "giraffe"
+  },
+  {
+   "path": "assets/words/jazar.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "carrot"
+  },
+  {
+   "path": "assets/words/reesha.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "feather"
   }
  ]
 }

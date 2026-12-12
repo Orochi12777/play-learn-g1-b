@@ -1,6 +1,7 @@
 import { APP_NAME } from './core.js';
 import { createAudio } from './audio.js';
 import { createProgressStore } from './progress-store.js';
+import { createResumeStore } from './resume-store.js';
 import { lessonKey } from './lesson-key.js';
 import { createLessonFlow, createRewardLedger } from './lesson-flow.js';
 import { createLoadFailureView } from './load-failure.js';
@@ -43,6 +44,7 @@ export function requestPersistentStorage(manager = persistentStorageManager()) {
 
 const audio = createAudio();
 const store = createProgressStore();
+const resumeStore = createResumeStore();
 const companionPresenter = createCompanionPresenter({
   getState: () => store.getState(),
 });
@@ -672,6 +674,17 @@ function startQuizFromLesson() {
   }
 }
 
+function rememberActivity(lesson, progress) {
+  const key = lessonKeyFor(lesson);
+  if (key === null || !progress || !Number.isSafeInteger(progress.completed)) {
+    return;
+  }
+  try {
+    resumeStore.setLesson(key, { activityIndex: progress.completed, quiz: null });
+  } catch {
+  }
+}
+
 async function openLesson(lesson) {
   if (!flow) {
     return;
@@ -680,14 +693,29 @@ async function openLesson(lesson) {
     lessonScreen.close();
   }
   loadedLessonData = null;
-  await flow.openLesson(lesson);
+  const opened = await flow.openLesson(lesson);
   if (flow.getState().screen !== 'lesson') {
     return;
   }
+  if (opened && opened.quizResumed === true && flow.resumeQuiz()) {
+    tileKey = null;
+    tileOrder = [];
+    if (flow.getState().screen === 'review') {
+      renderReview();
+    } else {
+      renderQuiz();
+    }
+    return;
+  }
+  const startIndex =
+    opened && Number.isSafeInteger(opened.activityIndex) ? opened.activityIndex : 0;
   if (
     lessonScreen &&
     loadedLessonData &&
-    lessonScreen.open(loadedLessonData, lesson)
+    lessonScreen.open(loadedLessonData, {
+      startIndex,
+      onProgress: (progress) => rememberActivity(lesson, progress),
+    })
   ) {
     showScreen('lesson');
     dom.homeButton?.focus();
@@ -966,6 +994,7 @@ async function loadContent() {
     ledger,
     audio,
     taughtLetters,
+    resumeStore,
     loadLesson: async (lesson) => {
       const data = await loadLessonData(lesson, { taughtLetters });
       loadedLessonData = data;
@@ -1009,6 +1038,7 @@ export async function start() {
     audio,
     data: { version: 1, groups: [] },
     showScreen,
+    resumeStore,
   });
   await loadContent();
   await clipsLoad;

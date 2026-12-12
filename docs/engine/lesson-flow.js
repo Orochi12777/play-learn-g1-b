@@ -73,6 +73,7 @@ export function createLessonFlow({
   taughtLetters = [],
   random,
   redoScope,
+  resumeStore,
 } = {}) {
   let screen = 'home';
   let selected = null;
@@ -81,6 +82,45 @@ export function createLessonFlow({
   let reward = null;
   let redoSpeech = null;
   let reviewSpeechToken = 0;
+  let activityTotal = 0;
+  let quizResumed = false;
+
+  function readResumePoint() {
+    if (!resumeStore || selectedKey === null) {
+      return null;
+    }
+    try {
+      return resumeStore.getLesson(selectedKey);
+    } catch {
+      return null;
+    }
+  }
+
+  function writeResumePoint(point) {
+    if (!resumeStore || selectedKey === null) {
+      return;
+    }
+    try {
+      if (point === null) {
+        resumeStore.clearLesson(selectedKey);
+      } else {
+        resumeStore.setLesson(selectedKey, point);
+      }
+    } catch {
+    }
+  }
+
+  function writeQuizResume() {
+    if (!engine || selectedKey === null) {
+      return;
+    }
+    const snapshot =
+      typeof engine.exportState === 'function' ? engine.exportState() : null;
+    if (!snapshot) {
+      return;
+    }
+    writeResumePoint({ activityIndex: activityTotal, quiz: snapshot });
+  }
 
   function speak(input) {
     if (!audio) {
@@ -122,19 +162,24 @@ export function createLessonFlow({
 
   async function openLesson(lesson) {
     if (!isLesson(lesson)) {
-      return { screen, quizAvailable: false };
+      return { screen, quizAvailable: false, activityIndex: 0, quizResumed: false };
     }
     selected = lesson;
     selectedKey = keyOf(lesson);
     engine = null;
     reward = null;
     screen = 'lesson';
+    activityTotal = 0;
+    quizResumed = false;
 
     const loader =
       typeof loadLesson === 'function'
         ? loadLesson
         : (value) => loadLessonData(value, { taughtLetters });
 
+    // A transient load failure must not touch the saved point: the spec only
+    // lets a broken or outdated point be ignored, not erased by a failed fetch.
+    let loaded = false;
     if (selectedKey !== null) {
       let data = null;
       try {
@@ -143,9 +188,11 @@ export function createLessonFlow({
         data = null;
       }
       if (selected !== lesson || screen !== 'lesson') {
-        return { screen, quizAvailable: false };
+        return { screen, quizAvailable: false, activityIndex: 0, quizResumed: false };
       }
       if (data) {
+        loaded = true;
+        activityTotal = Array.isArray(data.activities) ? data.activities.length : 0;
         try {
           const options = typeof random === 'function' ? { random } : {};
           if (redoScope !== undefined) {
@@ -161,7 +208,36 @@ export function createLessonFlow({
       }
     }
 
-    return { screen, quizAvailable: engine !== null };
+    let activityIndex = 0;
+    // When the lesson file could not be read, keep any saved point untouched so
+    // a retry on the next open can still continue where the child stopped.
+    const point = loaded ? readResumePoint() : null;
+    if (point) {
+      const validIndex =
+        Number.isSafeInteger(point.activityIndex) &&
+        point.activityIndex >= 0 &&
+        point.activityIndex <= activityTotal;
+      const hasQuiz = point.quiz !== null && point.quiz !== undefined;
+      let restored = false;
+      if (hasQuiz && validIndex && point.activityIndex === activityTotal && engine) {
+        try {
+          restored =
+            typeof engine.restoreState === 'function'
+              ? engine.restoreState(point.quiz)
+              : false;
+        } catch {
+          restored = false;
+        }
+      }
+      if (!validIndex || (hasQuiz && !restored)) {
+        writeResumePoint(null);
+      } else {
+        activityIndex = point.activityIndex;
+        quizResumed = restored;
+      }
+    }
+
+    return { screen, quizAvailable: engine !== null, activityIndex, quizResumed };
   }
 
   function quizAvailable() {
@@ -180,6 +256,26 @@ export function createLessonFlow({
       return startAttempt();
     }
     screen = 'quiz';
+    writeQuizResume();
+    return true;
+  }
+
+  // Opens a quiz that a saved snapshot restored. A review snapshot opens the
+  // review screen instead of starting the redo by itself.
+  function resumeQuiz() {
+    if (!engine || screen !== 'lesson') {
+      return false;
+    }
+    const state = engine.getState();
+    if (state.status === 'invalid' || state.status === 'passed') {
+      return false;
+    }
+    if (state.status === 'review') {
+      reward = null;
+      screen = 'review';
+      return true;
+    }
+    screen = 'quiz';
     return true;
   }
 
@@ -196,6 +292,7 @@ export function createLessonFlow({
     }
     const result = engine.answer(reference);
     if (result && result.allCorrect === true) {
+      writeResumePoint(null);
       let saved = { starAwarded: false };
       if (ledger && selectedKey !== null) {
         try {
@@ -220,8 +317,11 @@ export function createLessonFlow({
     } else if (result && result.review === true) {
       reward = null;
       screen = 'review';
+      writeQuizResume();
       const phrase = speak(REDO_PHRASE);
       startReviewSpeech(phrase);
+    } else if (result && result.accepted === true) {
+      writeQuizResume();
     }
     return result;
   }
@@ -286,6 +386,7 @@ export function createLessonFlow({
     reviewSpeechToken += 1;
     screen = 'quiz';
     reward = null;
+    writeQuizResume();
     const phrase = speak(REDO_PHRASE);
     redoSpeech =
       phrase && typeof phrase.then === 'function' ? phrase : Promise.resolve();
@@ -379,6 +480,7 @@ export function createLessonFlow({
     openLesson,
     quizAvailable,
     startQuiz,
+    resumeQuiz,
     getQuestion,
     answer,
     getReview,

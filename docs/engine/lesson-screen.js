@@ -110,7 +110,18 @@ export function createLessonScreen({
   let view = null;
   let activityApi = null;
   let entries = null;
+  let progressListener = null;
   let closed = true;
+
+  function notifyProgress() {
+    if (typeof progressListener !== 'function' || !steps) {
+      return;
+    }
+    try {
+      progressListener(steps.getState());
+    } catch {
+    }
+  }
 
   function speak(input) {
     try {
@@ -179,6 +190,7 @@ export function createLessonScreen({
         }
         speak(NEXT_LABEL);
         const next = steps.advance();
+        notifyProgress();
         if (next === QUIZ_READY) {
           setStep(QUIZ_READY);
           renderActions();
@@ -215,6 +227,7 @@ export function createLessonScreen({
     if (!steps.reportDone()) {
       return;
     }
+    notifyProgress();
     if (steps.quizReady()) {
       setStep(QUIZ_READY);
     }
@@ -251,12 +264,16 @@ export function createLessonScreen({
     renderActions();
   }
 
-  function open(data) {
+  function open(data, options = {}) {
     close();
     const list = playList(data, activities);
     if (!list) {
       return false;
     }
+    const startIndex =
+      options && Number.isSafeInteger(options.startIndex) ? options.startIndex : 0;
+    progressListener =
+      options && typeof options.onProgress === 'function' ? options.onProgress : null;
     entries = list;
     closed = false;
     if (pictureHost) {
@@ -269,7 +286,10 @@ export function createLessonScreen({
       actionsHost.replaceChildren();
     }
     // The order is the lesson file's, never a list kept in code.
-    steps = createLessonSteps({ order: entries.map((entry) => entry.type) });
+    steps = createLessonSteps({
+      order: entries.map((entry) => entry.type),
+      startIndex,
+    });
     mountCurrent();
     return true;
   }
@@ -278,6 +298,7 @@ export function createLessonScreen({
     destroyActivity();
     steps = null;
     entries = null;
+    progressListener = null;
     closed = true;
     setStep(null);
     if (actionsHost) {
@@ -295,5 +316,12 @@ export function createLessonScreen({
     return steps.getStep();
   }
 
-  return { open, close, getStep };
+  function getProgress() {
+    if (!steps) {
+      return null;
+    }
+    return steps.getState();
+  }
+
+  return { open, close, getStep, getProgress };
 }
