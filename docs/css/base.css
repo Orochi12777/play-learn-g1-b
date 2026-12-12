@@ -41,6 +41,14 @@ body {
     radial-gradient(circle at 85% 20%, rgba(121, 224, 195, 0.55) 0 10%, transparent 11%),
     radial-gradient(circle at 80% 85%, rgba(155, 140, 255, 0.45) 0 14%, transparent 15%),
     linear-gradient(160deg, var(--sky) 0%, var(--cream) 55%, #ffe9ef 100%);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+img {
+  -webkit-user-drag: none;
+  user-drag: none;
 }
 
 [hidden] {
@@ -796,6 +804,9 @@ body {
   width: 100%;
   height: 100%;
   min-height: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .activity-trace-picture {

@@ -13,6 +13,23 @@ import { createSwUpdate, createUpdateCheck } from './sw-update.js';
 import { createClipLookup } from './voice-clips.js';
 import { createPrepScreen } from './prep-screen.js';
 
+// A long press anywhere (a picture, a button or the trace surface) must never
+// open the browser's menu or start a text selection. This is the one place for
+// the whole app: cancel the event in the capture phase on the document, before
+// any screen sees it, and never stop the tap, touch, drag or trace itself.
+function cancelContextMenu(event) {
+  if (event && typeof event.preventDefault === 'function') {
+    event.preventDefault();
+  }
+}
+
+export function installNoLongPressMenu(doc = globalThis.document) {
+  if (!doc || typeof doc.addEventListener !== 'function') {
+    return;
+  }
+  doc.addEventListener('contextmenu', cancelContextMenu, { capture: true });
+}
+
 function persistentStorageManager() {
   try {
     if (
@@ -1006,6 +1023,7 @@ async function loadContent() {
 }
 
 export async function start() {
+  installNoLongPressMenu();
   const clipsLoad = loadVoiceClips();
   bindDom();
   watchClipFailures();
@@ -1045,6 +1063,7 @@ export async function start() {
 }
 
 if (typeof document !== 'undefined') {
+  installNoLongPressMenu(document);
   registerServiceWorker();
   requestPersistentStorage();
 
