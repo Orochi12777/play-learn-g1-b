@@ -1,7 +1,15 @@
 import {
+  TRACE_DEMO_FADE_MS,
+  TRACE_DEMO_MARKER_PX,
+  TRACE_DEMO_REDUCED_HOLD_MS,
+  TRACE_LOUPE_BORDER,
+  TRACE_LOUPE_SIZE,
+  TRACE_LOUPE_ZOOM,
   TRACE_PRAISE,
   TRACE_WRONG_FEEDBACK,
   createTraceGame,
+  placeTraceLoupe,
+  traceDemoAt,
 } from './activity-trace-logic.js';
 import { resolveTraceTolerances } from './trace-judge.js';
 
@@ -21,7 +29,17 @@ const START_CLASS = 'activity-trace-start-dot';
 const START_HINT_CLASS = 'activity-trace-start-hint';
 const START_PULSE_CLASS = 'activity-trace-start-pulse';
 const INK_CLASS = 'activity-trace-ink';
+const LOUPE_CLASS = 'activity-trace-loupe';
+const LOUPE_MARK_CLASS = 'activity-trace-loupe-mark';
+const CONTROLS_CLASS = 'activity-trace-controls';
+const REPLAY_CLASS = 'activity-trace-demo-replay touch-target';
+const REPLAY_LABEL = 'شاهد';
+const DEMO_CLASS = 'activity-trace-demo';
+const DEMO_INK_CLASS = 'activity-trace-demo-ink';
+const DEMO_FADING_CLASS = 'activity-trace-demo-fading';
+const DEMO_FRAME_MS = 30;
 const WRONG_STATE_MS = 1000;
+const LOUPE_CONTENT_SIZE = TRACE_LOUPE_SIZE - 2 * TRACE_LOUPE_BORDER;
 
 let nextInstanceId = 1;
 
@@ -167,6 +185,17 @@ function picture(document, src, className) {
   return image;
 }
 
+function replayPicture(document) {
+  const svg = createSvg(document, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  const triangle = createSvg(document, 'path');
+  triangle.setAttribute('d', 'M8 5v14l11-7z');
+  triangle.setAttribute('fill', 'currentColor');
+  svg.append(triangle);
+  return svg;
+}
+
 function throughScreenMatrix(svg, clientX, clientY) {
   if (typeof svg.getScreenCTM !== 'function') {
     return null;
@@ -283,6 +312,44 @@ function cssPixelsPerUnit(svg) {
   return Math.min(...scales);
 }
 
+function viewportSize(document) {
+  const view = document && document.defaultView;
+  if (
+    view &&
+    Number.isFinite(view.innerWidth) &&
+    Number.isFinite(view.innerHeight) &&
+    view.innerWidth > 0 &&
+    view.innerHeight > 0
+  ) {
+    return { width: view.innerWidth, height: view.innerHeight };
+  }
+  if (
+    Number.isFinite(globalThis.innerWidth) &&
+    Number.isFinite(globalThis.innerHeight) &&
+    globalThis.innerWidth > 0 &&
+    globalThis.innerHeight > 0
+  ) {
+    return { width: globalThis.innerWidth, height: globalThis.innerHeight };
+  }
+  const root = document && document.documentElement;
+  const width = root && Number.isFinite(root.clientWidth) ? root.clientWidth : 0;
+  const height =
+    root && Number.isFinite(root.clientHeight) ? root.clientHeight : 0;
+  return { width, height };
+}
+
+function loupeSpanFor(pxPerUnit) {
+  const surfaceScale =
+    Number.isFinite(pxPerUnit) && pxPerUnit > 0 ? pxPerUnit : 1;
+  return LOUPE_CONTENT_SIZE / (surfaceScale * TRACE_LOUPE_ZOOM);
+}
+
+function showsLoupe(event) {
+  return Boolean(
+    event && (event.pointerType === 'touch' || event.pointerType === 'pen'),
+  );
+}
+
 // The points a pointermove carries in getCoalescedEvents(), or null when the
 // browser gives none (no such method, an error, or an empty list).
 function coalescedMoves(event) {
@@ -342,6 +409,11 @@ export function mount(container, data, api) {
   let ink = null;
   let wrongTimer = null;
   let currentPxPerUnit = null;
+  let loupe = null;
+  let loupeSvg = null;
+  let loupeInk = null;
+  let loupeMark = null;
+  let demo = null;
 
   const root = document.createElement('div');
   root.className = ROOT_CLASS;
@@ -354,6 +426,9 @@ export function mount(container, data, api) {
       picture(document, assetFrom(api, initialState.picture), PICTURE_CLASS),
     );
   }
+
+  const controls = document.createElement('div');
+  controls.className = CONTROLS_CLASS;
 
   const prompt =
     initialState.prompt &&
@@ -373,8 +448,22 @@ export function mount(container, data, api) {
       }
       speak(prompt);
     });
-    root.append(speaker);
+    controls.append(speaker);
   }
+
+  const replay = document.createElement('button');
+  replay.type = 'button';
+  replay.className = REPLAY_CLASS;
+  replay.setAttribute('aria-label', REPLAY_LABEL);
+  replay.append(replayPicture(document));
+  replay.addEventListener('click', () => {
+    if (destroyed) {
+      return;
+    }
+    startDemo();
+  });
+  controls.append(replay);
+  root.append(controls);
 
   const formsBar = document.createElement('div');
   formsBar.className = FORMS_CLASS;
@@ -482,11 +571,94 @@ export function mount(container, data, api) {
     }
   }
 
+  function removeLoupe() {
+    if (loupe && typeof loupe.remove === 'function') {
+      loupe.remove();
+    } else if (loupe && loupe.parentNode) {
+      loupe.parentNode.removeChild(loupe);
+    }
+    loupe = null;
+    loupeSvg = null;
+    loupeInk = null;
+    loupeMark = null;
+  }
+
+  function updateLoupe(point, pxPerUnit) {
+    if (!loupe || !loupeSvg || !point) {
+      return;
+    }
+    const span = Math.max(1e-6, loupeSpanFor(pxPerUnit));
+    const minX = point.x - span / 2;
+    const minY = point.y - span / 2;
+    loupeSvg.setAttribute('viewBox', `${minX} ${minY} ${span} ${span}`);
+    if (loupeMark) {
+      loupeMark.setAttribute('cx', String(point.x));
+      loupeMark.setAttribute('cy', String(point.y));
+      loupeMark.setAttribute(
+        'r',
+        String((span * 3) / LOUPE_CONTENT_SIZE),
+      );
+    }
+  }
+
+  function positionLoupe(event) {
+    if (!loupe || !event) {
+      return;
+    }
+    const { left, top } = placeTraceLoupe(
+      { x: event.clientX, y: event.clientY },
+      { width: TRACE_LOUPE_SIZE, height: TRACE_LOUPE_SIZE },
+      viewportSize(document),
+    );
+    loupe.style.left = `${left}px`;
+    loupe.style.top = `${top}px`;
+  }
+
+  function createLoupe(form, point, pxPerUnit, event) {
+    removeLoupe();
+    if (!form || !point) {
+      return;
+    }
+    const element = document.createElement('div');
+    element.className = LOUPE_CLASS;
+    element.setAttribute('aria-hidden', 'true');
+    const svg = createSvg(document, 'svg');
+    svg.setAttribute('aria-hidden', 'true');
+    for (const stroke of form.strokes) {
+      const path = createSvg(document, 'path');
+      path.setAttribute('class', GUIDE_CLASS);
+      path.setAttribute('d', stroke);
+      svg.append(path);
+    }
+    const dot = createSvg(document, 'circle');
+    dot.setAttribute('class', START_CLASS);
+    dot.setAttribute('cx', String(form.start.x));
+    dot.setAttribute('cy', String(form.start.y));
+    dot.setAttribute('r', '5');
+    svg.append(dot);
+    const polyline = createSvg(document, 'polyline');
+    polyline.setAttribute('class', INK_CLASS);
+    polyline.setAttribute('points', `${point.x},${point.y}`);
+    svg.append(polyline);
+    const mark = createSvg(document, 'circle');
+    mark.setAttribute('class', LOUPE_MARK_CLASS);
+    svg.append(mark);
+    element.append(svg);
+    root.append(element);
+    loupe = element;
+    loupeSvg = svg;
+    loupeInk = polyline;
+    loupeMark = mark;
+    updateLoupe(point, pxPerUnit);
+    positionLoupe(event);
+  }
+
   function stopDrawing() {
     if (drawingPointer !== null) {
       release(drawingPointer);
     }
     drawingPointer = null;
+    removeLoupe();
     if (surface) {
       surface.classList.remove('drawing');
     }
@@ -509,6 +681,9 @@ export function mount(container, data, api) {
     polyline.setAttribute('points', `${point.x},${point.y}`);
     surface.append(polyline);
     ink = { element: polyline, points: [{ x: point.x, y: point.y }] };
+    if (loupeInk) {
+      loupeInk.setAttribute('points', `${point.x},${point.y}`);
+    }
   }
 
   function appendInk(point) {
@@ -516,10 +691,239 @@ export function mount(container, data, api) {
       return;
     }
     ink.points.push({ x: point.x, y: point.y });
-    ink.element.setAttribute(
-      'points',
-      ink.points.map((value) => `${value.x},${value.y}`).join(' '),
-    );
+    const value = ink.points
+      .map((entry) => `${entry.x},${entry.y}`)
+      .join(' ');
+    ink.element.setAttribute('points', value);
+    if (loupeInk) {
+      loupeInk.setAttribute('points', value);
+    }
+  }
+
+  function demoNow() {
+    const perf = globalThis.performance;
+    return perf && typeof perf.now === 'function' ? perf.now() : Date.now();
+  }
+
+  function removeDemoNode(node) {
+    if (!node) {
+      return;
+    }
+    if (typeof node.remove === 'function') {
+      node.remove();
+    } else if (node.parentNode) {
+      node.parentNode.removeChild(node);
+    }
+  }
+
+  function cancelDemoClock(session) {
+    if (!session) {
+      return;
+    }
+    if (session.frameId !== null) {
+      const cancel = globalThis.cancelAnimationFrame;
+      if (typeof cancel === 'function') {
+        try {
+          cancel(session.frameId);
+        } catch {
+        }
+      }
+      session.frameId = null;
+    }
+    if (session.timerId !== null) {
+      clearTimeout(session.timerId);
+      session.timerId = null;
+    }
+    if (session.cleanupTimer !== null) {
+      clearTimeout(session.cleanupTimer);
+      session.cleanupTimer = null;
+    }
+  }
+
+  function removeDemoParts(session) {
+    if (!session) {
+      return;
+    }
+    if (session.marker) {
+      removeDemoNode(session.marker);
+      session.marker = null;
+    }
+    for (const line of session.inks) {
+      removeDemoNode(line);
+    }
+    session.inks = [];
+  }
+
+  function stopDemo() {
+    if (!demo) {
+      return;
+    }
+    const session = demo;
+    demo = null;
+    cancelDemoClock(session);
+    removeDemoParts(session);
+  }
+
+  function prefersReducedMotion() {
+    const view = document && document.defaultView;
+    const media =
+      view && typeof view.matchMedia === 'function'
+        ? view
+        : typeof globalThis.matchMedia === 'function'
+          ? globalThis
+          : null;
+    if (!media) {
+      return false;
+    }
+    try {
+      const query = media.matchMedia('(prefers-reduced-motion: reduce)');
+      return Boolean(query && query.matches);
+    } catch {
+      return false;
+    }
+  }
+
+  function putDemoInk(session, frame) {
+    if (!frame) {
+      return;
+    }
+    for (let index = 0; index < session.inks.length; index += 1) {
+      const entry = frame.ink.find((item) => item.index === index);
+      const value = entry
+        ? entry.points.map((point) => `${point.x},${point.y}`).join(' ')
+        : '';
+      session.inks[index].setAttribute('points', value);
+    }
+  }
+
+  function moveDemoMarker(session, point) {
+    if (!session.marker || !point) {
+      return;
+    }
+    session.marker.setAttribute('cx', String(point.x));
+    session.marker.setAttribute('cy', String(point.y));
+    const scale = cssPixelsPerUnit(surface);
+    const radius =
+      Number.isFinite(scale) && scale > 0
+        ? TRACE_DEMO_MARKER_PX / 2 / scale
+        : Math.max(surfaceBox.width, surfaceBox.height) * 0.03 || 6;
+    session.marker.setAttribute('r', String(radius));
+  }
+
+  function fadeDemoAway(session) {
+    if (!session || session !== demo) {
+      return;
+    }
+    for (const line of session.inks) {
+      if (line.classList && typeof line.classList.add === 'function') {
+        line.classList.add(DEMO_FADING_CLASS);
+      }
+    }
+    session.cleanupTimer = setTimeout(() => {
+      session.cleanupTimer = null;
+      if (session === demo) {
+        demo = null;
+      }
+      removeDemoParts(session);
+    }, TRACE_DEMO_FADE_MS);
+  }
+
+  function finishDemo(session) {
+    if (!session || session !== demo || session.finished) {
+      return;
+    }
+    session.finished = true;
+    if (session.marker) {
+      removeDemoNode(session.marker);
+      session.marker = null;
+    }
+    putDemoInk(session, traceDemoAt(session.strokes, Number.POSITIVE_INFINITY));
+    fadeDemoAway(session);
+  }
+
+  function scheduleDemoFrame(session) {
+    if (!session || session !== demo || session.finished) {
+      return;
+    }
+    const request = globalThis.requestAnimationFrame;
+    if (typeof request === 'function') {
+      try {
+        session.frameId = request(() => {
+          session.frameId = null;
+          runDemoFrame(session);
+        });
+        return;
+      } catch {
+      }
+    }
+    session.timerId = setTimeout(() => {
+      session.timerId = null;
+      runDemoFrame(session);
+    }, DEMO_FRAME_MS);
+  }
+
+  function runDemoFrame(session) {
+    if (!session || session !== demo || session.finished || destroyed) {
+      return;
+    }
+    const elapsed = demoNow() - session.startedAt;
+    const frame = traceDemoAt(session.strokes, elapsed);
+    if (frame.done) {
+      finishDemo(session);
+      return;
+    }
+    putDemoInk(session, frame);
+    moveDemoMarker(session, frame.point);
+    scheduleDemoFrame(session);
+  }
+
+  function startDemo() {
+    stopDemo();
+    if (destroyed || !surface) {
+      return;
+    }
+    const form = game.getActiveForm();
+    if (!form) {
+      return;
+    }
+    const inks = [];
+    for (let index = 0; index < form.strokes.length; index += 1) {
+      const line = createSvg(document, 'polyline');
+      line.setAttribute('class', DEMO_INK_CLASS);
+      line.setAttribute('points', '');
+      surface.append(line);
+      inks.push(line);
+    }
+    const session = {
+      strokes: form.strokes,
+      inks,
+      marker: null,
+      frameId: null,
+      timerId: null,
+      cleanupTimer: null,
+      startedAt: demoNow(),
+      finished: false,
+    };
+    demo = session;
+    if (prefersReducedMotion()) {
+      putDemoInk(
+        session,
+        traceDemoAt(session.strokes, Number.POSITIVE_INFINITY),
+      );
+      session.cleanupTimer = setTimeout(() => {
+        session.cleanupTimer = null;
+        fadeDemoAway(session);
+      }, TRACE_DEMO_REDUCED_HOLD_MS);
+      return;
+    }
+    const marker = createSvg(document, 'circle');
+    marker.setAttribute('class', DEMO_CLASS);
+    marker.setAttribute('cx', String(form.start.x));
+    marker.setAttribute('cy', String(form.start.y));
+    marker.setAttribute('r', '0');
+    surface.append(marker);
+    session.marker = marker;
+    runDemoFrame(session);
   }
 
   function setStartHint(show) {
@@ -607,6 +1011,7 @@ export function mount(container, data, api) {
       return;
     }
     if (result.status === 'complete') {
+      stopDemo();
       clearWrongState();
       clearInk();
       setStartHint(false);
@@ -634,6 +1039,7 @@ export function mount(container, data, api) {
     ) {
       return;
     }
+    stopDemo();
     prevent(event);
     const pointerId = pointerIdOf(event);
     if (drawingPointer !== null && drawingPointer !== pointerId) {
@@ -654,6 +1060,9 @@ export function mount(container, data, api) {
     );
     if (game.start(point, { pointerId, pxPerUnit })) {
       drawingPointer = pointerId;
+      if (showsLoupe(event)) {
+        createLoupe(form, point, pxPerUnit, event);
+      }
       startInk(point);
       capture(pointerId);
       surface.classList.add('drawing');
@@ -679,6 +1088,10 @@ export function mount(container, data, api) {
       }
       appendInk(point);
       game.move(point, { pointerId });
+      if (loupe) {
+        updateLoupe(point, currentPxPerUnit);
+        positionLoupe(entry);
+      }
     }
   }
 
@@ -751,6 +1164,7 @@ export function mount(container, data, api) {
     surfaceBox = box;
     stage.replaceChildren(svg);
     syncForms();
+    startDemo();
   }
 
   renderActiveForm();
@@ -760,9 +1174,11 @@ export function mount(container, data, api) {
       return;
     }
     destroyed = true;
+    stopDemo();
     clearWrongTimer();
     clearInk();
     stopDrawing();
+    removeLoupe();
     game.destroy();
     if (!doneCalled) {
       cancelSpeech();
