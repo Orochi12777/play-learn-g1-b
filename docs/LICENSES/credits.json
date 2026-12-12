@@ -39,6 +39,18 @@
    "source": "original"
   },
   {
+   "path": "assets/prep.svg",
+   "source": "original"
+  },
+  {
+   "path": "assets/prep-play.svg",
+   "source": "original"
+  },
+  {
+   "path": "assets/prep-stories.svg",
+   "source": "original"
+  },
+  {
    "path": "assets/retry.svg",
    "source": "original"
   },
@@ -118,6 +130,341 @@
    "path": "assets/words/warda.svg",
    "source": "fluent-emoji-mit",
    "icon": "rose"
+  },
+  {
+   "path": "assets/words/ab.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "man-medium"
+  },
+  {
+   "path": "assets/words/abyad.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "white-circle"
+  },
+  {
+   "path": "assets/words/ahmar.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "red-circle"
+  },
+  {
+   "path": "assets/words/akhdar.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "green-circle"
+  },
+  {
+   "path": "assets/words/asad.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "lion"
+  },
+  {
+   "path": "assets/words/asdiqaa.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "people-hugging"
+  },
+  {
+   "path": "assets/words/asfar.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "yellow-circle"
+  },
+  {
+   "path": "assets/words/aswad.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "black-circle"
+  },
+  {
+   "path": "assets/words/azraq.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "blue-circle"
+  },
+  {
+   "path": "assets/words/baab.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "door"
+  },
+  {
+   "path": "assets/words/bahr.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "water-wave"
+  },
+  {
+   "path": "assets/words/baqara.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "cow-face"
+  },
+  {
+   "path": "assets/words/bayd.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "egg"
+  },
+  {
+   "path": "assets/words/daftar.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "notebook"
+  },
+  {
+   "path": "assets/words/darraaja.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "bicycle"
+  },
+  {
+   "path": "assets/words/dhill.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "elephant"
+  },
+  {
+   "path": "assets/words/farha.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "grinning-squinting-face"
+  },
+  {
+   "path": "assets/words/feel.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "elephant"
+  },
+  {
+   "path": "assets/words/fursha.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "toothbrush"
+  },
+  {
+   "path": "assets/words/hajar.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "rock"
+  },
+  {
+   "path": "assets/words/haqiba.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "backpack"
+  },
+  {
+   "path": "assets/words/hayra.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "confused-face"
+  },
+  {
+   "path": "assets/words/hidhaa.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "running-shoe"
+  },
+  {
+   "path": "assets/words/huzn.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "crying-face"
+  },
+  {
+   "path": "assets/words/inab.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "grapes"
+  },
+  {
+   "path": "assets/words/jabal.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "mountain"
+  },
+  {
+   "path": "assets/words/jadd.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "old-man-medium"
+  },
+  {
+   "path": "assets/words/jadda.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "old-woman-medium"
+  },
+  {
+   "path": "assets/words/jamal-umm.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "two-hump-camel"
+  },
+  {
+   "path": "assets/words/jaras.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "bell"
+  },
+  {
+   "path": "assets/words/khaliyya.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "honey-pot"
+  },
+  {
+   "path": "assets/words/kharoof.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "ewe"
+  },
+  {
+   "path": "assets/words/kitaab.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "open-book"
+  },
+  {
+   "path": "assets/words/kursi.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "chair"
+  },
+  {
+   "path": "assets/words/laymoon.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "lemon"
+  },
+  {
+   "path": "assets/words/maa.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "droplet"
+  },
+  {
+   "path": "assets/words/marjaan.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "coral"
+  },
+  {
+   "path": "assets/words/matar.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "cloud-with-rain"
+  },
+  {
+   "path": "assets/words/mistara.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "straight-ruler"
+  },
+  {
+   "path": "assets/words/mizalla.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "umbrella"
+  },
+  {
+   "path": "assets/words/naafidha.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "window"
+  },
+  {
+   "path": "assets/words/nahla.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "honeybee"
+  },
+  {
+   "path": "assets/words/nawm.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "sleeping-face"
+  },
+  {
+   "path": "assets/words/oush.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "nest-with-eggs"
+  },
+  {
+   "path": "assets/words/qaws.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "rainbow"
+  },
+  {
+   "path": "assets/words/qird.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "monkey-face"
+  },
+  {
+   "path": "assets/words/qitt.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "cat-face"
+  },
+  {
+   "path": "assets/words/sadafa.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "spiral-shell"
+  },
+  {
+   "path": "assets/words/sahraa.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "desert"
+  },
+  {
+   "path": "assets/words/sareer.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "bed"
+  },
+  {
+   "path": "assets/words/sayyaara.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "automobile"
+  },
+  {
+   "path": "assets/words/seq-breakfast.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "cooking"
+  },
+  {
+   "path": "assets/words/seq-cake.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "birthday-cake"
+  },
+  {
+   "path": "assets/words/seq-chick.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "baby-chick"
+  },
+  {
+   "path": "assets/words/seq-egg.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "egg"
+  },
+  {
+   "path": "assets/words/seq-flower.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "sunflower"
+  },
+  {
+   "path": "assets/words/seq-hatch.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "hatching-chick"
+  },
+  {
+   "path": "assets/words/seq-plant.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "herb"
+  },
+  {
+   "path": "assets/words/seq-plate.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "fork-and-knife-with-plate"
+  },
+  {
+   "path": "assets/words/seq-slice.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "shortcake"
+  },
+  {
+   "path": "assets/words/seq-sprout.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "seedling"
+  },
+  {
+   "path": "assets/words/seq-wake.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "person-in-bed-medium"
+  },
+  {
+   "path": "assets/words/seq-wash.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "shower"
+  },
+  {
+   "path": "assets/words/sinn.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "tooth"
+  },
+  {
+   "path": "assets/words/taaira.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "airplane"
+  },
+  {
+   "path": "assets/words/usfoor.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "bird"
+  },
+  {
+   "path": "assets/words/zahra.svg",
+   "source": "fluent-emoji-mit",
+   "icon": "tulip"
   }
  ]
 }

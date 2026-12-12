@@ -28,100 +28,112 @@
       "audio": "fixture/words/moomoo"
     }
   ],
-  "activities": {
-    "listen-pick": {
-      "picture": "assets/lessons/u1-meem.svg",
-      "prompt": {
-        "kind": "letter",
-        "text": "مَ",
-        "audio": "fixture/letters/meem-fatha"
-      },
-      "choices": [
-        {
-          "picture": "assets/lessons/u1-meem.svg",
-          "correct": true
+  "activities": [
+    {
+      "type": "listen-pick",
+      "data": {
+        "picture": "assets/lessons/u1-meem.svg",
+        "prompt": {
+          "kind": "letter",
+          "text": "مَ",
+          "audio": "fixture/letters/meem-fatha"
         },
-        {
-          "picture": "assets/home.svg",
-          "correct": false
-        },
-        {
-          "picture": "assets/start.svg",
-          "correct": false
-        }
-      ]
-    },
-    "trace": {
-      "picture": "assets/lessons/u1-meem.svg",
-      "forms": [
-        {
-          "name": "initial",
-          "start": {
-            "x": 10,
-            "y": 20
+        "choices": [
+          {
+            "picture": "assets/lessons/u1-meem.svg",
+            "correct": true
           },
-          "strokes": [
-            "M 10 20 L 30 40"
-          ]
-        },
-        {
-          "name": "middle",
-          "start": {
-            "x": 12,
-            "y": 22
+          {
+            "picture": "assets/home.svg",
+            "correct": false
           },
-          "strokes": [
-            "M 12 22 L 32 42"
-          ]
-        },
-        {
-          "name": "final",
-          "start": {
-            "x": 14,
-            "y": 24
-          },
-          "strokes": [
-            "M 14 24 L 34 44"
-          ]
-        },
-        {
-          "name": "isolated",
-          "start": {
-            "x": 8,
-            "y": 18
-          },
-          "strokes": [
-            "M 8 18 L 28 38"
-          ]
-        }
-      ]
-    },
-    "build-word": {
-      "picture": "assets/lessons/u1-meem.svg",
-      "word": "مَامَا",
-      "letters": [
-        "م",
-        "ا",
-        "م",
-        "ا"
-      ]
-    },
-    "vowels-madd": {
-      "picture": "assets/lessons/u1-meem.svg",
-      "pairs": [
-        {
-          "short": {
-            "text": "مَ",
-            "audio": "fixture/letters/meem-fatha"
-          },
-          "long": {
-            "text": "مَا",
-            "audio": "fixture/letters/meem-alef"
+          {
+            "picture": "assets/start.svg",
+            "correct": false
           }
-        }
-      ]
+        ]
+      }
+    },
+    {
+      "type": "trace",
+      "data": {
+        "picture": "assets/lessons/u1-meem.svg",
+        "forms": [
+          {
+            "name": "initial",
+            "start": {
+              "x": 10,
+              "y": 20
+            },
+            "strokes": [
+              "M 10 20 L 30 40"
+            ]
+          },
+          {
+            "name": "middle",
+            "start": {
+              "x": 12,
+              "y": 22
+            },
+            "strokes": [
+              "M 12 22 L 32 42"
+            ]
+          },
+          {
+            "name": "final",
+            "start": {
+              "x": 14,
+              "y": 24
+            },
+            "strokes": [
+              "M 14 24 L 34 44"
+            ]
+          },
+          {
+            "name": "isolated",
+            "start": {
+              "x": 8,
+              "y": 18
+            },
+            "strokes": [
+              "M 8 18 L 28 38"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "build-word",
+      "data": {
+        "picture": "assets/lessons/u1-meem.svg",
+        "word": "مَامَا",
+        "letters": [
+          "م",
+          "ا",
+          "م",
+          "ا"
+        ]
+      }
+    },
+    {
+      "type": "vowels-madd",
+      "data": {
+        "picture": "assets/lessons/u1-meem.svg",
+        "pairs": [
+          {
+            "short": {
+              "text": "مَ",
+              "audio": "fixture/letters/meem-fatha"
+            },
+            "long": {
+              "text": "مَا",
+              "audio": "fixture/letters/meem-alef"
+            }
+          }
+        ]
+      }
     }
-  },
+  ],
   "quiz": {
     "questions": [
       {

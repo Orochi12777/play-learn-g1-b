@@ -1,0 +1,212 @@
+{
+  "about": "What the child hears in the four activities of u1-meem, step by step, through the real lesson screen with random = () => 0. Recorded by driving a /tmp copy of the pre-30a tree (old mount(container, { lesson, audio, onDone, random }) contract) with a recording fake audio. The local .git directory is empty, so the pre-30a files were recovered from the recorded build session and diffed against the current tree; the only differences are the 30a substitutions (mount(container, its own data, api), api.speak/cancelSpeech/onDone, api.asset). '(cancel)' is audio.cancel(); every other entry is the exact text given to audio.speak(). Each step lists only what that one action made the audio module do.",
+  "lesson": "u1-meem",
+  "random": "() => 0",
+  "steps": [
+    {
+      "action": "open the lesson (listen-pick mounts)",
+      "audio": [
+        "(cancel)",
+        "مَ"
+      ]
+    },
+    {
+      "action": "listen-pick: tap a wrong picture (choice 1)",
+      "audio": [
+        "(cancel)",
+        "حاول مرة أخرى"
+      ]
+    },
+    {
+      "action": "listen-pick: tap the speaker",
+      "audio": [
+        "(cancel)",
+        "مَ"
+      ]
+    },
+    {
+      "action": "listen-pick: tap the right picture (choice 0)",
+      "audio": [
+        "(cancel)",
+        "أحسنت!"
+      ]
+    },
+    {
+      "action": "tap Next (trace mounts)",
+      "audio": [
+        "(cancel)",
+        "التالي"
+      ]
+    },
+    {
+      "action": "trace: draw the isolated form backwards",
+      "audio": [
+        "(cancel)",
+        "حاول مرة أخرى"
+      ]
+    },
+    {
+      "action": "trace: the wrong state clears after 1000 ms",
+      "audio": []
+    },
+    {
+      "action": "trace: draw the isolated form",
+      "audio": [
+        "(cancel)",
+        "أحسنت!"
+      ]
+    },
+    {
+      "action": "trace: draw the initial form",
+      "audio": [
+        "(cancel)",
+        "أحسنت!"
+      ]
+    },
+    {
+      "action": "trace: draw the middle form (two strokes)",
+      "audio": [
+        "(cancel)",
+        "أحسنت!"
+      ]
+    },
+    {
+      "action": "trace: draw the final form (two strokes)",
+      "audio": [
+        "(cancel)",
+        "أحسنت!"
+      ]
+    },
+    {
+      "action": "tap Next (build-word mounts)",
+      "audio": [
+        "(cancel)",
+        "التالي",
+        "(cancel)",
+        "مَامَا"
+      ]
+    },
+    {
+      "action": "build-word: tap a wrong tile (alif first)",
+      "audio": [
+        "(cancel)",
+        "حاول مرة أخرى"
+      ]
+    },
+    {
+      "action": "build-word: the jiggle ends after 420 ms",
+      "audio": []
+    },
+    {
+      "action": "build-word: tap the speaker",
+      "audio": [
+        "(cancel)",
+        "مَامَا"
+      ]
+    },
+    {
+      "action": "build-word: place meem",
+      "audio": [
+        "(cancel)",
+        "مَ"
+      ]
+    },
+    {
+      "action": "build-word: place alif",
+      "audio": [
+        "(cancel)",
+        "مَا"
+      ]
+    },
+    {
+      "action": "build-word: place meem",
+      "audio": [
+        "(cancel)",
+        "مَ"
+      ]
+    },
+    {
+      "action": "build-word: place alif (the word is complete)",
+      "audio": [
+        "(cancel)",
+        "مَا",
+        "(cancel)",
+        "أحسنت!",
+        "(cancel)",
+        "مَامَا"
+      ]
+    },
+    {
+      "action": "tap Next (vowels-madd mounts)",
+      "audio": [
+        "(cancel)",
+        "التالي",
+        "(cancel)",
+        "مُ"
+      ]
+    },
+    {
+      "action": "vowels-madd: tap a wrong mark",
+      "audio": [
+        "(cancel)",
+        "مُ"
+      ]
+    },
+    {
+      "action": "vowels-madd: tap the speaker",
+      "audio": [
+        "(cancel)",
+        "مُ"
+      ]
+    },
+    {
+      "action": "vowels-madd: tap the heard mark",
+      "audio": [
+        "(cancel)",
+        "مِ"
+      ]
+    },
+    {
+      "action": "vowels-madd: tap the heard mark",
+      "audio": [
+        "(cancel)",
+        "مَ"
+      ]
+    },
+    {
+      "action": "vowels-madd: tap the heard mark (the bars come)",
+      "audio": [
+        "(cancel)",
+        "مَ"
+      ]
+    },
+    {
+      "action": "vowels-madd: tap the wrong bar (long)",
+      "audio": [
+        "(cancel)",
+        "مَ"
+      ]
+    },
+    {
+      "action": "vowels-madd: tap the right bar (short)",
+      "audio": [
+        "(cancel)",
+        "مُ"
+      ]
+    },
+    {
+      "action": "vowels-madd: tap the right bar (short)",
+      "audio": [
+        "(cancel)",
+        "مِ"
+      ]
+    },
+    {
+      "action": "vowels-madd: tap the right bar (short, last)",
+      "audio": [
+        "(cancel)",
+        "أحسنت!"
+      ]
+    }
+  ]
+}

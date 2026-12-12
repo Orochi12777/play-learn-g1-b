@@ -1,0 +1,1260 @@
+{
+ "version": 1,
+ "groups": [
+  {
+   "id": "play",
+   "games": [
+    {
+     "id": "g1-hear-pick",
+     "picture": "assets/words/bayt.svg",
+     "activities": [
+      {
+       "type": "listen-pick",
+       "data": {
+        "picture": "assets/words/ab.svg",
+        "prompt": {
+         "kind": "word",
+         "text": "أَب"
+        },
+        "choices": [
+         {
+          "picture": "assets/words/ab.svg",
+          "correct": true
+         },
+         {
+          "picture": "assets/words/sareer.svg",
+          "correct": false
+         },
+         {
+          "picture": "assets/words/qitt.svg",
+          "correct": false
+         }
+        ]
+       }
+      },
+      {
+       "type": "listen-pick",
+       "data": {
+        "picture": "assets/words/jadda.svg",
+        "prompt": {
+         "kind": "word",
+         "text": "جَدَّة"
+        },
+        "choices": [
+         {
+          "picture": "assets/words/jadda.svg",
+          "correct": true
+         },
+         {
+          "picture": "assets/words/kursi.svg",
+          "correct": false
+         },
+         {
+          "picture": "assets/words/jadd.svg",
+          "correct": false
+         }
+        ]
+       }
+      },
+      {
+       "type": "listen-pick",
+       "data": {
+        "picture": "assets/words/sareer.svg",
+        "prompt": {
+         "kind": "word",
+         "text": "سَرِير"
+        },
+        "choices": [
+         {
+          "picture": "assets/words/sareer.svg",
+          "correct": true
+         },
+         {
+          "picture": "assets/words/naafidha.svg",
+          "correct": false
+         },
+         {
+          "picture": "assets/words/haqiba.svg",
+          "correct": false
+         }
+        ]
+       }
+      },
+      {
+       "type": "listen-pick",
+       "data": {
+        "picture": "assets/words/naafidha.svg",
+        "prompt": {
+         "kind": "word",
+         "text": "نَافِذَة"
+        },
+        "choices": [
+         {
+          "picture": "assets/words/naafidha.svg",
+          "correct": true
+         },
+         {
+          "picture": "assets/words/baab.svg",
+          "correct": false
+         },
+         {
+          "picture": "assets/words/daftar.svg",
+          "correct": false
+         }
+        ]
+       }
+      },
+      {
+       "type": "listen-pick",
+       "data": {
+        "picture": "assets/words/haqiba.svg",
+        "prompt": {
+         "kind": "word",
+         "text": "حَقِيبَة"
+        },
+        "choices": [
+         {
+          "picture": "assets/words/haqiba.svg",
+          "correct": true
+         },
+         {
+          "picture": "assets/words/mistara.svg",
+          "correct": false
+         },
+         {
+          "picture": "assets/words/kursi.svg",
+          "correct": false
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "g3-odd-one",
+     "picture": "assets/words/inab.svg",
+     "activities": [
+      {
+       "type": "listen-pick",
+       "data": {
+        "prompt": {
+         "kind": "question",
+         "text": "أَيُّهَا الْمُخْتَلِفُ؟"
+        },
+        "choices": [
+         {
+          "picture": "assets/words/mawz.svg",
+          "correct": false
+         },
+         {
+          "picture": "assets/words/inab.svg",
+          "correct": false
+         },
+         {
+          "picture": "assets/words/sayyaara.svg",
+          "correct": true
+         },
+         {
+          "picture": "assets/words/laymoon.svg",
+          "correct": false
+         }
+        ]
+       }
+      },
+      {
+       "type": "listen-pick",
+       "data": {
+        "prompt": {
+         "kind": "question",
+         "text": "أَيُّهَا الْمُخْتَلِفُ؟"
+        },
+        "choices": [
+         {
+          "picture": "assets/words/qitt.svg",
+          "correct": false
+         },
+         {
+          "picture": "assets/words/baqara.svg",
+          "correct": false
+         },
+         {
+          "picture": "assets/words/kursi.svg",
+          "correct": true
+         },
+         {
+          "picture": "assets/words/kharoof.svg",
+          "correct": false
+         }
+        ]
+       }
+      },
+      {
+       "type": "listen-pick",
+       "data": {
+        "prompt": {
+         "kind": "question",
+         "text": "أَيُّهَا الْمُخْتَلِفُ؟"
+        },
+        "choices": [
+         {
+          "picture": "assets/words/sayyaara.svg",
+          "correct": false
+         },
+         {
+          "picture": "assets/words/taaira.svg",
+          "correct": false
+         },
+         {
+          "picture": "assets/words/warda.svg",
+          "correct": true
+         },
+         {
+          "picture": "assets/words/darraaja.svg",
+          "correct": false
+         }
+        ]
+       }
+      },
+      {
+       "type": "listen-pick",
+       "data": {
+        "prompt": {
+         "kind": "question",
+         "text": "أَيُّهَا الْمُخْتَلِفُ؟"
+        },
+        "choices": [
+         {
+          "picture": "assets/words/qalam.svg",
+          "correct": false
+         },
+         {
+          "picture": "assets/words/daftar.svg",
+          "correct": false
+         },
+         {
+          "picture": "assets/words/asad.svg",
+          "correct": true
+         },
+         {
+          "picture": "assets/words/kitaab.svg",
+          "correct": false
+         }
+        ]
+       }
+      },
+      {
+       "type": "listen-pick",
+       "data": {
+        "prompt": {
+         "kind": "question",
+         "text": "أَيُّهَا الْمُخْتَلِفُ؟"
+        },
+        "choices": [
+         {
+          "picture": "assets/words/usfoor.svg",
+          "correct": false
+         },
+         {
+          "picture": "assets/words/feel.svg",
+          "correct": false
+         },
+         {
+          "picture": "assets/words/jaras.svg",
+          "correct": true
+         },
+         {
+          "picture": "assets/words/qird.svg",
+          "correct": false
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "g4-match",
+     "picture": "assets/words/oush.svg",
+     "activities": [
+      {
+       "type": "listen-pick",
+       "data": {
+        "picture": "assets/words/feel.svg",
+        "prompt": {
+         "kind": "picture"
+        },
+        "choices": [
+         {
+          "picture": "assets/words/asad.svg",
+          "correct": false
+         },
+         {
+          "picture": "assets/words/dhill.svg",
+          "correct": true
+         },
+         {
+          "picture": "assets/words/jamal.svg",
+          "correct": false
+         }
+        ]
+       }
+      },
+      {
+       "type": "listen-pick",
+       "data": {
+        "picture": "assets/words/usfoor.svg",
+        "prompt": {
+         "kind": "picture"
+        },
+        "choices": [
+         {
+          "picture": "assets/words/maa.svg",
+          "correct": false
+         },
+         {
+          "picture": "assets/words/oush.svg",
+          "correct": true
+         },
+         {
+          "picture": "assets/words/khaliyya.svg",
+          "correct": false
+         }
+        ]
+       }
+      },
+      {
+       "type": "listen-pick",
+       "data": {
+        "picture": "assets/words/samaka.svg",
+        "prompt": {
+         "kind": "picture"
+        },
+        "choices": [
+         {
+          "picture": "assets/words/oush.svg",
+          "correct": false
+         },
+         {
+          "picture": "assets/words/maa.svg",
+          "correct": true
+         },
+         {
+          "picture": "assets/words/bayt.svg",
+          "correct": false
+         }
+        ]
+       }
+      },
+      {
+       "type": "listen-pick",
+       "data": {
+        "picture": "assets/words/nahla.svg",
+        "prompt": {
+         "kind": "picture"
+        },
+        "choices": [
+         {
+          "picture": "assets/words/oush.svg",
+          "correct": false
+         },
+         {
+          "picture": "assets/words/khaliyya.svg",
+          "correct": true
+         },
+         {
+          "picture": "assets/words/maa.svg",
+          "correct": false
+         }
+        ]
+       }
+      },
+      {
+       "type": "listen-pick",
+       "data": {
+        "picture": "assets/words/fursha.svg",
+        "prompt": {
+         "kind": "picture"
+        },
+        "choices": [
+         {
+          "picture": "assets/words/mawz.svg",
+          "correct": false
+         },
+         {
+          "picture": "assets/words/sinn.svg",
+          "correct": true
+         },
+         {
+          "picture": "assets/words/kura.svg",
+          "correct": false
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "g5-order",
+     "picture": "assets/words/seq-sprout.svg",
+     "activities": [
+      {
+       "type": "order-pictures",
+       "data": {
+        "prompt": {
+         "kind": "question",
+         "text": "رَتِّبِ الصُّوَرَ"
+        },
+        "pictures": [
+         "assets/words/seq-sprout.svg",
+         "assets/words/seq-plant.svg",
+         "assets/words/seq-flower.svg"
+        ]
+       }
+      },
+      {
+       "type": "order-pictures",
+       "data": {
+        "prompt": {
+         "kind": "question",
+         "text": "رَتِّبِ الصُّوَرَ"
+        },
+        "pictures": [
+         "assets/words/seq-wake.svg",
+         "assets/words/seq-wash.svg",
+         "assets/words/seq-breakfast.svg"
+        ]
+       }
+      },
+      {
+       "type": "order-pictures",
+       "data": {
+        "prompt": {
+         "kind": "question",
+         "text": "رَتِّبِ الصُّوَرَ"
+        },
+        "pictures": [
+         "assets/words/seq-cake.svg",
+         "assets/words/seq-slice.svg",
+         "assets/words/seq-plate.svg"
+        ]
+       }
+      },
+      {
+       "type": "order-pictures",
+       "data": {
+        "prompt": {
+         "kind": "question",
+         "text": "رَتِّبِ الصُّوَرَ"
+        },
+        "pictures": [
+         "assets/words/seq-egg.svg",
+         "assets/words/seq-hatch.svg",
+         "assets/words/seq-chick.svg"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "g6-trace",
+     "picture": "assets/words/qalam.svg",
+     "activities": [
+      {
+       "type": "trace",
+       "data": {
+        "prompt": {
+         "kind": "question",
+         "text": "تَتَبَّعِ الشَّكْلَ"
+        },
+        "forms": [
+         {
+          "name": "line",
+          "start": {
+           "x": 40,
+           "y": 100
+          },
+          "strokes": [
+           "M 40 100 L 200 100"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "type": "trace",
+       "data": {
+        "prompt": {
+         "kind": "question",
+         "text": "تَتَبَّعِ الشَّكْلَ"
+        },
+        "forms": [
+         {
+          "name": "curve",
+          "start": {
+           "x": 40,
+           "y": 140
+          },
+          "strokes": [
+           "M 40 140 C 70 40 170 40 200 140"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "type": "trace",
+       "data": {
+        "prompt": {
+         "kind": "question",
+         "text": "تَتَبَّعِ الشَّكْلَ"
+        },
+        "forms": [
+         {
+          "name": "zigzag",
+          "start": {
+           "x": 30,
+           "y": 140
+          },
+          "strokes": [
+           "M 30 140 L 75 60 L 120 140 L 165 60 L 210 140"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "type": "trace",
+       "data": {
+        "prompt": {
+         "kind": "question",
+         "text": "تَتَبَّعِ الشَّكْلَ"
+        },
+        "forms": [
+         {
+          "name": "circle",
+          "start": {
+           "x": 120,
+           "y": 40
+          },
+          "strokes": [
+           "M 120 40 C 175 40 180 160 120 160 C 60 160 65 40 120 40"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "type": "trace",
+       "data": {
+        "prompt": {
+         "kind": "question",
+         "text": "تَتَبَّعِ الشَّكْلَ"
+        },
+        "forms": [
+         {
+          "name": "star",
+          "start": {
+           "x": 120,
+           "y": 30
+          },
+          "strokes": [
+           "M 120 30 L 155 165 L 45 80 L 195 80 L 85 165 L 120 30"
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "g7-colours",
+     "picture": "assets/words/ahmar.svg",
+     "activities": [
+      {
+       "type": "listen-pick",
+       "data": {
+        "picture": "assets/words/ahmar.svg",
+        "prompt": {
+         "kind": "word",
+         "text": "أَحْمَر"
+        },
+        "choices": [
+         {
+          "picture": "assets/words/ahmar.svg",
+          "correct": true
+         },
+         {
+          "picture": "assets/words/azraq.svg",
+          "correct": false
+         },
+         {
+          "picture": "assets/words/akhdar.svg",
+          "correct": false
+         }
+        ]
+       }
+      },
+      {
+       "type": "listen-pick",
+       "data": {
+        "picture": "assets/words/azraq.svg",
+        "prompt": {
+         "kind": "word",
+         "text": "أَزْرَق"
+        },
+        "choices": [
+         {
+          "picture": "assets/words/azraq.svg",
+          "correct": true
+         },
+         {
+          "picture": "assets/words/asfar.svg",
+          "correct": false
+         },
+         {
+          "picture": "assets/words/aswad.svg",
+          "correct": false
+         }
+        ]
+       }
+      },
+      {
+       "type": "listen-pick",
+       "data": {
+        "picture": "assets/words/asfar.svg",
+        "prompt": {
+         "kind": "word",
+         "text": "أَصْفَر"
+        },
+        "choices": [
+         {
+          "picture": "assets/words/asfar.svg",
+          "correct": true
+         },
+         {
+          "picture": "assets/words/ahmar.svg",
+          "correct": false
+         },
+         {
+          "picture": "assets/words/abyad.svg",
+          "correct": false
+         }
+        ]
+       }
+      },
+      {
+       "type": "listen-pick",
+       "data": {
+        "picture": "assets/words/akhdar.svg",
+        "prompt": {
+         "kind": "word",
+         "text": "أَخْضَر"
+        },
+        "choices": [
+         {
+          "picture": "assets/words/akhdar.svg",
+          "correct": true
+         },
+         {
+          "picture": "assets/words/azraq.svg",
+          "correct": false
+         },
+         {
+          "picture": "assets/words/ahmar.svg",
+          "correct": false
+         }
+        ]
+       }
+      },
+      {
+       "type": "listen-pick",
+       "data": {
+        "picture": "assets/words/abyad.svg",
+        "prompt": {
+         "kind": "word",
+         "text": "أَبْيَض"
+        },
+        "choices": [
+         {
+          "picture": "assets/words/abyad.svg",
+          "correct": true
+         },
+         {
+          "picture": "assets/words/aswad.svg",
+          "correct": false
+         },
+         {
+          "picture": "assets/words/asfar.svg",
+          "correct": false
+         }
+        ]
+       }
+      },
+      {
+       "type": "listen-pick",
+       "data": {
+        "picture": "assets/words/aswad.svg",
+        "prompt": {
+         "kind": "word",
+         "text": "أَسْوَد"
+        },
+        "choices": [
+         {
+          "picture": "assets/words/aswad.svg",
+          "correct": true
+         },
+         {
+          "picture": "assets/words/abyad.svg",
+          "correct": false
+         },
+         {
+          "picture": "assets/words/akhdar.svg",
+          "correct": false
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stories",
+   "games": [
+    {
+     "id": "s1-red-ball",
+     "picture": "assets/words/kura.svg",
+     "activities": [
+      {
+       "type": "story",
+       "data": {
+        "panels": [
+         {
+          "picture": "assets/words/kura.svg",
+          "text": "كَانَ سَامِي يَلْعَبُ بِكُرَتِهِ الْحَمْرَاءِ."
+         },
+         {
+          "picture": "assets/words/shajara.svg",
+          "text": "تَدَحْرَجَتِ الْكُرَةُ بَعِيدًا خَلْفَ الشَّجَرَةِ."
+         },
+         {
+          "picture": "assets/words/asdiqaa.svg",
+          "text": "جَاءَ أَصْدِقَاؤُهُ وَبَحَثُوا مَعَهُ."
+         },
+         {
+          "picture": "assets/words/farha.svg",
+          "text": "وَجَدُوا الْكُرَةَ، فَفَرِحَ سَامِي وَشَكَرَهُمْ."
+         }
+        ],
+        "questions": [
+         {
+          "prompt": {
+           "kind": "question",
+           "text": "مَنْ سَاعَدَ سَامِي؟"
+          },
+          "choices": [
+           {
+            "picture": "assets/words/asdiqaa.svg",
+            "correct": true
+           },
+           {
+            "picture": "assets/words/qitt.svg",
+            "correct": false
+           },
+           {
+            "picture": "assets/words/jamal.svg",
+            "correct": false
+           }
+          ]
+         },
+         {
+          "prompt": {
+           "kind": "question",
+           "text": "أَيْنَ كَانَتِ الْكُرَةُ؟"
+          },
+          "choices": [
+           {
+            "picture": "assets/words/bahr.svg",
+            "correct": false
+           },
+           {
+            "picture": "assets/words/bayt.svg",
+            "correct": false
+           },
+           {
+            "picture": "assets/words/shajara.svg",
+            "correct": true
+           }
+          ]
+         },
+         {
+          "prompt": {
+           "kind": "question",
+           "text": "كَيْفَ شَعَرَ سَامِي فِي النِّهَايَةِ؟"
+          },
+          "choices": [
+           {
+            "picture": "assets/words/nawm.svg",
+            "correct": false
+           },
+           {
+            "picture": "assets/words/farha.svg",
+            "correct": true
+           },
+           {
+            "picture": "assets/words/huzn.svg",
+            "correct": false
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-little-camel",
+     "picture": "assets/words/jamal.svg",
+     "activities": [
+      {
+       "type": "story",
+       "data": {
+        "panels": [
+         {
+          "picture": "assets/words/sahraa.svg",
+          "text": "جَمَلٌ صَغِيرٌ فِي الصَّحْرَاءِ يَشْعُرُ بِالْعَطَشِ."
+         },
+         {
+          "picture": "assets/words/jamal-umm.svg",
+          "text": "مَشَى مَعَ أُمِّهِ طَوِيلًا."
+         },
+         {
+          "picture": "assets/words/maa.svg",
+          "text": "وَصَلَا إِلَى الْمَاءِ وَشَرِبَا كَثِيرًا."
+         }
+        ],
+        "questions": [
+         {
+          "prompt": {
+           "kind": "question",
+           "text": "مَاذَا أَرَادَ الْجَمَلُ الصَّغِيرُ؟"
+          },
+          "choices": [
+           {
+            "picture": "assets/words/maa.svg",
+            "correct": true
+           },
+           {
+            "picture": "assets/words/mawz.svg",
+            "correct": false
+           },
+           {
+            "picture": "assets/words/kura.svg",
+            "correct": false
+           }
+          ]
+         },
+         {
+          "prompt": {
+           "kind": "question",
+           "text": "مَنْ ذَهَبَ مَعَهُ؟"
+          },
+          "choices": [
+           {
+            "picture": "assets/words/qitt.svg",
+            "correct": false
+           },
+           {
+            "picture": "assets/words/usfoor.svg",
+            "correct": false
+           },
+           {
+            "picture": "assets/words/jamal-umm.svg",
+            "correct": true
+           }
+          ]
+         },
+         {
+          "prompt": {
+           "kind": "question",
+           "text": "أَيْنَ يَعِيشُ الْجَمَلُ؟"
+          },
+          "choices": [
+           {
+            "picture": "assets/words/jabal.svg",
+            "correct": false
+           },
+           {
+            "picture": "assets/words/sahraa.svg",
+            "correct": true
+           },
+           {
+            "picture": "assets/words/bahr.svg",
+            "correct": false
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3-fish-home",
+     "picture": "assets/words/samaka.svg",
+     "activities": [
+      {
+       "type": "story",
+       "data": {
+        "panels": [
+         {
+          "picture": "assets/words/samaka.svg",
+          "text": "سَمَكَةٌ صَغِيرَةٌ تَبْحَثُ عَنْ بَيْتٍ."
+         },
+         {
+          "picture": "assets/words/sadafa.svg",
+          "text": "جَرَّبَتْ صَدَفَةً، فَكَانَتْ ضَيِّقَةً."
+         },
+         {
+          "picture": "assets/words/hajar.svg",
+          "text": "جَرَّبَتْ صَخْرَةً، فَكَانَتْ قَاسِيَةً."
+         },
+         {
+          "picture": "assets/words/marjaan.svg",
+          "text": "وَجَدَتِ الْمَرْجَانَ، فَصَارَ بَيْتَهَا الْجَمِيلَ."
+         }
+        ],
+        "questions": [
+         {
+          "prompt": {
+           "kind": "question",
+           "text": "أَيْنَ عَاشَتِ السَّمَكَةُ فِي النِّهَايَةِ؟"
+          },
+          "choices": [
+           {
+            "picture": "assets/words/marjaan.svg",
+            "correct": true
+           },
+           {
+            "picture": "assets/words/sadafa.svg",
+            "correct": false
+           },
+           {
+            "picture": "assets/words/hajar.svg",
+            "correct": false
+           }
+          ]
+         },
+         {
+          "prompt": {
+           "kind": "question",
+           "text": "عَنْ مَاذَا كَانَتْ تَبْحَثُ السَّمَكَةُ؟"
+          },
+          "choices": [
+           {
+            "picture": "assets/words/kura.svg",
+            "correct": false
+           },
+           {
+            "picture": "assets/words/mawz.svg",
+            "correct": false
+           },
+           {
+            "picture": "assets/words/bayt.svg",
+            "correct": true
+           }
+          ]
+         },
+         {
+          "prompt": {
+           "kind": "question",
+           "text": "مَنِ الَّتِي بَحَثَتْ عَنْ بَيْتٍ؟"
+          },
+          "choices": [
+           {
+            "picture": "assets/words/jamal.svg",
+            "correct": false
+           },
+           {
+            "picture": "assets/words/samaka.svg",
+            "correct": true
+           },
+           {
+            "picture": "assets/words/nahla.svg",
+            "correct": false
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4-first-rain",
+     "picture": "assets/words/qaws.svg",
+     "activities": [
+      {
+       "type": "story",
+       "data": {
+        "panels": [
+         {
+          "picture": "assets/words/matar.svg",
+          "text": "نَزَلَ الْمَطَرُ أَوَّلَ مَرَّةٍ."
+         },
+         {
+          "picture": "assets/words/mizalla.svg",
+          "text": "أَخَذَتْ لَيْلَى مِظَلَّتَهَا وَخَرَجَتْ."
+         },
+         {
+          "picture": "assets/words/qaws.svg",
+          "text": "تَوَقَّفَ الْمَطَرُ، فَرَأَتْ قَوْسَ قُزَحَ."
+         }
+        ],
+        "questions": [
+         {
+          "prompt": {
+           "kind": "question",
+           "text": "مَاذَا أَخَذَتْ لَيْلَى؟"
+          },
+          "choices": [
+           {
+            "picture": "assets/words/mizalla.svg",
+            "correct": true
+           },
+           {
+            "picture": "assets/words/kura.svg",
+            "correct": false
+           },
+           {
+            "picture": "assets/words/kitaab.svg",
+            "correct": false
+           }
+          ]
+         },
+         {
+          "prompt": {
+           "kind": "question",
+           "text": "مَاذَا رَأَتْ بَعْدَ الْمَطَرِ؟"
+          },
+          "choices": [
+           {
+            "picture": "assets/words/qamar.svg",
+            "correct": false
+           },
+           {
+            "picture": "assets/words/jamal.svg",
+            "correct": false
+           },
+           {
+            "picture": "assets/words/qaws.svg",
+            "correct": true
+           }
+          ]
+         },
+         {
+          "prompt": {
+           "kind": "question",
+           "text": "مَاذَا نَزَلَ مِنَ السَّمَاءِ؟"
+          },
+          "choices": [
+           {
+            "picture": "assets/words/kura.svg",
+            "correct": false
+           },
+           {
+            "picture": "assets/words/matar.svg",
+            "correct": true
+           },
+           {
+            "picture": "assets/words/mawz.svg",
+            "correct": false
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5-little-bee",
+     "picture": "assets/words/nahla.svg",
+     "activities": [
+      {
+       "type": "story",
+       "data": {
+        "panels": [
+         {
+          "picture": "assets/words/nahla.svg",
+          "text": "نَحْلَةٌ صَغِيرَةٌ تَطِيرُ فِي الْحَدِيقَةِ."
+         },
+         {
+          "picture": "assets/words/zahra.svg",
+          "text": "زَارَتِ الْأَزْهَارَ، زَهْرَةً بَعْدَ زَهْرَةٍ."
+         },
+         {
+          "picture": "assets/words/khaliyya.svg",
+          "text": "عَادَتْ إِلَى بَيْتِهَا وَصَنَعَتِ الْعَسَلَ."
+         }
+        ],
+        "questions": [
+         {
+          "prompt": {
+           "kind": "question",
+           "text": "مَاذَا زَارَتِ النَّحْلَةُ؟"
+          },
+          "choices": [
+           {
+            "picture": "assets/words/zahra.svg",
+            "correct": true
+           },
+           {
+            "picture": "assets/words/sayyaara.svg",
+            "correct": false
+           },
+           {
+            "picture": "assets/words/samaka.svg",
+            "correct": false
+           }
+          ]
+         },
+         {
+          "prompt": {
+           "kind": "question",
+           "text": "مَاذَا صَنَعَتِ النَّحْلَةُ؟"
+          },
+          "choices": [
+           {
+            "picture": "assets/words/bayd.svg",
+            "correct": false
+           },
+           {
+            "picture": "assets/words/mawz.svg",
+            "correct": false
+           },
+           {
+            "picture": "assets/words/khaliyya.svg",
+            "correct": true
+           }
+          ]
+         },
+         {
+          "prompt": {
+           "kind": "question",
+           "text": "مَنِ الَّتِي طَارَتْ فِي الْحَدِيقَةِ؟"
+          },
+          "choices": [
+           {
+            "picture": "assets/words/jamal.svg",
+            "correct": false
+           },
+           {
+            "picture": "assets/words/nahla.svg",
+            "correct": true
+           },
+           {
+            "picture": "assets/words/samaka.svg",
+            "correct": false
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "s6-new-shoes",
+     "picture": "assets/words/hidhaa.svg",
+     "activities": [
+      {
+       "type": "story",
+       "data": {
+        "panels": [
+         {
+          "picture": "assets/words/hidhaa.svg",
+          "text": "لَبِسَ عُمَرُ حِذَاءً جَدِيدًا."
+         },
+         {
+          "picture": "assets/words/hayra.svg",
+          "text": "كَانَ الْحِذَاءُ كَبِيرًا عَلَيْهِ."
+         },
+         {
+          "picture": "assets/words/jadd.svg",
+          "text": "رَبَطَ جَدُّهُ الْحِذَاءَ جَيِّدًا."
+         },
+         {
+          "picture": "assets/words/farha.svg",
+          "text": "مَشَى عُمَرُ فَرْحَانَ."
+         }
+        ],
+        "questions": [
+         {
+          "prompt": {
+           "kind": "question",
+           "text": "مَنْ سَاعَدَ عُمَرَ؟"
+          },
+          "choices": [
+           {
+            "picture": "assets/words/jadd.svg",
+            "correct": true
+           },
+           {
+            "picture": "assets/words/qitt.svg",
+            "correct": false
+           },
+           {
+            "picture": "assets/words/nahla.svg",
+            "correct": false
+           }
+          ]
+         },
+         {
+          "prompt": {
+           "kind": "question",
+           "text": "مَاذَا لَبِسَ عُمَرُ؟"
+          },
+          "choices": [
+           {
+            "picture": "assets/words/mizalla.svg",
+            "correct": false
+           },
+           {
+            "picture": "assets/words/haqiba.svg",
+            "correct": false
+           },
+           {
+            "picture": "assets/words/hidhaa.svg",
+            "correct": true
+           }
+          ]
+         },
+         {
+          "prompt": {
+           "kind": "question",
+           "text": "كَيْفَ شَعَرَ عُمَرُ فِي النِّهَايَةِ؟"
+          },
+          "choices": [
+           {
+            "picture": "assets/words/nawm.svg",
+            "correct": false
+           },
+           {
+            "picture": "assets/words/farha.svg",
+            "correct": true
+           },
+           {
+            "picture": "assets/words/huzn.svg",
+            "correct": false
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

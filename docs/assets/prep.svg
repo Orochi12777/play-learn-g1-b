@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="التهيئة">
+  <rect x="8" y="8" width="84" height="84" rx="22" fill="#79e0c3"/>
+  <path d="M50 73c-9-8-19-12-30-12V30c11 0 21 4 30 12 9-8 19-12 30-12v31c-11 0-21 4-30 12z" fill="#fff7e6" stroke="#15324b" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M50 42v31" fill="none" stroke="#15324b" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="34" cy="49" r="4" fill="#9b8cff"/>
+  <circle cx="66" cy="49" r="4" fill="#ff7a6b"/>
+</svg>

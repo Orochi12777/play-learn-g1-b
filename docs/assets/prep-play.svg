@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="ألعاب">
+  <rect x="6" y="6" width="88" height="88" rx="24" fill="#ffd23f"/>
+  <path d="M38 28l35 22-35 22z" fill="#15324b" stroke="#fff7e6" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="76" cy="24" r="9" fill="#79e0c3"/>
+  <circle cx="24" cy="78" r="9" fill="#9b8cff"/>
+</svg>

@@ -19,17 +19,40 @@
 
     <section id="home-screen" class="screen home-screen" aria-label="الشاشة الرئيسية">
       <h2 class="visually-hidden">اختر درساً</h2>
+      <button id="prep-button" class="prep-button touch-target" type="button" aria-label="التهيئة">
+        <img src="assets/prep.svg" alt="">
+      </button>
       <div id="next-lesson" class="next-lesson"></div>
       <div id="load-failure" class="load-failure"></div>
       <div id="completed-lessons" class="completed-lessons" aria-label="دروس مكتملة"></div>
       <div id="home-companion" class="home-companion"></div>
       <div id="gift-area" class="gift-area"></div>
-      <div id="no-voice-notice" class="no-voice-notice" hidden>
-        <p class="no-voice-notice-arabic" lang="ar" dir="rtl">لا يوجد صوت عربي على هذا الجهاز. الإعدادات ← تحويل النص إلى كلام ← Google ← تثبيت بيانات الصوت ← العربية</p>
-        <p class="no-voice-notice-english" lang="en" dir="ltr">No Arabic voice on this device. Settings &gt; Text-to-speech &gt; Google &gt; Install voice data &gt; Arabic.</p>
-        <button id="no-voice-notice-close" class="no-voice-notice-close touch-target" type="button" aria-label="إغلاق">×</button>
-      </div>
       <p id="home-status" class="visually-hidden" role="status"></p>
+    </section>
+
+    <section id="prep-screen" class="screen prep-screen" aria-label="التهيئة" hidden>
+      <div class="prep-groups">
+        <button id="prep-group-play" class="prep-group-button touch-target" type="button" aria-label="ألعاب">
+          <img src="assets/prep-play.svg" alt="">
+        </button>
+        <button id="prep-group-stories" class="prep-group-button touch-target" type="button" aria-label="قصص">
+          <img src="assets/prep-stories.svg" alt="">
+        </button>
+      </div>
+      <div id="prep-games" class="prep-games"></div>
+      <button id="prep-home-button" class="home-button touch-target" type="button" aria-label="الرئيسية">
+        <img src="assets/home.svg" alt="">
+      </button>
+    </section>
+
+    <section id="prep-game-screen" class="screen prep-game-screen" aria-label="لعبة التهيئة" hidden>
+      <div id="prep-game-activity" class="prep-game-activity"></div>
+      <button id="prep-next-button" class="prep-next-button touch-target" type="button" aria-label="التالي" hidden>
+        <img src="assets/start.svg" alt="">
+      </button>
+      <button id="prep-game-home-button" class="home-button touch-target" type="button" aria-label="الرئيسية">
+        <img src="assets/home.svg" alt="">
+      </button>
     </section>
 
     <section id="lesson-screen" class="screen lesson-screen" aria-label="شاشة الدرس" hidden>
@@ -67,7 +90,13 @@
         <img src="assets/home.svg" alt="">
       </button>
     </section>
+
+    <div id="no-voice-notice" class="no-voice-notice" hidden>
+      <p class="no-voice-notice-arabic" lang="ar" dir="rtl">لا يوجد صوت عربي على هذا الجهاز. الإعدادات ← تحويل النص إلى كلام ← Google ← تثبيت بيانات الصوت ← العربية</p>
+      <p class="no-voice-notice-english" lang="en" dir="ltr">No Arabic voice on this device. Settings &gt; Text-to-speech &gt; Google &gt; Install voice data &gt; Arabic.</p>
+      <button id="no-voice-notice-close" class="no-voice-notice-close touch-target" type="button" aria-label="إغلاق">×</button>
+    </div>
   </main>
-  <script type="module" src="js/app.js"></script>
+  <script type="module" src="engine/app.js"></script>
 </body>
 </html>

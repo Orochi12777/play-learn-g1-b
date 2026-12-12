@@ -302,6 +302,377 @@
    "file": "audio/stella/gifts/school-uniform.mp3",
    "key": "school-uniform",
    "seconds": 0.788
+  },
+  {
+   "text": "أَيُّهَا الْمُخْتَلِفُ",
+   "source_text": "أَيُّهَا الْمُخْتَلِفُ؟",
+   "file": "audio/stella/prompts/odd-one-out.mp3",
+   "key": "odd-one-out",
+   "seconds": 1.366
+  },
+  {
+   "text": "رَتِّبِ الصُّوَرَ",
+   "source_text": "رَتِّبِ الصُّوَرَ",
+   "file": "audio/stella/prompts/order-pictures.mp3",
+   "key": "order-pictures",
+   "seconds": 1.061
+  },
+  {
+   "text": "تَتَبَّعِ الشَّكْلَ",
+   "source_text": "تَتَبَّعِ الشَّكْلَ",
+   "file": "audio/stella/prompts/trace-shape.mp3",
+   "key": "trace-shape",
+   "seconds": 1.51
+  },
+  {
+   "text": "أَب",
+   "source_text": "أَب",
+   "file": "audio/stella/words/ab.mp3",
+   "key": "ab",
+   "seconds": 0.437
+  },
+  {
+   "text": "سَرِير",
+   "source_text": "سَرِير",
+   "file": "audio/stella/words/sareer.mp3",
+   "key": "sareer",
+   "seconds": 0.535
+  },
+  {
+   "text": "نَافِذَة",
+   "source_text": "نَافِذَة",
+   "file": "audio/stella/words/naafidha.mp3",
+   "key": "naafidha",
+   "seconds": 0.597
+  },
+  {
+   "text": "حَقِيبَة",
+   "source_text": "حَقِيبَة",
+   "file": "audio/stella/words/haqiba.mp3",
+   "key": "haqiba",
+   "seconds": 0.607
+  },
+  {
+   "text": "أَحْمَر",
+   "source_text": "أَحْمَر",
+   "file": "audio/stella/words/ahmar.mp3",
+   "key": "ahmar",
+   "seconds": 0.51
+  },
+  {
+   "text": "أَزْرَق",
+   "source_text": "أَزْرَق",
+   "file": "audio/stella/words/azraq.mp3",
+   "key": "azraq",
+   "seconds": 0.535
+  },
+  {
+   "text": "أَصْفَر",
+   "source_text": "أَصْفَر",
+   "file": "audio/stella/words/asfar.mp3",
+   "key": "asfar",
+   "seconds": 0.536
+  },
+  {
+   "text": "أَخْضَر",
+   "source_text": "أَخْضَر",
+   "file": "audio/stella/words/akhdar.mp3",
+   "key": "akhdar",
+   "seconds": 0.568
+  },
+  {
+   "text": "أَبْيَض",
+   "source_text": "أَبْيَض",
+   "file": "audio/stella/words/abyad.mp3",
+   "key": "abyad",
+   "seconds": 0.564
+  },
+  {
+   "text": "أَسْوَد",
+   "source_text": "أَسْوَد",
+   "file": "audio/stella/words/aswad.mp3",
+   "key": "aswad",
+   "seconds": 0.562
+  },
+  {
+   "text": "كَانَ سَامِي يَلْعَبُ بِكُرَتِهِ الْحَمْرَاءِ",
+   "source_text": "كَانَ سَامِي يَلْعَبُ بِكُرَتِهِ الْحَمْرَاءِ.",
+   "file": "audio/stella/stories/s1-p1.mp3",
+   "key": "s1-p1",
+   "seconds": 2.669
+  },
+  {
+   "text": "تَدَحْرَجَتِ الْكُرَةُ بَعِيدًا خَلْفَ الشَّجَرَةِ",
+   "source_text": "تَدَحْرَجَتِ الْكُرَةُ بَعِيدًا خَلْفَ الشَّجَرَةِ.",
+   "file": "audio/stella/stories/s1-p2.mp3",
+   "key": "s1-p2",
+   "seconds": 2.941
+  },
+  {
+   "text": "جَاءَ أَصْدِقَاؤُهُ وَبَحَثُوا مَعَهُ",
+   "source_text": "جَاءَ أَصْدِقَاؤُهُ وَبَحَثُوا مَعَهُ.",
+   "file": "audio/stella/stories/s1-p3.mp3",
+   "key": "s1-p3",
+   "seconds": 2.806
+  },
+  {
+   "text": "وَجَدُوا الْكُرَةَ، فَفَرِحَ سَامِي وَشَكَرَهُمْ",
+   "source_text": "وَجَدُوا الْكُرَةَ، فَفَرِحَ سَامِي وَشَكَرَهُمْ.",
+   "file": "audio/stella/stories/s1-p4.mp3",
+   "key": "s1-p4",
+   "seconds": 2.924
+  },
+  {
+   "text": "مَنْ سَاعَدَ سَامِي",
+   "source_text": "مَنْ سَاعَدَ سَامِي؟",
+   "file": "audio/stella/stories/s1-q1.mp3",
+   "key": "s1-q1",
+   "seconds": 1.495
+  },
+  {
+   "text": "أَيْنَ كَانَتِ الْكُرَةُ",
+   "source_text": "أَيْنَ كَانَتِ الْكُرَةُ؟",
+   "file": "audio/stella/stories/s1-q2.mp3",
+   "key": "s1-q2",
+   "seconds": 2.005
+  },
+  {
+   "text": "كَيْفَ شَعَرَ سَامِي فِي النِّهَايَةِ",
+   "source_text": "كَيْفَ شَعَرَ سَامِي فِي النِّهَايَةِ؟",
+   "file": "audio/stella/stories/s1-q3.mp3",
+   "key": "s1-q3",
+   "seconds": 2.548
+  },
+  {
+   "text": "جَمَلٌ صَغِيرٌ فِي الصَّحْرَاءِ يَشْعُرُ بِالْعَطَشِ",
+   "source_text": "جَمَلٌ صَغِيرٌ فِي الصَّحْرَاءِ يَشْعُرُ بِالْعَطَشِ.",
+   "file": "audio/stella/stories/s2-p1.mp3",
+   "key": "s2-p1",
+   "seconds": 3.23
+  },
+  {
+   "text": "مَشَى مَعَ أُمِّهِ طَوِيلًا",
+   "source_text": "مَشَى مَعَ أُمِّهِ طَوِيلًا.",
+   "file": "audio/stella/stories/s2-p2.mp3",
+   "key": "s2-p2",
+   "seconds": 1.717
+  },
+  {
+   "text": "وَصَلَا إِلَى الْمَاءِ وَشَرِبَا كَثِيرًا",
+   "source_text": "وَصَلَا إِلَى الْمَاءِ وَشَرِبَا كَثِيرًا.",
+   "file": "audio/stella/stories/s2-p3.mp3",
+   "key": "s2-p3",
+   "seconds": 2.417
+  },
+  {
+   "text": "مَاذَا أَرَادَ الْجَمَلُ الصَّغِيرُ",
+   "source_text": "مَاذَا أَرَادَ الْجَمَلُ الصَّغِيرُ؟",
+   "file": "audio/stella/stories/s2-q1.mp3",
+   "key": "s2-q1",
+   "seconds": 2.292
+  },
+  {
+   "text": "مَنْ ذَهَبَ مَعَهُ",
+   "source_text": "مَنْ ذَهَبَ مَعَهُ؟",
+   "file": "audio/stella/stories/s2-q2.mp3",
+   "key": "s2-q2",
+   "seconds": 1.428
+  },
+  {
+   "text": "أَيْنَ يَعِيشُ الْجَمَلُ",
+   "source_text": "أَيْنَ يَعِيشُ الْجَمَلُ؟",
+   "file": "audio/stella/stories/s2-q3.mp3",
+   "key": "s2-q3",
+   "seconds": 1.712
+  },
+  {
+   "text": "سَمَكَةٌ صَغِيرَةٌ تَبْحَثُ عَنْ بَيْتٍ",
+   "source_text": "سَمَكَةٌ صَغِيرَةٌ تَبْحَثُ عَنْ بَيْتٍ.",
+   "file": "audio/stella/stories/s3-p1.mp3",
+   "key": "s3-p1",
+   "seconds": 2.289
+  },
+  {
+   "text": "جَرَّبَتْ صَدَفَةً، فَكَانَتْ ضَيِّقَةً",
+   "source_text": "جَرَّبَتْ صَدَفَةً، فَكَانَتْ ضَيِّقَةً.",
+   "file": "audio/stella/stories/s3-p2.mp3",
+   "key": "s3-p2",
+   "seconds": 1.94
+  },
+  {
+   "text": "جَرَّبَتْ صَخْرَةً، فَكَانَتْ قَاسِيَةً",
+   "source_text": "جَرَّبَتْ صَخْرَةً، فَكَانَتْ قَاسِيَةً.",
+   "file": "audio/stella/stories/s3-p3.mp3",
+   "key": "s3-p3",
+   "seconds": 2.017
+  },
+  {
+   "text": "وَجَدَتِ الْمَرْجَانَ، فَصَارَ بَيْتَهَا الْجَمِيلَ",
+   "source_text": "وَجَدَتِ الْمَرْجَانَ، فَصَارَ بَيْتَهَا الْجَمِيلَ.",
+   "file": "audio/stella/stories/s3-p4.mp3",
+   "key": "s3-p4",
+   "seconds": 2.634
+  },
+  {
+   "text": "أَيْنَ عَاشَتِ السَّمَكَةُ فِي النِّهَايَةِ",
+   "source_text": "أَيْنَ عَاشَتِ السَّمَكَةُ فِي النِّهَايَةِ؟",
+   "file": "audio/stella/stories/s3-q1.mp3",
+   "key": "s3-q1",
+   "seconds": 3.323
+  },
+  {
+   "text": "عَنْ مَاذَا كَانَتْ تَبْحَثُ السَّمَكَةُ",
+   "source_text": "عَنْ مَاذَا كَانَتْ تَبْحَثُ السَّمَكَةُ؟",
+   "file": "audio/stella/stories/s3-q2.mp3",
+   "key": "s3-q2",
+   "seconds": 2.612
+  },
+  {
+   "text": "مَنِ الَّتِي بَحَثَتْ عَنْ بَيْتٍ",
+   "source_text": "مَنِ الَّتِي بَحَثَتْ عَنْ بَيْتٍ؟",
+   "file": "audio/stella/stories/s3-q3.mp3",
+   "key": "s3-q3",
+   "seconds": 2.517
+  },
+  {
+   "text": "نَزَلَ الْمَطَرُ أَوَّلَ مَرَّةٍ",
+   "source_text": "نَزَلَ الْمَطَرُ أَوَّلَ مَرَّةٍ.",
+   "file": "audio/stella/stories/s4-p1.mp3",
+   "key": "s4-p1",
+   "seconds": 1.549
+  },
+  {
+   "text": "أَخَذَتْ لَيْلَى مِظَلَّتَهَا وَخَرَجَتْ",
+   "source_text": "أَخَذَتْ لَيْلَى مِظَلَّتَهَا وَخَرَجَتْ.",
+   "file": "audio/stella/stories/s4-p2.mp3",
+   "key": "s4-p2",
+   "seconds": 1.927
+  },
+  {
+   "text": "تَوَقَّفَ الْمَطَرُ، فَرَأَتْ قَوْسَ قُزَحَ",
+   "source_text": "تَوَقَّفَ الْمَطَرُ، فَرَأَتْ قَوْسَ قُزَحَ.",
+   "file": "audio/stella/stories/s4-p3.mp3",
+   "key": "s4-p3",
+   "seconds": 2.443
+  },
+  {
+   "text": "مَاذَا أَخَذَتْ لَيْلَى",
+   "source_text": "مَاذَا أَخَذَتْ لَيْلَى؟",
+   "file": "audio/stella/stories/s4-q1.mp3",
+   "key": "s4-q1",
+   "seconds": 1.833
+  },
+  {
+   "text": "مَاذَا رَأَتْ بَعْدَ الْمَطَرِ",
+   "source_text": "مَاذَا رَأَتْ بَعْدَ الْمَطَرِ؟",
+   "file": "audio/stella/stories/s4-q2.mp3",
+   "key": "s4-q2",
+   "seconds": 2.01
+  },
+  {
+   "text": "مَاذَا نَزَلَ مِنَ السَّمَاءِ",
+   "source_text": "مَاذَا نَزَلَ مِنَ السَّمَاءِ؟",
+   "file": "audio/stella/stories/s4-q3.mp3",
+   "key": "s4-q3",
+   "seconds": 1.988
+  },
+  {
+   "text": "نَحْلَةٌ صَغِيرَةٌ تَطِيرُ فِي الْحَدِيقَةِ",
+   "source_text": "نَحْلَةٌ صَغِيرَةٌ تَطِيرُ فِي الْحَدِيقَةِ.",
+   "file": "audio/stella/stories/s5-p1.mp3",
+   "key": "s5-p1",
+   "seconds": 2.71
+  },
+  {
+   "text": "زَارَتِ الْأَزْهَارَ، زَهْرَةً بَعْدَ زَهْرَةٍ",
+   "source_text": "زَارَتِ الْأَزْهَارَ، زَهْرَةً بَعْدَ زَهْرَةٍ.",
+   "file": "audio/stella/stories/s5-p2.mp3",
+   "key": "s5-p2",
+   "seconds": 2.559
+  },
+  {
+   "text": "عَادَتْ إِلَى بَيْتِهَا وَصَنَعَتِ الْعَسَلَ",
+   "source_text": "عَادَتْ إِلَى بَيْتِهَا وَصَنَعَتِ الْعَسَلَ.",
+   "file": "audio/stella/stories/s5-p3.mp3",
+   "key": "s5-p3",
+   "seconds": 2.373
+  },
+  {
+   "text": "مَاذَا زَارَتِ النَّحْلَةُ",
+   "source_text": "مَاذَا زَارَتِ النَّحْلَةُ؟",
+   "file": "audio/stella/stories/s5-q1.mp3",
+   "key": "s5-q1",
+   "seconds": 1.602
+  },
+  {
+   "text": "مَاذَا صَنَعَتِ النَّحْلَةُ",
+   "source_text": "مَاذَا صَنَعَتِ النَّحْلَةُ؟",
+   "file": "audio/stella/stories/s5-q2.mp3",
+   "key": "s5-q2",
+   "seconds": 1.819
+  },
+  {
+   "text": "مَنِ الَّتِي طَارَتْ فِي الْحَدِيقَةِ",
+   "source_text": "مَنِ الَّتِي طَارَتْ فِي الْحَدِيقَةِ؟",
+   "file": "audio/stella/stories/s5-q3.mp3",
+   "key": "s5-q3",
+   "seconds": 2.493
+  },
+  {
+   "text": "لَبِسَ عُمَرُ حِذَاءً جَدِيدًا",
+   "source_text": "لَبِسَ عُمَرُ حِذَاءً جَدِيدًا.",
+   "file": "audio/stella/stories/s6-p1.mp3",
+   "key": "s6-p1",
+   "seconds": 2.035
+  },
+  {
+   "text": "كَانَ الْحِذَاءُ كَبِيرًا عَلَيْهِ",
+   "source_text": "كَانَ الْحِذَاءُ كَبِيرًا عَلَيْهِ.",
+   "file": "audio/stella/stories/s6-p2.mp3",
+   "key": "s6-p2",
+   "seconds": 2.746
+  },
+  {
+   "text": "مَشَى عُمَرُ فَرْحَانَ",
+   "source_text": "مَشَى عُمَرُ فَرْحَانَ.",
+   "file": "audio/stella/stories/s6-p4.mp3",
+   "key": "s6-p4",
+   "seconds": 1.475
+  },
+  {
+   "text": "مَنْ سَاعَدَ عُمَرَ",
+   "source_text": "مَنْ سَاعَدَ عُمَرَ؟",
+   "file": "audio/stella/stories/s6-q1.mp3",
+   "key": "s6-q1",
+   "seconds": 1.402
+  },
+  {
+   "text": "مَاذَا لَبِسَ عُمَرُ",
+   "source_text": "مَاذَا لَبِسَ عُمَرُ؟",
+   "file": "audio/stella/stories/s6-q2.mp3",
+   "key": "s6-q2",
+   "seconds": 1.643
+  },
+  {
+   "text": "كَيْفَ شَعَرَ عُمَرُ فِي النِّهَايَةِ",
+   "source_text": "كَيْفَ شَعَرَ عُمَرُ فِي النِّهَايَةِ؟",
+   "file": "audio/stella/stories/s6-q3.mp3",
+   "key": "s6-q3",
+   "seconds": 2.713
+  },
+  {
+   "text": "جَدَّة",
+   "source_text": "جَدَّة",
+   "file": "audio/stella/words/jadda.mp3",
+   "key": "jadda",
+   "seconds": 0.603
+  },
+  {
+   "text": "رَبَطَ جَدُّهُ الْحِذَاءَ جَيِّدًا",
+   "source_text": "رَبَطَ جَدُّهُ الْحِذَاءَ جَيِّدًا.",
+   "file": "audio/stella/stories/s6-p3.mp3",
+   "key": "s6-p3",
+   "seconds": 2.263
   }
  ]
 }
