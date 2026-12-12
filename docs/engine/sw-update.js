@@ -12,6 +12,8 @@
 export const RELOAD_FLAG_KEY = 'lughati-g1.sw-update-reloaded';
 export const VERSION_MESSAGE = 'lughati-g1:version';
 export const RELOAD_IDLE_WAIT_MS = 4000;
+export const UPDATE_CHECK_MIN_GAP_MS = 10000;
+export const UPDATE_CHECK_INTERVAL_MS = 60 * 60 * 1000;
 const UNKNOWN = 'unknown';
 const VERSION_TIMEOUT_MS = 3000;
 
@@ -62,6 +64,102 @@ export function askWorkerVersion(worker, { timeoutMs = VERSION_TIMEOUT_MS } = {}
       finish(null);
     }
   });
+}
+
+// The page-side update polling. New versions are published to the same address, so a page that is
+// brought back to the front asks its registration for an update; it also asks once an hour while it
+// stays visible. The clock, the timers and the registration are injected so this runs in tests
+// without a browser. Asking never reloads: a found version still goes through createSwUpdate.
+export function createUpdateCheck({
+  now = () => Date.now(),
+  setTimer = (fn, ms) => setTimeout(fn, ms),
+  clearTimer = (id) => clearTimeout(id),
+  minimumGapMs = UPDATE_CHECK_MIN_GAP_MS,
+  intervalMs = UPDATE_CHECK_INTERVAL_MS,
+} = {}) {
+  let registration = null;
+  let visible = false;
+  let lastAskAt = null;
+  let timerId = null;
+
+  function cancelTimer() {
+    if (timerId === null) {
+      return;
+    }
+    const id = timerId;
+    timerId = null;
+    try {
+      clearTimer(id);
+    } catch {
+      // best effort
+    }
+  }
+
+  function ask() {
+    if (!registration || typeof registration.update !== 'function') {
+      // never ask before the registration exists
+      return false;
+    }
+    const at = now();
+    if (lastAskAt !== null && at - lastAskAt < minimumGapMs) {
+      return false;
+    }
+    lastAskAt = at;
+    try {
+      const pending = registration.update();
+      if (pending && typeof pending.then === 'function') {
+        // a failed or offline update is silent: no rejection escapes and nothing is shown
+        pending.then(() => {}, () => {});
+      }
+    } catch {
+      // a failed or offline update is silent
+    }
+    return true;
+  }
+
+  function schedule() {
+    cancelTimer();
+    if (!visible) {
+      return;
+    }
+    try {
+      timerId = setTimer(() => {
+        timerId = null;
+        if (!visible) {
+          return;
+        }
+        ask();
+        schedule();
+      }, intervalMs);
+    } catch {
+      // without a timer the page still asks on the next visibility change
+    }
+  }
+
+  function setRegistration(next) {
+    registration = next || null;
+  }
+
+  function setVisible(next) {
+    const wanted = next === true;
+    if (wanted === visible) {
+      return;
+    }
+    visible = wanted;
+    if (!visible) {
+      cancelTimer();
+      return;
+    }
+    ask();
+    schedule();
+  }
+
+  return {
+    setRegistration,
+    setVisible,
+    ask,
+    isVisible: () => visible,
+  };
 }
 
 export function createSwUpdate({

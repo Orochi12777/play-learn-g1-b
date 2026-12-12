@@ -8,7 +8,7 @@ import { loadLessonData } from './lesson-data.js';
 import { createLessonScreen } from './lesson-screen.js';
 import { createCompanionPresenter, wearGift } from './reward-companion.js';
 import { choiceSpeech, tileSpeech } from './spoken-form.js';
-import { createSwUpdate } from './sw-update.js';
+import { createSwUpdate, createUpdateCheck } from './sw-update.js';
 import { createClipLookup } from './voice-clips.js';
 import { createPrepScreen } from './prep-screen.js';
 
@@ -61,6 +61,7 @@ let hasArabicDeviceVoice = null;
 let clipsReady = false;
 let clipsSettled = false;
 let updates = null;
+let updateCheck = null;
 let prep = null;
 
 const dom = {
@@ -909,12 +910,27 @@ export function registerServiceWorker() {
       updates = null;
     }
   }
+  if (!updateCheck && typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+    try {
+      updateCheck = createUpdateCheck();
+      const syncVisibility = () => {
+        updateCheck.setVisible(document.visibilityState === 'visible');
+      };
+      document.addEventListener('visibilitychange', syncVisibility);
+      syncVisibility();
+    } catch {
+      updateCheck = null;
+    }
+  }
   const register = () => {
     navigator.serviceWorker
       .register(new URL('../sw.js', import.meta.url))
       .then((registration) => {
         if (updates) {
           updates.attach(registration);
+        }
+        if (updateCheck) {
+          updateCheck.setRegistration(registration);
         }
       })
       .catch(() => {});

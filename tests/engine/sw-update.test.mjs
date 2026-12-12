@@ -11,9 +11,12 @@ import { mountDiag } from '../../docs/engine/diag.js';
 import { PROGRESS_STORAGE_KEY, createProgressStore } from '../../docs/engine/progress-store.js';
 import {
   RELOAD_FLAG_KEY,
+  UPDATE_CHECK_INTERVAL_MS,
+  UPDATE_CHECK_MIN_GAP_MS,
   VERSION_MESSAGE,
   askWorkerVersion,
   createSwUpdate,
+  createUpdateCheck,
   versionFromCacheName,
 } from '../../docs/engine/sw-update.js';
 import { FakeDocument, createFakeDom } from '../support/fake-dom.mjs';
@@ -112,7 +115,16 @@ async function answered(worker) {
 
 function makeContainer(controller = null) {
   const listeners = [];
-  const registration = { waiting: null, installing: null, addEventListener() {} };
+  const registration = {
+    waiting: null,
+    installing: null,
+    updateCalls: 0,
+    update() {
+      this.updateCalls += 1;
+      return Promise.resolve();
+    },
+    addEventListener() {},
+  };
   return {
     controller,
     registration,
@@ -584,6 +596,8 @@ function createFakeTimers() {
   let nextId = 0;
   const timers = new Map();
   return {
+    now: () => now,
+    pending: () => timers.size,
     setTimeout(handler, delay) {
       const id = ++nextId;
       timers.set(id, { handler, at: now + Math.max(0, Number(delay) || 0) });
@@ -852,5 +866,166 @@ test('sw update: the home reload happens anyway after 4 s if the audio never goe
     assert.equal(page.state.reloads, 0);
     timers.advance(4000);
     assert.equal(page.state.reloads, 1);
+  }
+});
+
+// ---- 20i: the page asks the registration for an update when it comes back to the front ----
+
+function makeUpdateCheck(timers) {
+  return createUpdateCheck({
+    now: () => timers.now(),
+    setTimer: timers.setTimeout,
+    clearTimer: timers.clearTimeout,
+  });
+}
+
+function makeRegistration() {
+  const calls = { update: 0 };
+  return {
+    calls,
+    update() {
+      calls.update += 1;
+      return Promise.resolve();
+    },
+  };
+}
+
+test('update check: coming back to the front asks the registration for an update', async () => {
+  assert.equal(UPDATE_CHECK_MIN_GAP_MS, 10000);
+  const timers = createFakeTimers();
+  const registration = makeRegistration();
+  const check = makeUpdateCheck(timers);
+
+  // no registration yet: a visible page must never call update()
+  check.setVisible(true);
+  assert.equal(registration.calls.update, 0, 'asked before the registration existed');
+  check.setRegistration(registration);
+  assert.equal(registration.calls.update, 0, 'attaching a registration must not ask by itself');
+
+  // the page was visible; it goes away and comes back to the front
+  check.setVisible(false);
+  check.setVisible(true);
+  assert.equal(registration.calls.update, 1, 'coming back to the front did not ask for an update');
+  assert.equal(check.isVisible(), true);
+
+  // a hidden page is not asking on its own
+  const hiddenTimers = createFakeTimers();
+  const hiddenReg = makeRegistration();
+  const hidden = makeUpdateCheck(hiddenTimers);
+  hidden.setRegistration(hiddenReg);
+  hiddenTimers.advance(UPDATE_CHECK_INTERVAL_MS * 3);
+  assert.equal(hiddenReg.calls.update, 0, 'asked while hidden');
+
+  // the real app wires document.visibilitychange to the checker
+  const app = await setupApp({ controller: makeWorker(cacheOf(REV.v1)) });
+  const reg = app.container.registration;
+  const before = reg.updateCalls;
+  const setVisibility = (state) => {
+    app.document.visibilityState = state;
+    for (const handler of [...(app.document.listeners.get('visibilitychange') || [])]) {
+      handler({ type: 'visibilitychange' });
+    }
+  };
+  setVisibility('hidden');
+  setVisibility('visible');
+  assert.equal(reg.updateCalls, before + 1, 'the real app did not ask on coming back to the front');
+  setVisibility('hidden');
+});
+
+test('update check: no second ask within 10 s, and asks again after', () => {
+  const timers = createFakeTimers();
+  const registration = makeRegistration();
+  const check = makeUpdateCheck(timers);
+
+  check.setRegistration(registration);
+  check.setVisible(false);
+  check.setVisible(true);
+  assert.equal(registration.calls.update, 1);
+
+  const comeBack = () => {
+    check.setVisible(false);
+    check.setVisible(true);
+  };
+
+  timers.advance(UPDATE_CHECK_MIN_GAP_MS - 1);
+  comeBack();
+  assert.equal(registration.calls.update, 1, 'asked again within 10 s');
+
+  timers.advance(1);
+  comeBack();
+  assert.equal(registration.calls.update, 2, 'did not ask again 10 s after the last ask');
+
+  timers.advance(UPDATE_CHECK_MIN_GAP_MS - 1);
+  comeBack();
+  assert.equal(registration.calls.update, 2, 'asked again less than 10 s after the second ask');
+});
+
+test('update check: asks once an hour while visible and never while hidden', () => {
+  const timers = createFakeTimers();
+  const registration = makeRegistration();
+  const check = makeUpdateCheck(timers);
+
+  check.setRegistration(registration);
+  check.setVisible(true);
+  assert.equal(registration.calls.update, 1, 'the first visible ask');
+
+  timers.advance(UPDATE_CHECK_INTERVAL_MS);
+  assert.equal(registration.calls.update, 2, 'no ask after one visible hour');
+
+  timers.advance(UPDATE_CHECK_INTERVAL_MS);
+  assert.equal(registration.calls.update, 3, 'not one ask per visible hour');
+
+  timers.advance(UPDATE_CHECK_INTERVAL_MS - 1);
+  assert.equal(registration.calls.update, 3, 'asked before another hour had passed');
+
+  // hide: the hourly timer must not run, however long the page stays away
+  check.setVisible(false);
+  const beforeHidden = registration.calls.update;
+  timers.advance(UPDATE_CHECK_INTERVAL_MS * 3);
+  assert.equal(registration.calls.update, beforeHidden, 'asked while hidden');
+  assert.equal(timers.pending(), 0, 'a timer survived while the page was hidden');
+
+  // coming back asks at once and restarts the hourly timer
+  check.setVisible(true);
+  assert.equal(registration.calls.update, beforeHidden + 1, 'coming back did not ask');
+  timers.advance(UPDATE_CHECK_INTERVAL_MS);
+  assert.equal(registration.calls.update, beforeHidden + 2, 'the hourly timer did not restart');
+});
+
+test('update check: a failed or offline update stays silent', async () => {
+  const errors = [];
+  const originalError = console.error;
+  const originalWarn = console.warn;
+  console.error = (...args) => errors.push(['error', ...args]);
+  console.warn = (...args) => errors.push(['warn', ...args]);
+  try {
+    // update() throws synchronously (offline): setVisible must not throw
+    const throwTimers = createFakeTimers();
+    const throwing = {
+      update() {
+        throw new Error('offline');
+      },
+    };
+    const throwCheck = makeUpdateCheck(throwTimers);
+    throwCheck.setRegistration(throwing);
+    assert.doesNotThrow(() => throwCheck.setVisible(true), 'an offline update escaped');
+    assert.equal(throwTimers.pending(), 1, 'the hourly timer was not kept after a failed ask');
+
+    // update() rejects (offline): the rejection is handled, not reported
+    const rejectTimers = createFakeTimers();
+    const rejecting = {
+      update() {
+        return Promise.reject(new Error('offline'));
+      },
+    };
+    const rejectCheck = makeUpdateCheck(rejectTimers);
+    rejectCheck.setRegistration(rejecting);
+    assert.doesNotThrow(() => rejectCheck.setVisible(true), 'an offline update escaped');
+    await settle(30);
+
+    assert.deepEqual(errors, [], 'a failed update was not silent');
+  } finally {
+    console.error = originalError;
+    console.warn = originalWarn;
   }
 });
