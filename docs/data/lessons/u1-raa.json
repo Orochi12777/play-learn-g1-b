@@ -1,0 +1,295 @@
+{
+  "subject": "ar1",
+  "id": "u1-raa",
+  "letter": "ر",
+  "sounds": {
+    "short": {
+      "fatha": "رَ",
+      "damma": "رُ",
+      "kasra": "رِ"
+    },
+    "long": {
+      "alef": "رَا",
+      "waw": "رُو",
+      "yaa": "رِي"
+    }
+  },
+  "words": [
+    {
+      "id": "word-qamar",
+      "text": "قَمَر",
+      "picture": "assets/words/qamar.svg",
+      "audio": "words/qamar"
+    },
+    {
+      "id": "word-namir",
+      "text": "نَمِر",
+      "picture": "assets/words/namir.svg",
+      "audio": "words/namir"
+    },
+    {
+      "id": "word-arnab",
+      "text": "أَرْنَب",
+      "picture": "assets/words/arnab.svg",
+      "audio": "words/arnab"
+    },
+    {
+      "id": "word-zaraafa",
+      "text": "زَرَافَة",
+      "picture": "assets/words/zaraafa.svg",
+      "audio": "words/zaraafa"
+    },
+    {
+      "id": "word-jazar",
+      "text": "جَزَر",
+      "picture": "assets/words/jazar.svg",
+      "audio": "words/jazar"
+    },
+    {
+      "id": "word-baqara",
+      "text": "بَقَرَة",
+      "picture": "assets/words/baqara.svg",
+      "audio": "words/baqara"
+    },
+    {
+      "id": "word-bahr",
+      "text": "بَحْر",
+      "picture": "assets/words/bahr.svg",
+      "audio": "words/bahr"
+    },
+    {
+      "id": "word-warda",
+      "text": "وَرْدَة",
+      "picture": "assets/words/warda.svg",
+      "audio": "words/warda"
+    },
+    {
+      "id": "word-reesha",
+      "text": "رِيشَة",
+      "picture": "assets/words/reesha.svg",
+      "audio": "words/reesha"
+    }
+  ],
+  "activities": [
+    {
+      "type": "listen-pick",
+      "data": {
+        "picture": "assets/lessons/u1-raa.svg",
+        "prompt": {
+          "kind": "letter",
+          "text": "رِ",
+          "audio": "letters/raa-kasra"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/reesha.svg",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/samaka.svg",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/kitaab.svg",
+            "correct": false
+          }
+        ]
+      }
+    },
+    {
+      "type": "trace",
+      "data": {
+        "picture": "assets/lessons/u1-raa.svg",
+        "forms": [
+          {
+            "name": "isolated",
+            "start": {
+              "x": 120,
+              "y": 85
+            },
+            "strokes": [
+              "M 120 85 C 125 105 115 130 75 145"
+            ]
+          },
+          {
+            "name": "final",
+            "start": {
+              "x": 185,
+              "y": 100
+            },
+            "strokes": [
+              "M 185 100 L 125 100 C 125 115 115 132 77 146"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "build-word",
+      "data": {
+        "picture": "assets/words/namir.svg",
+        "word": "نَمِر",
+        "letters": [
+          "ن",
+          "م",
+          "ر"
+        ]
+      }
+    },
+    {
+      "type": "vowels-madd",
+      "data": {
+        "picture": "assets/lessons/u1-raa.svg",
+        "pairs": [
+          {
+            "short": {
+              "text": "رَ",
+              "audio": "letters/raa-fatha"
+            },
+            "long": {
+              "text": "رَا",
+              "audio": "letters/raa-alef"
+            }
+          },
+          {
+            "short": {
+              "text": "رُ",
+              "audio": "letters/raa-damma"
+            },
+            "long": {
+              "text": "رُو",
+              "audio": "letters/raa-waw"
+            }
+          },
+          {
+            "short": {
+              "text": "رِ",
+              "audio": "letters/raa-kasra"
+            },
+            "long": {
+              "text": "رِي",
+              "audio": "letters/raa-yaa"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "quiz": {
+    "questions": [
+      {
+        "id": "q-listen",
+        "type": "listen-pick-picture",
+        "picture": "assets/speaker.svg",
+        "prompt": {
+          "kind": "word",
+          "text": "جَزَر",
+          "audio": "words/jazar"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/jazar.svg",
+            "text": "جَزَر",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/samaka.svg",
+            "text": "سَمَكَة",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/kitaab.svg",
+            "text": "كِتَاب",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-match",
+        "type": "match-word-picture",
+        "picture": "assets/speaker.svg",
+        "word": {
+          "text": "زَرَافَة",
+          "audio": "words/zaraafa"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/zaraafa.svg",
+            "text": "زَرَافَة",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/feel.svg",
+            "text": "فِيل",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/bayt.svg",
+            "text": "بَيْت",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-letter-start",
+        "type": "pick-letter-in-word",
+        "picture": "assets/words/reesha.svg",
+        "word": {
+          "text": "رِيشَة",
+          "audio": "words/reesha"
+        },
+        "choices": [
+          {
+            "letter": "ر",
+            "correct": true
+          },
+          {
+            "letter": "ب",
+            "correct": false
+          },
+          {
+            "letter": "ن",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-letter-end",
+        "type": "pick-letter-in-word",
+        "picture": "assets/words/qamar.svg",
+        "word": {
+          "text": "قَمَر",
+          "audio": "words/qamar"
+        },
+        "choices": [
+          {
+            "letter": "ر",
+            "correct": true
+          },
+          {
+            "letter": "ب",
+            "correct": false
+          },
+          {
+            "letter": "ن",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-order",
+        "type": "order-letters",
+        "picture": "assets/words/namir.svg",
+        "word": {
+          "text": "نَمِر",
+          "audio": "words/namir"
+        },
+        "letters": [
+          "ن",
+          "م",
+          "ر"
+        ]
+      }
+    ]
+  }
+}
