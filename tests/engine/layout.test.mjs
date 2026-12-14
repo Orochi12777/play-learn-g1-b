@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '../..');
 const docs = resolve(root, 'docs');
-const TYPES = ['listen-pick', 'trace', 'build-word', 'vowels-madd', 'order-pictures', 'story'];
+const TYPES = ['listen-pick', 'trace', 'build-word', 'vowels-madd', 'order-pictures', 'story', 'chant'];
 
 function walk(dir) {
   const files = [];
@@ -99,7 +99,7 @@ test('layout: every module is in its lane folder and nothing else imports across
       assert.deepEqual(
         targets.map((entry) => slash(relative(docs, entry.target))).sort(),
         TYPES.map((type) => `activities/${type}/activity-${type}.js`).sort(),
-        'docs/engine/activity-registry.js must import exactly the six activity views',
+        'docs/engine/activity-registry.js must import exactly the seven activity views',
       );
       for (const { target } of targets) {
         assert.ok(existsSync(target), `activity-registry imports missing ${slash(relative(docs, target))}`);

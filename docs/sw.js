@@ -1,6 +1,6 @@
 const CACHE_PREFIX = 'lughati-g1-';
 const APP_VERSION = 'v1';
-const CACHE_REVISION = '3f3c534ec788d2d8c0974d1c1f1af9f28665e9ea1fbd49e69f745451e70d2bd4';
+const CACHE_REVISION = 'ee03c026be088dc11ffac6bfd8b27c128791251d03afd32aea733bf89ac0337a';
 const CACHE_VERSION = `${APP_VERSION}-${CACHE_REVISION}`;
 const CACHE_NAME = `${CACHE_PREFIX}${CACHE_VERSION}`;
 const STAGING_CACHE_NAME = `${CACHE_NAME}--staging`;
@@ -62,6 +62,8 @@ const PRECACHE = Object.freeze([
   'activities/order-pictures/activity-order-pictures.js',
   'activities/story/activity-story-logic.js',
   'activities/story/activity-story.js',
+  'activities/chant/activity-chant-logic.js',
+  'activities/chant/activity-chant.js',
   'activities/listen-pick/activity-listen-pick-logic.js',
   'activities/listen-pick/activity-listen-pick.js',
   'engine/activity-registry.js',

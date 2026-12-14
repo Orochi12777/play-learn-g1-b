@@ -43,6 +43,8 @@ const TASKS = {
     'activity-order-pictures-tile-picture', 'activity-order-pictures-tiles'],
   story: ['activity-story', 'activity-story-panel', 'activity-story-picture', 'activity-story-text',
     'activity-story-controls', 'activity-story-replay', 'activity-story-next'],
+  chant: ['activity-chant', 'activity-chant-line', 'activity-chant-picture', 'activity-chant-text',
+    'activity-chant-controls', 'activity-chant-again', 'activity-chant-next'],
   'lesson screen': ['lesson-activity', 'next-activity-button'],
   companion: ['companion-character', 'companion-layer'],
   'reward and companion screens': ['home-companion', 'reward-companion', 'reward-picture', 'reward-item',
@@ -160,6 +162,19 @@ test('css: the trace wrong state is gentle', () => {
       reducedRule[2],
       /animation\s*:\s*none/,
       `the reduced-motion block does not disable the animation on ${selector}`,
+    );
+  }
+});
+
+test('css: chant buttons are at least 64px', () => {
+  const match = css.match(/\.activity-chant-again\s*,\s*\.activity-chant-next\s*\{([^}]*)\}/);
+  assert.ok(match, 'the chant button rule is missing');
+  for (const property of ['min-width', 'min-height']) {
+    const found = match[1].match(new RegExp(`${property}\\s*:\\s*(\\d+)px`, 'i'));
+    assert.ok(found, `the chant buttons have no ${property}`);
+    assert.ok(
+      Number(found[1]) >= 64,
+      `the chant buttons ${property} must be at least 64px`,
     );
   }
 });

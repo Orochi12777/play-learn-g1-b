@@ -20,13 +20,14 @@ import { mount as mountBuildWord } from '../../docs/activities/build-word/activi
 import { mount as mountVowelsMadd } from '../../docs/activities/vowels-madd/activity-vowels-madd.js';
 import { mount as mountOrderPictures } from '../../docs/activities/order-pictures/activity-order-pictures.js';
 import { mount as mountStory } from '../../docs/activities/story/activity-story.js';
+import { mount as mountChant } from '../../docs/activities/chant/activity-chant.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const DATA = JSON.parse(
   readFileSync(resolve(here, '../../docs/data/lessons/u1-meem.json'), 'utf8'),
 );
 
-// Written out on purpose: today's six types and their mounts.
+// Written out on purpose: today's seven types and their mounts.
 const EXPECTED = [
   ['listen-pick', mountListenPick],
   ['trace', mountTrace],
@@ -34,13 +35,14 @@ const EXPECTED = [
   ['vowels-madd', mountVowelsMadd],
   ['order-pictures', mountOrderPictures],
   ['story', mountStory],
+  ['chant', mountChant],
 ];
 
 function copy(value) {
   return JSON.parse(JSON.stringify(value));
 }
 
-test('registry: the default registry holds today\'s six types and their mounts', () => {
+test('registry: the default registry holds today\'s seven types and their mounts', () => {
   assert.deepEqual(
     DEFAULT_ACTIVITY_REGISTRY.types(),
     EXPECTED.map(([type]) => type),

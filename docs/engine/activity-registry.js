@@ -9,6 +9,7 @@ import { mount as mountBuildWord } from '../activities/build-word/activity-build
 import { mount as mountVowelsMadd } from '../activities/vowels-madd/activity-vowels-madd.js';
 import { mount as mountOrderPictures } from '../activities/order-pictures/activity-order-pictures.js';
 import { mount as mountStory } from '../activities/story/activity-story.js';
+import { mount as mountChant } from '../activities/chant/activity-chant.js';
 
 function isNonEmptyString(value) {
   return typeof value === 'string' && value.length > 0;
@@ -67,4 +68,5 @@ export const DEFAULT_ACTIVITY_REGISTRY = createActivityRegistry([
   { type: 'vowels-madd', mount: mountVowelsMadd },
   { type: 'order-pictures', mount: mountOrderPictures },
   { type: 'story', mount: mountStory },
+  { type: 'chant', mount: mountChant },
 ]);

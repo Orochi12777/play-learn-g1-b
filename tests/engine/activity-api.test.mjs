@@ -35,7 +35,7 @@ const SPEECH = JSON.parse(
 
 // Written out on purpose: a change to the order or to the api must fail here.
 const ORDER = ['listen-pick', 'trace', 'build-word', 'vowels-madd'];
-const REGISTRY_ORDER = [...ORDER, 'order-pictures', 'story'];
+const REGISTRY_ORDER = [...ORDER, 'order-pictures', 'story', 'chant'];
 const API_KEYS = ['speak', 'cancelSpeech', 'onDone', 'random', 'asset', 'direction'];
 const CANCEL = '(cancel)';
 
@@ -277,9 +277,10 @@ test('contract: the activity api is frozen and has exactly speak, cancelSpeech, 
 // Every import of one source file: static, re-export, bare, dynamic, require.
 function importsOf(source) {
   const found = [];
-  const pattern = /(?:^|[\s;])(import|export)\s*(?:[\w$*{}\s,]*?\s*from\s*)?['"]([^'"]+)['"]/g;
+  const pattern =
+    /(?:^|[\s;])(import|export)\s*(?:[\w$*{}\s,]*?\s*from\s*)?['"]([^'"]+)['"]|(?:^|[\s;])import\s*\(\s*['"]([^'"]+)['"]\s*\)/g;
   for (const match of source.matchAll(pattern)) {
-    found.push({ keyword: match[1], from: match[2] });
+    found.push({ keyword: match[1] || 'import', from: match[2] || match[3] });
   }
   return found;
 }
@@ -296,13 +297,17 @@ test('contract: no activity module imports audio, the store, the ledger, the les
     readdirSync(engineDir).includes('activity-registry.js'),
     'docs/engine/activity-registry.js is missing',
   );
-  const registryImports = importsOf(
-    readFileSync(registryPath, 'utf8'),
-  ).map((entry) => entry.from);
+  const registrySource = readFileSync(registryPath, 'utf8');
+  assert.doesNotMatch(
+    registrySource,
+    /\bimport\s*\(/,
+    'activity-registry.js uses a dynamic import',
+  );
+  const registryImports = importsOf(registrySource).map((entry) => entry.from);
   assert.deepEqual(
     [...registryImports].sort(),
     REGISTRY_ORDER.map((type) => `../activities/${type}/activity-${type}.js`).sort(),
-    'the registry may import only the six activity views',
+    'the registry may import only the seven activity views',
   );
   assert.ok(
     readdirSync(engineDir).includes('activity-api.js'),
