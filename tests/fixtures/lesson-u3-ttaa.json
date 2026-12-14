@@ -1,0 +1,315 @@
+{
+  "subject": "ar1",
+  "id": "u3-ttaa",
+  "letter": "ط",
+  "sounds": {
+    "short": {
+      "fatha": "طَ",
+      "damma": "طُ",
+      "kasra": "طِ"
+    },
+    "long": {
+      "alef": "طَا",
+      "waw": "طُو",
+      "yaa": "طِي"
+    }
+  },
+  "words": [
+    {
+      "id": "word-taaira",
+      "text": "طَائِرَة",
+      "picture": "assets/words/taaira.svg",
+      "audio": "words/taaira"
+    },
+    {
+      "id": "word-tabl",
+      "text": "طَبْل",
+      "picture": "assets/words/tabl.svg",
+      "audio": "words/tabl"
+    },
+    {
+      "id": "word-batta",
+      "text": "بَطَّة",
+      "picture": "assets/words/batta.svg",
+      "audio": "words/batta"
+    },
+    {
+      "id": "word-qitt",
+      "text": "قِطّ",
+      "picture": "assets/words/qitt.svg",
+      "audio": "words/qitt"
+    },
+    {
+      "id": "word-tamaatim",
+      "text": "طَمَاطِم",
+      "picture": "assets/words/tamaatim.svg",
+      "audio": "words/tamaatim"
+    },
+    {
+      "id": "word-batteekh",
+      "text": "بَطِّيخ",
+      "picture": "assets/words/batteekh.svg",
+      "audio": "words/batteekh"
+    },
+    {
+      "id": "word-taawoos",
+      "text": "طَاوُوس",
+      "picture": "assets/words/taawoos.svg",
+      "audio": "words/taawoos"
+    },
+    {
+      "id": "word-mistara",
+      "text": "مِسْطَرَة",
+      "picture": "assets/words/mistara.svg",
+      "audio": "words/mistara"
+    }
+  ],
+  "activities": [
+    {
+      "type": "listen-pick",
+      "data": {
+        "picture": "assets/lessons/u3-ttaa.svg",
+        "prompt": {
+          "kind": "letter",
+          "text": "طَ",
+          "audio": "letters/ttaa-fatha"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/taawoos.svg",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/bayt.svg",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/qamar.svg",
+            "correct": false
+          }
+        ]
+      }
+    },
+    {
+      "type": "trace",
+      "data": {
+        "picture": "assets/lessons/u3-ttaa.svg",
+        "forms": [
+          {
+            "name": "isolated",
+            "start": {
+              "x": 120,
+              "y": 100
+            },
+            "strokes": [
+              "M 120 100 C 116 74 160 66 174 84 C 182 96 162 100 120 100 L 60 100",
+              "M 122 32 L 122 100"
+            ]
+          },
+          {
+            "name": "initial",
+            "start": {
+              "x": 120,
+              "y": 100
+            },
+            "strokes": [
+              "M 120 100 C 116 74 160 66 174 84 C 182 96 162 100 120 100 L 60 100",
+              "M 122 32 L 122 100"
+            ]
+          },
+          {
+            "name": "middle",
+            "start": {
+              "x": 195,
+              "y": 100
+            },
+            "strokes": [
+              "M 195 100 L 174 100",
+              "M 120 100 C 116 74 160 66 174 84 C 182 96 162 100 120 100 L 60 100",
+              "M 122 32 L 122 100"
+            ]
+          },
+          {
+            "name": "final",
+            "start": {
+              "x": 195,
+              "y": 100
+            },
+            "strokes": [
+              "M 195 100 L 174 100",
+              "M 120 100 C 116 74 160 66 174 84 C 182 96 162 100 120 100 L 60 100",
+              "M 122 32 L 122 100"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "build-word",
+      "data": {
+        "picture": "assets/words/tabl.svg",
+        "word": "طَبْل",
+        "letters": [
+          "ط",
+          "ب",
+          "ل"
+        ]
+      }
+    },
+    {
+      "type": "vowels-madd",
+      "data": {
+        "picture": "assets/lessons/u3-ttaa.svg",
+        "pairs": [
+          {
+            "short": {
+              "text": "طَ",
+              "audio": "letters/ttaa-fatha"
+            },
+            "long": {
+              "text": "طَا",
+              "audio": "letters/ttaa-alef"
+            }
+          },
+          {
+            "short": {
+              "text": "طُ",
+              "audio": "letters/ttaa-damma"
+            },
+            "long": {
+              "text": "طُو",
+              "audio": "letters/ttaa-waw"
+            }
+          },
+          {
+            "short": {
+              "text": "طِ",
+              "audio": "letters/ttaa-kasra"
+            },
+            "long": {
+              "text": "طِي",
+              "audio": "letters/ttaa-yaa"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "quiz": {
+    "questions": [
+      {
+        "id": "q-listen",
+        "type": "listen-pick-picture",
+        "picture": "assets/speaker.svg",
+        "prompt": {
+          "kind": "word",
+          "text": "بَطِّيخ",
+          "audio": "words/batteekh"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/batteekh.svg",
+            "text": "بَطِّيخ",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/samaka.svg",
+            "text": "سَمَكَة",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/kura.svg",
+            "text": "كُرَة",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-match",
+        "type": "match-word-picture",
+        "picture": "assets/speaker.svg",
+        "word": {
+          "text": "طَمَاطِم",
+          "audio": "words/tamaatim"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/tamaatim.svg",
+            "text": "طَمَاطِم",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/kura.svg",
+            "text": "كُرَة",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/bayt.svg",
+            "text": "بَيْت",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-letter-start",
+        "type": "pick-letter-in-word",
+        "picture": "assets/words/taaira.svg",
+        "word": {
+          "text": "طَائِرَة",
+          "audio": "words/taaira"
+        },
+        "choices": [
+          {
+            "letter": "ط",
+            "correct": true
+          },
+          {
+            "letter": "ب",
+            "correct": false
+          },
+          {
+            "letter": "م",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-letter-end",
+        "type": "pick-letter-in-word",
+        "picture": "assets/words/qitt.svg",
+        "word": {
+          "text": "قِطّ",
+          "audio": "words/qitt"
+        },
+        "choices": [
+          {
+            "letter": "ط",
+            "correct": true
+          },
+          {
+            "letter": "ب",
+            "correct": false
+          },
+          {
+            "letter": "م",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-order",
+        "type": "order-letters",
+        "picture": "assets/words/tabl.svg",
+        "word": {
+          "text": "طَبْل",
+          "audio": "words/tabl"
+        },
+        "letters": [
+          "ط",
+          "ب",
+          "ل"
+        ]
+      }
+    ]
+  }
+}

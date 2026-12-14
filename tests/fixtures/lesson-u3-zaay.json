@@ -1,0 +1,291 @@
+{
+  "subject": "ar1",
+  "id": "u3-zaay",
+  "letter": "ز",
+  "sounds": {
+    "short": {
+      "fatha": "زَ",
+      "damma": "زُ",
+      "kasra": "زِ"
+    },
+    "long": {
+      "alef": "زَا",
+      "waw": "زُو",
+      "yaa": "زِي"
+    }
+  },
+  "words": [
+    {
+      "id": "word-zaraafa",
+      "text": "زَرَافَة",
+      "picture": "assets/words/zaraafa.svg",
+      "audio": "words/zaraafa"
+    },
+    {
+      "id": "word-jazar",
+      "text": "جَزَر",
+      "picture": "assets/words/jazar.svg",
+      "audio": "words/jazar"
+    },
+    {
+      "id": "word-mawz",
+      "text": "مَوْز",
+      "picture": "assets/words/mawz.svg",
+      "audio": "words/mawz"
+    },
+    {
+      "id": "word-zahra",
+      "text": "زَهْرَة",
+      "picture": "assets/words/zahra.svg",
+      "audio": "words/zahra"
+    },
+    {
+      "id": "word-aruzz",
+      "text": "أَرُزّ",
+      "picture": "assets/words/aruzz.svg",
+      "audio": "words/aruzz"
+    },
+    {
+      "id": "word-khubz",
+      "text": "خُبْز",
+      "picture": "assets/words/khubz.svg",
+      "audio": "words/khubz"
+    },
+    {
+      "id": "word-zaytoon",
+      "text": "زَيْتُون",
+      "picture": "assets/words/zaytoon.svg",
+      "audio": "words/zaytoon"
+    },
+    {
+      "id": "word-tilfaaz",
+      "text": "تِلْفَاز",
+      "picture": "assets/words/tilfaaz.svg",
+      "audio": "words/tilfaaz"
+    }
+  ],
+  "activities": [
+    {
+      "type": "listen-pick",
+      "data": {
+        "picture": "assets/lessons/u3-zaay.svg",
+        "prompt": {
+          "kind": "letter",
+          "text": "زَ",
+          "audio": "letters/zaay-fatha"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/zaytoon.svg",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/bayt.svg",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/qamar.svg",
+            "correct": false
+          }
+        ]
+      }
+    },
+    {
+      "type": "trace",
+      "data": {
+        "picture": "assets/lessons/u3-zaay.svg",
+        "forms": [
+          {
+            "name": "isolated",
+            "start": {
+              "x": 120,
+              "y": 85
+            },
+            "strokes": [
+              "M 120 85 C 125 105 115 130 75 145",
+              "M 125 62 L 119 62"
+            ]
+          },
+          {
+            "name": "final",
+            "start": {
+              "x": 185,
+              "y": 100
+            },
+            "strokes": [
+              "M 185 100 L 125 100 C 125 115 115 132 77 146",
+              "M 128 78 L 122 78"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "build-word",
+      "data": {
+        "picture": "assets/words/mawz.svg",
+        "word": "مَوْز",
+        "letters": [
+          "م",
+          "و",
+          "ز"
+        ]
+      }
+    },
+    {
+      "type": "vowels-madd",
+      "data": {
+        "picture": "assets/lessons/u3-zaay.svg",
+        "pairs": [
+          {
+            "short": {
+              "text": "زَ",
+              "audio": "letters/zaay-fatha"
+            },
+            "long": {
+              "text": "زَا",
+              "audio": "letters/zaay-alef"
+            }
+          },
+          {
+            "short": {
+              "text": "زُ",
+              "audio": "letters/zaay-damma"
+            },
+            "long": {
+              "text": "زُو",
+              "audio": "letters/zaay-waw"
+            }
+          },
+          {
+            "short": {
+              "text": "زِ",
+              "audio": "letters/zaay-kasra"
+            },
+            "long": {
+              "text": "زِي",
+              "audio": "letters/zaay-yaa"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "quiz": {
+    "questions": [
+      {
+        "id": "q-listen",
+        "type": "listen-pick-picture",
+        "picture": "assets/speaker.svg",
+        "prompt": {
+          "kind": "word",
+          "text": "خُبْز",
+          "audio": "words/khubz"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/khubz.svg",
+            "text": "خُبْز",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/samaka.svg",
+            "text": "سَمَكَة",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/kura.svg",
+            "text": "كُرَة",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-match",
+        "type": "match-word-picture",
+        "picture": "assets/speaker.svg",
+        "word": {
+          "text": "أَرُزّ",
+          "audio": "words/aruzz"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/aruzz.svg",
+            "text": "أَرُزّ",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/kura.svg",
+            "text": "كُرَة",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/bayt.svg",
+            "text": "بَيْت",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-letter-start",
+        "type": "pick-letter-in-word",
+        "picture": "assets/words/zaraafa.svg",
+        "word": {
+          "text": "زَرَافَة",
+          "audio": "words/zaraafa"
+        },
+        "choices": [
+          {
+            "letter": "ز",
+            "correct": true
+          },
+          {
+            "letter": "ب",
+            "correct": false
+          },
+          {
+            "letter": "م",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-letter-end",
+        "type": "pick-letter-in-word",
+        "picture": "assets/words/khubz.svg",
+        "word": {
+          "text": "خُبْز",
+          "audio": "words/khubz"
+        },
+        "choices": [
+          {
+            "letter": "ز",
+            "correct": true
+          },
+          {
+            "letter": "م",
+            "correct": false
+          },
+          {
+            "letter": "د",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-order",
+        "type": "order-letters",
+        "picture": "assets/words/mawz.svg",
+        "word": {
+          "text": "مَوْز",
+          "audio": "words/mawz"
+        },
+        "letters": [
+          "م",
+          "و",
+          "ز"
+        ]
+      }
+    ]
+  }
+}

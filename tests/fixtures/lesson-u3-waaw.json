@@ -1,0 +1,290 @@
+{
+  "subject": "ar1",
+  "id": "u3-waaw",
+  "letter": "و",
+  "sounds": {
+    "short": {
+      "fatha": "وَ",
+      "damma": "وُ",
+      "kasra": "وِ"
+    },
+    "long": {
+      "alef": "وَا",
+      "waw": "وُو",
+      "yaa": "وِي"
+    }
+  },
+  "words": [
+    {
+      "id": "word-warda",
+      "text": "وَرْدَة",
+      "picture": "assets/words/warda.svg",
+      "audio": "words/warda"
+    },
+    {
+      "id": "word-walad",
+      "text": "وَلَد",
+      "picture": "assets/words/walad.svg",
+      "audio": "words/walad"
+    },
+    {
+      "id": "word-hoot",
+      "text": "حُوت",
+      "picture": "assets/words/hoot.svg",
+      "audio": "words/hoot"
+    },
+    {
+      "id": "word-dalw",
+      "text": "دَلْو",
+      "picture": "assets/words/dalw.svg",
+      "audio": "words/dalw"
+    },
+    {
+      "id": "word-waraqa",
+      "text": "وَرَقَة",
+      "picture": "assets/words/waraqa.svg",
+      "audio": "words/waraqa"
+    },
+    {
+      "id": "word-kharoof",
+      "text": "خَرُوف",
+      "picture": "assets/words/kharoof.svg",
+      "audio": "words/kharoof"
+    },
+    {
+      "id": "word-wazza",
+      "text": "وَزَّة",
+      "picture": "assets/words/wazza.svg",
+      "audio": "words/wazza"
+    },
+    {
+      "id": "word-mawz",
+      "text": "مَوْز",
+      "picture": "assets/words/mawz.svg",
+      "audio": "words/mawz"
+    }
+  ],
+  "activities": [
+    {
+      "type": "listen-pick",
+      "data": {
+        "picture": "assets/lessons/u3-waaw.svg",
+        "prompt": {
+          "kind": "letter",
+          "text": "وَ",
+          "audio": "letters/waaw-fatha"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/waraqa.svg",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/bayt.svg",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/qamar.svg",
+            "correct": false
+          }
+        ]
+      }
+    },
+    {
+      "type": "trace",
+      "data": {
+        "picture": "assets/lessons/u3-waaw.svg",
+        "forms": [
+          {
+            "name": "isolated",
+            "start": {
+              "x": 150,
+              "y": 100
+            },
+            "strokes": [
+              "M 150 100 C 132 104 124 82 138 72 C 152 64 162 84 152 102 C 140 124 118 138 85 146"
+            ]
+          },
+          {
+            "name": "final",
+            "start": {
+              "x": 192,
+              "y": 100
+            },
+            "strokes": [
+              "M 192 100 L 156 100",
+              "M 150 100 C 132 104 124 82 138 72 C 152 64 162 84 152 102 C 140 124 118 138 85 146"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "build-word",
+      "data": {
+        "picture": "assets/words/walad.svg",
+        "word": "وَلَد",
+        "letters": [
+          "و",
+          "ل",
+          "د"
+        ]
+      }
+    },
+    {
+      "type": "vowels-madd",
+      "data": {
+        "picture": "assets/lessons/u3-waaw.svg",
+        "pairs": [
+          {
+            "short": {
+              "text": "وَ",
+              "audio": "letters/waaw-fatha"
+            },
+            "long": {
+              "text": "وَا",
+              "audio": "letters/waaw-alef"
+            }
+          },
+          {
+            "short": {
+              "text": "وُ",
+              "audio": "letters/waaw-damma"
+            },
+            "long": {
+              "text": "وُو",
+              "audio": "letters/waaw-waw"
+            }
+          },
+          {
+            "short": {
+              "text": "وِ",
+              "audio": "letters/waaw-kasra"
+            },
+            "long": {
+              "text": "وِي",
+              "audio": "letters/waaw-yaa"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "quiz": {
+    "questions": [
+      {
+        "id": "q-listen",
+        "type": "listen-pick-picture",
+        "picture": "assets/speaker.svg",
+        "prompt": {
+          "kind": "word",
+          "text": "وَزَّة",
+          "audio": "words/wazza"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/wazza.svg",
+            "text": "وَزَّة",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/samaka.svg",
+            "text": "سَمَكَة",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/kura.svg",
+            "text": "كُرَة",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-match",
+        "type": "match-word-picture",
+        "picture": "assets/speaker.svg",
+        "word": {
+          "text": "وَرْدَة",
+          "audio": "words/warda"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/warda.svg",
+            "text": "وَرْدَة",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/kura.svg",
+            "text": "كُرَة",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/bayt.svg",
+            "text": "بَيْت",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-letter-start",
+        "type": "pick-letter-in-word",
+        "picture": "assets/words/waraqa.svg",
+        "word": {
+          "text": "وَرَقَة",
+          "audio": "words/waraqa"
+        },
+        "choices": [
+          {
+            "letter": "و",
+            "correct": true
+          },
+          {
+            "letter": "ب",
+            "correct": false
+          },
+          {
+            "letter": "م",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-letter-end",
+        "type": "pick-letter-in-word",
+        "picture": "assets/words/dalw.svg",
+        "word": {
+          "text": "دَلْو",
+          "audio": "words/dalw"
+        },
+        "choices": [
+          {
+            "letter": "و",
+            "correct": true
+          },
+          {
+            "letter": "ب",
+            "correct": false
+          },
+          {
+            "letter": "م",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-order",
+        "type": "order-letters",
+        "picture": "assets/words/walad.svg",
+        "word": {
+          "text": "وَلَد",
+          "audio": "words/walad"
+        },
+        "letters": [
+          "و",
+          "ل",
+          "د"
+        ]
+      }
+    ]
+  }
+}

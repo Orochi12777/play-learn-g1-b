@@ -77,12 +77,12 @@
         "picture": "assets/lessons/u1-raa.svg",
         "prompt": {
           "kind": "letter",
-          "text": "رَ",
-          "audio": "letters/raa-fatha"
+          "text": "رِ",
+          "audio": "letters/raa-kasra"
         },
         "choices": [
           {
-            "picture": "assets/words/arnab.svg",
+            "picture": "assets/words/reesha.svg",
             "correct": true
           },
           {

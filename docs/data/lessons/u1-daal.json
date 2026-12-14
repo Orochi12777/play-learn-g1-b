@@ -1,0 +1,296 @@
+{
+  "subject": "ar1",
+  "id": "u1-daal",
+  "letter": "د",
+  "sounds": {
+    "short": {
+      "fatha": "دَ",
+      "damma": "دُ",
+      "kasra": "دِ"
+    },
+    "long": {
+      "alef": "دَا",
+      "waw": "دُو",
+      "yaa": "دِي"
+    }
+  },
+  "words": [
+    {
+      "id": "word-dubb",
+      "text": "دُبّ",
+      "picture": "assets/words/dubb.svg",
+      "audio": "words/dubb"
+    },
+    {
+      "id": "word-deek",
+      "text": "دِيك",
+      "picture": "assets/words/deek.svg",
+      "audio": "words/deek"
+    },
+    {
+      "id": "word-dajaaja",
+      "text": "دَجَاجَة",
+      "picture": "assets/words/dajaaja.svg",
+      "audio": "words/dajaaja"
+    },
+    {
+      "id": "word-walad",
+      "text": "وَلَد",
+      "picture": "assets/words/walad.svg",
+      "audio": "words/walad"
+    },
+    {
+      "id": "word-yad",
+      "text": "يَد",
+      "picture": "assets/words/yad.svg",
+      "audio": "words/yad"
+    },
+    {
+      "id": "word-warda",
+      "text": "وَرْدَة",
+      "picture": "assets/words/warda.svg",
+      "audio": "words/warda"
+    },
+    {
+      "id": "word-qird",
+      "text": "قِرْد",
+      "picture": "assets/words/qird.svg",
+      "audio": "words/qird"
+    },
+    {
+      "id": "word-daftar",
+      "text": "دَفْتَر",
+      "picture": "assets/words/daftar.svg",
+      "audio": "words/daftar"
+    },
+    {
+      "id": "word-dalw",
+      "text": "دَلْو",
+      "picture": "assets/words/dalw.svg",
+      "audio": "words/dalw"
+    }
+  ],
+  "activities": [
+    {
+      "type": "listen-pick",
+      "data": {
+        "picture": "assets/lessons/u1-daal.svg",
+        "prompt": {
+          "kind": "letter",
+          "text": "دَ",
+          "audio": "letters/daal-fatha"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/dalw.svg",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/qamar.svg",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/samaka.svg",
+            "correct": false
+          }
+        ]
+      }
+    },
+    {
+      "type": "trace",
+      "data": {
+        "picture": "assets/lessons/u1-daal.svg",
+        "forms": [
+          {
+            "name": "isolated",
+            "start": {
+              "x": 108,
+              "y": 55
+            },
+            "strokes": [
+              "M 108 55 C 122 70 132 88 128 100 L 72 100"
+            ]
+          },
+          {
+            "name": "final",
+            "start": {
+              "x": 185,
+              "y": 100
+            },
+            "strokes": [
+              "M 185 100 L 135 100",
+              "M 108 55 C 122 70 132 88 128 100 L 72 100"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "build-word",
+      "data": {
+        "picture": "assets/words/dalw.svg",
+        "word": "دَلْو",
+        "letters": [
+          "د",
+          "ل",
+          "و"
+        ]
+      }
+    },
+    {
+      "type": "vowels-madd",
+      "data": {
+        "picture": "assets/lessons/u1-daal.svg",
+        "pairs": [
+          {
+            "short": {
+              "text": "دَ",
+              "audio": "letters/daal-fatha"
+            },
+            "long": {
+              "text": "دَا",
+              "audio": "letters/daal-alef"
+            }
+          },
+          {
+            "short": {
+              "text": "دُ",
+              "audio": "letters/daal-damma"
+            },
+            "long": {
+              "text": "دُو",
+              "audio": "letters/daal-waw"
+            }
+          },
+          {
+            "short": {
+              "text": "دِ",
+              "audio": "letters/daal-kasra"
+            },
+            "long": {
+              "text": "دِي",
+              "audio": "letters/daal-yaa"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "quiz": {
+    "questions": [
+      {
+        "id": "q-listen",
+        "type": "listen-pick-picture",
+        "picture": "assets/speaker.svg",
+        "prompt": {
+          "kind": "word",
+          "text": "دَجَاجَة",
+          "audio": "words/dajaaja"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/dajaaja.svg",
+            "text": "دَجَاجَة",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/qamar.svg",
+            "text": "قَمَر",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/kura.svg",
+            "text": "كُرَة",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-match",
+        "type": "match-word-picture",
+        "picture": "assets/speaker.svg",
+        "word": {
+          "text": "وَرْدَة",
+          "audio": "words/warda"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/warda.svg",
+            "text": "وَرْدَة",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/shajara.svg",
+            "text": "شَجَرَة",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/bayt.svg",
+            "text": "بَيْت",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-letter-start",
+        "type": "pick-letter-in-word",
+        "picture": "assets/words/daftar.svg",
+        "word": {
+          "text": "دَفْتَر",
+          "audio": "words/daftar"
+        },
+        "choices": [
+          {
+            "letter": "د",
+            "correct": true
+          },
+          {
+            "letter": "ب",
+            "correct": false
+          },
+          {
+            "letter": "ل",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-letter-end",
+        "type": "pick-letter-in-word",
+        "picture": "assets/words/walad.svg",
+        "word": {
+          "text": "وَلَد",
+          "audio": "words/walad"
+        },
+        "choices": [
+          {
+            "letter": "د",
+            "correct": true
+          },
+          {
+            "letter": "م",
+            "correct": false
+          },
+          {
+            "letter": "ب",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-order",
+        "type": "order-letters",
+        "picture": "assets/words/dalw.svg",
+        "word": {
+          "text": "دَلْو",
+          "audio": "words/dalw"
+        },
+        "letters": [
+          "د",
+          "ل",
+          "و"
+        ]
+      }
+    ]
+  }
+}

@@ -42,6 +42,90 @@
       "letter": "ر",
       "sound": "رَ",
       "picture": "assets/lessons/u1-raa.svg"
+    },
+    {
+      "subject": "ar1",
+      "id": "u2-saad",
+      "letter": "ص",
+      "sound": "صَ",
+      "picture": "assets/lessons/u2-saad.svg"
+    },
+    {
+      "subject": "ar1",
+      "id": "u2-faa",
+      "letter": "ف",
+      "sound": "فَ",
+      "picture": "assets/lessons/u2-faa.svg"
+    },
+    {
+      "subject": "ar1",
+      "id": "u2-seen",
+      "letter": "س",
+      "sound": "سَ",
+      "picture": "assets/lessons/u2-seen.svg"
+    },
+    {
+      "subject": "ar1",
+      "id": "u2-qaaf",
+      "letter": "ق",
+      "sound": "قَ",
+      "picture": "assets/lessons/u2-qaaf.svg"
+    },
+    {
+      "subject": "ar1",
+      "id": "u2-taa",
+      "letter": "ت",
+      "sound": "تَ",
+      "picture": "assets/lessons/u2-taa.svg"
+    },
+    {
+      "subject": "ar1",
+      "id": "u2-haa",
+      "letter": "ح",
+      "sound": "حَ",
+      "picture": "assets/lessons/u2-haa.svg"
+    },
+    {
+      "subject": "ar1",
+      "id": "u3-alif",
+      "letter": "أ",
+      "sound": "أَ",
+      "picture": "assets/lessons/u3-alif.svg"
+    },
+    {
+      "subject": "ar1",
+      "id": "u3-ttaa",
+      "letter": "ط",
+      "sound": "طَ",
+      "picture": "assets/lessons/u3-ttaa.svg"
+    },
+    {
+      "subject": "ar1",
+      "id": "u3-zaay",
+      "letter": "ز",
+      "sound": "زَ",
+      "picture": "assets/lessons/u3-zaay.svg"
+    },
+    {
+      "subject": "ar1",
+      "id": "u3-waaw",
+      "letter": "و",
+      "sound": "وَ",
+      "picture": "assets/lessons/u3-waaw.svg"
+    },
+    {
+      "subject": "ar1",
+      "id": "u3-jeem",
+      "letter": "ج",
+      "sound": "جَ",
+      "picture": "assets/lessons/u3-jeem.svg"
+    },
+    {
+      "subject": "ar1",
+      "id": "u3-sheen",
+      "letter": "ش",
+      "sound": "شَ",
+      "picture": "assets/lessons/u3-sheen.svg"
     }
   ]
 }

@@ -1,0 +1,908 @@
+{
+ "version": 1,
+ "units": [
+  {
+   "id": "u1",
+   "title": "أُسْرَتِي",
+   "lessons": [
+    "u1-meem",
+    "u1-baa",
+    "u1-laam",
+    "u1-daal",
+    "u1-noon",
+    "u1-raa"
+   ],
+   "opening": {
+    "id": "u1-opening",
+    "picture": "assets/units/u1.svg",
+    "activities": [
+     {
+      "type": "chant",
+      "data": {
+       "picture": "assets/units/u1.svg",
+       "lines": [
+        {
+         "text": "أُمِّي تَضْحَكُ فِي بَيْتِي",
+         "picture": "assets/words/maama.svg"
+        },
+        {
+         "text": "وَأَبِي يَلْعَبُ مَعِي",
+         "picture": "assets/words/ab.svg"
+        },
+        {
+         "text": "جَدِّي وَجَدَّتِي حَوْلِي",
+         "picture": "assets/words/jadda.svg"
+        },
+        {
+         "text": "أُسْرَتِي فَرْحَتِي",
+         "picture": "assets/words/farha.svg"
+        }
+       ]
+      }
+     },
+     {
+      "type": "story",
+      "data": {
+       "panels": [
+        {
+         "picture": "assets/words/hadeeqa.svg",
+         "text": "ذَهَبَتْ أُسْرَةُ سَارَةَ إِلَى الْحَدِيقَةِ."
+        },
+        {
+         "picture": "assets/words/salla.svg",
+         "text": "حَمَلَ أَبُوهَا سَلَّةَ الطَّعَامِ."
+        },
+        {
+         "picture": "assets/words/kura.svg",
+         "text": "لَعِبَتْ سَارَةُ بِالْكُرَةِ مَعَ أَخِيهَا."
+        },
+        {
+         "picture": "assets/words/farha.svg",
+         "text": "ثُمَّ جَلَسُوا مَعًا وَضَحِكُوا."
+        }
+       ],
+       "questions": [
+        {
+         "prompt": {
+          "kind": "question",
+          "text": "أَيْنَ ذَهَبَتِ الْأُسْرَةُ؟"
+         },
+         "choices": [
+          {
+           "picture": "assets/words/hadeeqa.svg",
+           "correct": true
+          },
+          {
+           "picture": "assets/words/bahr.svg",
+           "correct": false
+          },
+          {
+           "picture": "assets/words/jabal.svg",
+           "correct": false
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "kind": "question",
+          "text": "مَاذَا حَمَلَ الْأَبُ؟"
+         },
+         "choices": [
+          {
+           "picture": "assets/words/salla.svg",
+           "correct": true
+          },
+          {
+           "picture": "assets/words/kitaab.svg",
+           "correct": false
+          },
+          {
+           "picture": "assets/words/dumya.svg",
+           "correct": false
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "kind": "question",
+          "text": "بِمَاذَا لَعِبَتْ سَارَةُ؟"
+         },
+         "choices": [
+          {
+           "picture": "assets/words/kura.svg",
+           "correct": true
+          },
+          {
+           "picture": "assets/words/qalam.svg",
+           "correct": false
+          },
+          {
+           "picture": "assets/words/miftaah.svg",
+           "correct": false
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "review": {
+    "id": "u1-review",
+    "picture": "assets/units/u1-sticker.svg",
+    "activities": [
+     {
+      "type": "listen-pick",
+      "data": {
+       "picture": "assets/units/u1.svg",
+       "prompt": {
+        "kind": "letter",
+        "text": "مَ"
+       },
+       "choices": [
+        {
+         "picture": "assets/lessons/u1-meem.svg",
+         "correct": true
+        },
+        {
+         "picture": "assets/lessons/u1-baa.svg",
+         "correct": false
+        },
+        {
+         "picture": "assets/lessons/u1-daal.svg",
+         "correct": false
+        }
+       ]
+      }
+     },
+     {
+      "type": "listen-pick",
+      "data": {
+       "picture": "assets/units/u1.svg",
+       "prompt": {
+        "kind": "letter",
+        "text": "بَ"
+       },
+       "choices": [
+        {
+         "picture": "assets/lessons/u1-laam.svg",
+         "correct": false
+        },
+        {
+         "picture": "assets/lessons/u1-noon.svg",
+         "correct": false
+        },
+        {
+         "picture": "assets/lessons/u1-baa.svg",
+         "correct": true
+        }
+       ]
+      }
+     },
+     {
+      "type": "listen-pick",
+      "data": {
+       "picture": "assets/units/u1.svg",
+       "prompt": {
+        "kind": "letter",
+        "text": "لَ"
+       },
+       "choices": [
+        {
+         "picture": "assets/lessons/u1-raa.svg",
+         "correct": false
+        },
+        {
+         "picture": "assets/lessons/u1-laam.svg",
+         "correct": true
+        },
+        {
+         "picture": "assets/lessons/u1-daal.svg",
+         "correct": false
+        }
+       ]
+      }
+     },
+     {
+      "type": "listen-pick",
+      "data": {
+       "picture": "assets/units/u1.svg",
+       "prompt": {
+        "kind": "letter",
+        "text": "دَ"
+       },
+       "choices": [
+        {
+         "picture": "assets/lessons/u1-daal.svg",
+         "correct": true
+        },
+        {
+         "picture": "assets/lessons/u1-noon.svg",
+         "correct": false
+        },
+        {
+         "picture": "assets/lessons/u1-meem.svg",
+         "correct": false
+        }
+       ]
+      }
+     },
+     {
+      "type": "listen-pick",
+      "data": {
+       "picture": "assets/units/u1.svg",
+       "prompt": {
+        "kind": "letter",
+        "text": "نَ"
+       },
+       "choices": [
+        {
+         "picture": "assets/lessons/u1-raa.svg",
+         "correct": false
+        },
+        {
+         "picture": "assets/lessons/u1-baa.svg",
+         "correct": false
+        },
+        {
+         "picture": "assets/lessons/u1-noon.svg",
+         "correct": true
+        }
+       ]
+      }
+     },
+     {
+      "type": "listen-pick",
+      "data": {
+       "picture": "assets/units/u1.svg",
+       "prompt": {
+        "kind": "letter",
+        "text": "رَ"
+       },
+       "choices": [
+        {
+         "picture": "assets/lessons/u1-laam.svg",
+         "correct": false
+        },
+        {
+         "picture": "assets/lessons/u1-raa.svg",
+         "correct": true
+        },
+        {
+         "picture": "assets/lessons/u1-meem.svg",
+         "correct": false
+        }
+       ]
+      }
+     },
+     {
+      "type": "build-word",
+      "data": {
+       "picture": "assets/words/dalw.svg",
+       "word": "دَلْو",
+       "letters": [
+        "د",
+        "ل",
+        "و"
+       ]
+      }
+     },
+     {
+      "type": "build-word",
+      "data": {
+       "picture": "assets/words/laban.svg",
+       "word": "لَبَن",
+       "letters": [
+        "ل",
+        "ب",
+        "ن"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "u2",
+   "title": "مَدْرَسَتِي",
+   "lessons": [
+    "u2-saad",
+    "u2-faa",
+    "u2-seen",
+    "u2-qaaf",
+    "u2-taa",
+    "u2-haa"
+   ],
+   "opening": {
+    "id": "u2-opening",
+    "picture": "assets/units/u2.svg",
+    "activities": [
+     {
+      "type": "chant",
+      "data": {
+       "picture": "assets/units/u2.svg",
+       "lines": [
+        {
+         "text": "هَيَّا هَيَّا لِلْمَدْرَسَةِ",
+         "picture": "assets/words/madrasa.svg"
+        },
+        {
+         "text": "حَقِيبَتِي فِيهَا كُتُبِي",
+         "picture": "assets/words/haqiba.svg"
+        },
+        {
+         "text": "قَلَمِي يَكْتُبُ حَرْفِي",
+         "picture": "assets/words/qalam.svg"
+        },
+        {
+         "text": "أَتَعَلَّمُ مَعَ صَحْبِي",
+         "picture": "assets/words/asdiqaa.svg"
+        }
+       ]
+      }
+     },
+     {
+      "type": "story",
+      "data": {
+       "panels": [
+        {
+         "picture": "assets/words/madrasa.svg",
+         "text": "ذَهَبَ عَلِيٌّ إِلَى الْمَدْرَسَةِ."
+        },
+        {
+         "picture": "assets/words/muallim.svg",
+         "text": "رَأَى مُعَلِّمَهُ يَبْتَسِمُ لَهُ."
+        },
+        {
+         "picture": "assets/words/shams.svg",
+         "text": "جَلَسَ وَرَسَمَ شَمْسًا كَبِيرَةً."
+        },
+        {
+         "picture": "assets/words/farha.svg",
+         "text": "عَادَ إِلَى بَيْتِهِ فَرْحَانَ."
+        }
+       ],
+       "questions": [
+        {
+         "prompt": {
+          "kind": "question",
+          "text": "أَيْنَ ذَهَبَ عَلِيٌّ؟"
+         },
+         "choices": [
+          {
+           "picture": "assets/words/madrasa.svg",
+           "correct": true
+          },
+          {
+           "picture": "assets/words/bahr.svg",
+           "correct": false
+          },
+          {
+           "picture": "assets/words/jabal.svg",
+           "correct": false
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "kind": "question",
+          "text": "مَاذَا رَسَمَ عَلِيٌّ؟"
+         },
+         "choices": [
+          {
+           "picture": "assets/words/shams.svg",
+           "correct": true
+          },
+          {
+           "picture": "assets/words/qamar.svg",
+           "correct": false
+          },
+          {
+           "picture": "assets/words/shajara.svg",
+           "correct": false
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "kind": "question",
+          "text": "كَيْفَ عَادَ عَلِيٌّ إِلَى بَيْتِهِ؟"
+         },
+         "choices": [
+          {
+           "picture": "assets/words/farha.svg",
+           "correct": true
+          },
+          {
+           "picture": "assets/words/huzn.svg",
+           "correct": false
+          },
+          {
+           "picture": "assets/words/nawm.svg",
+           "correct": false
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "review": {
+    "id": "u2-review",
+    "picture": "assets/units/u2-sticker.svg",
+    "activities": [
+     {
+      "type": "listen-pick",
+      "data": {
+       "picture": "assets/units/u2.svg",
+       "prompt": {
+        "kind": "letter",
+        "text": "صَ"
+       },
+       "choices": [
+        {
+         "picture": "assets/lessons/u2-saad.svg",
+         "correct": true
+        },
+        {
+         "picture": "assets/lessons/u2-faa.svg",
+         "correct": false
+        },
+        {
+         "picture": "assets/lessons/u2-qaaf.svg",
+         "correct": false
+        }
+       ]
+      }
+     },
+     {
+      "type": "listen-pick",
+      "data": {
+       "picture": "assets/units/u2.svg",
+       "prompt": {
+        "kind": "letter",
+        "text": "فَ"
+       },
+       "choices": [
+        {
+         "picture": "assets/lessons/u2-seen.svg",
+         "correct": false
+        },
+        {
+         "picture": "assets/lessons/u2-taa.svg",
+         "correct": false
+        },
+        {
+         "picture": "assets/lessons/u2-faa.svg",
+         "correct": true
+        }
+       ]
+      }
+     },
+     {
+      "type": "listen-pick",
+      "data": {
+       "picture": "assets/units/u2.svg",
+       "prompt": {
+        "kind": "letter",
+        "text": "سَ"
+       },
+       "choices": [
+        {
+         "picture": "assets/lessons/u2-haa.svg",
+         "correct": false
+        },
+        {
+         "picture": "assets/lessons/u2-seen.svg",
+         "correct": true
+        },
+        {
+         "picture": "assets/lessons/u2-qaaf.svg",
+         "correct": false
+        }
+       ]
+      }
+     },
+     {
+      "type": "listen-pick",
+      "data": {
+       "picture": "assets/units/u2.svg",
+       "prompt": {
+        "kind": "letter",
+        "text": "قَ"
+       },
+       "choices": [
+        {
+         "picture": "assets/lessons/u2-qaaf.svg",
+         "correct": true
+        },
+        {
+         "picture": "assets/lessons/u2-taa.svg",
+         "correct": false
+        },
+        {
+         "picture": "assets/lessons/u2-saad.svg",
+         "correct": false
+        }
+       ]
+      }
+     },
+     {
+      "type": "listen-pick",
+      "data": {
+       "picture": "assets/units/u2.svg",
+       "prompt": {
+        "kind": "letter",
+        "text": "تَ"
+       },
+       "choices": [
+        {
+         "picture": "assets/lessons/u2-haa.svg",
+         "correct": false
+        },
+        {
+         "picture": "assets/lessons/u2-faa.svg",
+         "correct": false
+        },
+        {
+         "picture": "assets/lessons/u2-taa.svg",
+         "correct": true
+        }
+       ]
+      }
+     },
+     {
+      "type": "listen-pick",
+      "data": {
+       "picture": "assets/units/u2.svg",
+       "prompt": {
+        "kind": "letter",
+        "text": "حَ"
+       },
+       "choices": [
+        {
+         "picture": "assets/lessons/u2-seen.svg",
+         "correct": false
+        },
+        {
+         "picture": "assets/lessons/u2-haa.svg",
+         "correct": true
+        },
+        {
+         "picture": "assets/lessons/u2-saad.svg",
+         "correct": false
+        }
+       ]
+      }
+     },
+     {
+      "type": "build-word",
+      "data": {
+       "picture": "assets/words/qalam.svg",
+       "word": "قَلَم",
+       "letters": [
+        "ق",
+        "ل",
+        "م"
+       ]
+      }
+     },
+     {
+      "type": "build-word",
+      "data": {
+       "picture": "assets/words/basal.svg",
+       "word": "بَصَل",
+       "letters": [
+        "ب",
+        "ص",
+        "ل"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "u3",
+   "title": "مَدِينَتِي",
+   "lessons": [
+    "u3-alif",
+    "u3-ttaa",
+    "u3-zaay",
+    "u3-waaw",
+    "u3-jeem",
+    "u3-sheen"
+   ],
+   "opening": {
+    "id": "u3-opening",
+    "picture": "assets/units/u3.svg",
+    "activities": [
+     {
+      "type": "chant",
+      "data": {
+       "picture": "assets/units/u3.svg",
+       "lines": [
+        {
+         "text": "مَدِينَتِي مَدِينَتِي",
+         "picture": "assets/words/madeena.svg"
+        },
+        {
+         "text": "شَوَارِعُهَا نَظِيفَةٌ",
+         "picture": "assets/words/shaari.svg"
+        },
+        {
+         "text": "حَدَائِقُهَا جَمِيلَةٌ",
+         "picture": "assets/words/hadeeqa.svg"
+        },
+        {
+         "text": "أُحِبُّكِ يَا مَدِينَتِي",
+         "picture": "assets/words/qalb.svg"
+        }
+       ]
+      }
+     },
+     {
+      "type": "story",
+      "data": {
+       "panels": [
+        {
+         "picture": "assets/words/sooq.svg",
+         "text": "خَرَجَ يُوسُفُ مَعَ جَدِّهِ إِلَى السُّوقِ."
+        },
+        {
+         "picture": "assets/words/tuffaah.svg",
+         "text": "اشْتَرَى جَدُّهُ تُفَّاحًا أَحْمَرَ."
+        },
+        {
+         "picture": "assets/words/haafila.svg",
+         "text": "رَكِبَا الْحَافِلَةَ إِلَى الْبَيْتِ."
+        },
+        {
+         "picture": "assets/words/jadd.svg",
+         "text": "قَالَ يُوسُفُ: شُكْرًا يَا جَدِّي."
+        }
+       ],
+       "questions": [
+        {
+         "prompt": {
+          "kind": "question",
+          "text": "إِلَى أَيْنَ خَرَجَ يُوسُفُ؟"
+         },
+         "choices": [
+          {
+           "picture": "assets/words/sooq.svg",
+           "correct": true
+          },
+          {
+           "picture": "assets/words/bahr.svg",
+           "correct": false
+          },
+          {
+           "picture": "assets/words/madrasa.svg",
+           "correct": false
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "kind": "question",
+          "text": "مَاذَا اشْتَرَى الْجَدُّ؟"
+         },
+         "choices": [
+          {
+           "picture": "assets/words/tuffaah.svg",
+           "correct": true
+          },
+          {
+           "picture": "assets/words/mawz.svg",
+           "correct": false
+          },
+          {
+           "picture": "assets/words/khubz.svg",
+           "correct": false
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "kind": "question",
+          "text": "بِمَاذَا رَجَعَا إِلَى الْبَيْتِ؟"
+         },
+         "choices": [
+          {
+           "picture": "assets/words/haafila.svg",
+           "correct": true
+          },
+          {
+           "picture": "assets/words/taaira.svg",
+           "correct": false
+          },
+          {
+           "picture": "assets/words/darraaja.svg",
+           "correct": false
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "review": {
+    "id": "u3-review",
+    "picture": "assets/units/u3-sticker.svg",
+    "activities": [
+     {
+      "type": "listen-pick",
+      "data": {
+       "picture": "assets/units/u3.svg",
+       "prompt": {
+        "kind": "letter",
+        "text": "أَ"
+       },
+       "choices": [
+        {
+         "picture": "assets/lessons/u3-alif.svg",
+         "correct": true
+        },
+        {
+         "picture": "assets/lessons/u3-ttaa.svg",
+         "correct": false
+        },
+        {
+         "picture": "assets/lessons/u3-waaw.svg",
+         "correct": false
+        }
+       ]
+      }
+     },
+     {
+      "type": "listen-pick",
+      "data": {
+       "picture": "assets/units/u3.svg",
+       "prompt": {
+        "kind": "letter",
+        "text": "طَ"
+       },
+       "choices": [
+        {
+         "picture": "assets/lessons/u3-zaay.svg",
+         "correct": false
+        },
+        {
+         "picture": "assets/lessons/u3-jeem.svg",
+         "correct": false
+        },
+        {
+         "picture": "assets/lessons/u3-ttaa.svg",
+         "correct": true
+        }
+       ]
+      }
+     },
+     {
+      "type": "listen-pick",
+      "data": {
+       "picture": "assets/units/u3.svg",
+       "prompt": {
+        "kind": "letter",
+        "text": "زَ"
+       },
+       "choices": [
+        {
+         "picture": "assets/lessons/u3-sheen.svg",
+         "correct": false
+        },
+        {
+         "picture": "assets/lessons/u3-zaay.svg",
+         "correct": true
+        },
+        {
+         "picture": "assets/lessons/u3-waaw.svg",
+         "correct": false
+        }
+       ]
+      }
+     },
+     {
+      "type": "listen-pick",
+      "data": {
+       "picture": "assets/units/u3.svg",
+       "prompt": {
+        "kind": "letter",
+        "text": "وَ"
+       },
+       "choices": [
+        {
+         "picture": "assets/lessons/u3-waaw.svg",
+         "correct": true
+        },
+        {
+         "picture": "assets/lessons/u3-jeem.svg",
+         "correct": false
+        },
+        {
+         "picture": "assets/lessons/u3-alif.svg",
+         "correct": false
+        }
+       ]
+      }
+     },
+     {
+      "type": "listen-pick",
+      "data": {
+       "picture": "assets/units/u3.svg",
+       "prompt": {
+        "kind": "letter",
+        "text": "جَ"
+       },
+       "choices": [
+        {
+         "picture": "assets/lessons/u3-sheen.svg",
+         "correct": false
+        },
+        {
+         "picture": "assets/lessons/u3-ttaa.svg",
+         "correct": false
+        },
+        {
+         "picture": "assets/lessons/u3-jeem.svg",
+         "correct": true
+        }
+       ]
+      }
+     },
+     {
+      "type": "listen-pick",
+      "data": {
+       "picture": "assets/units/u3.svg",
+       "prompt": {
+        "kind": "letter",
+        "text": "شَ"
+       },
+       "choices": [
+        {
+         "picture": "assets/lessons/u3-zaay.svg",
+         "correct": false
+        },
+        {
+         "picture": "assets/lessons/u3-sheen.svg",
+         "correct": true
+        },
+        {
+         "picture": "assets/lessons/u3-alif.svg",
+         "correct": false
+        }
+       ]
+      }
+     },
+     {
+      "type": "build-word",
+      "data": {
+       "picture": "assets/words/tabl.svg",
+       "word": "طَبْل",
+       "letters": [
+        "ط",
+        "ب",
+        "ل"
+       ]
+      }
+     },
+     {
+      "type": "build-word",
+      "data": {
+       "picture": "assets/words/jamal.svg",
+       "word": "جَمَل",
+       "letters": [
+        "ج",
+        "م",
+        "ل"
+       ]
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,309 @@
+{
+  "subject": "ar1",
+  "id": "u2-haa",
+  "letter": "ح",
+  "sounds": {
+    "short": {
+      "fatha": "حَ",
+      "damma": "حُ",
+      "kasra": "حِ"
+    },
+    "long": {
+      "alef": "حَا",
+      "waw": "حُو",
+      "yaa": "حِي"
+    }
+  },
+  "words": [
+    {
+      "id": "word-hamaama",
+      "text": "حَمَامَة",
+      "picture": "assets/words/hamaama.svg",
+      "audio": "words/hamaama"
+    },
+    {
+      "id": "word-hoot",
+      "text": "حُوت",
+      "picture": "assets/words/hoot.svg",
+      "audio": "words/hoot"
+    },
+    {
+      "id": "word-bahr",
+      "text": "بَحْر",
+      "picture": "assets/words/bahr.svg",
+      "audio": "words/bahr"
+    },
+    {
+      "id": "word-tuffaah",
+      "text": "تُفَّاح",
+      "picture": "assets/words/tuffaah.svg",
+      "audio": "words/tuffaah"
+    },
+    {
+      "id": "word-haqiba",
+      "text": "حَقِيبَة",
+      "picture": "assets/words/haqiba.svg",
+      "audio": "words/haqiba"
+    },
+    {
+      "id": "word-hidhaa",
+      "text": "حِذَاء",
+      "picture": "assets/words/hidhaa.svg",
+      "audio": "words/hidhaa"
+    },
+    {
+      "id": "word-timsaah",
+      "text": "تِمْسَاح",
+      "picture": "assets/words/timsaah.svg",
+      "audio": "words/timsaah"
+    },
+    {
+      "id": "word-nahla",
+      "text": "نَحْلَة",
+      "picture": "assets/words/nahla.svg",
+      "audio": "words/nahla"
+    }
+  ],
+  "activities": [
+    {
+      "type": "listen-pick",
+      "data": {
+        "picture": "assets/lessons/u2-haa.svg",
+        "prompt": {
+          "kind": "letter",
+          "text": "حَ",
+          "audio": "letters/haa-fatha"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/hamaama.svg",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/bayt.svg",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/qamar.svg",
+            "correct": false
+          }
+        ]
+      }
+    },
+    {
+      "type": "trace",
+      "data": {
+        "picture": "assets/lessons/u2-haa.svg",
+        "forms": [
+          {
+            "name": "isolated",
+            "start": {
+              "x": 152,
+              "y": 72
+            },
+            "strokes": [
+              "M 152 72 C 150 63 142 62 132 63 L 104 64 C 72 76 56 108 70 130 C 84 152 130 157 162 146"
+            ]
+          },
+          {
+            "name": "initial",
+            "start": {
+              "x": 150,
+              "y": 66
+            },
+            "strokes": [
+              "M 150 66 L 106 66 L 140 100 L 60 100"
+            ]
+          },
+          {
+            "name": "middle",
+            "start": {
+              "x": 195,
+              "y": 100
+            },
+            "strokes": [
+              "M 195 100 L 165 100 C 158 100 156 66 150 66 L 106 66 L 140 100 L 60 100"
+            ]
+          },
+          {
+            "name": "final",
+            "start": {
+              "x": 195,
+              "y": 100
+            },
+            "strokes": [
+              "M 195 100 L 165 100 C 158 100 156 66 150 66 L 104 64 C 72 76 56 108 70 130 C 84 152 130 157 162 146"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "build-word",
+      "data": {
+        "picture": "assets/words/bahr.svg",
+        "word": "بَحْر",
+        "letters": [
+          "ب",
+          "ح",
+          "ر"
+        ]
+      }
+    },
+    {
+      "type": "vowels-madd",
+      "data": {
+        "picture": "assets/lessons/u2-haa.svg",
+        "pairs": [
+          {
+            "short": {
+              "text": "حَ",
+              "audio": "letters/haa-fatha"
+            },
+            "long": {
+              "text": "حَا",
+              "audio": "letters/haa-alef"
+            }
+          },
+          {
+            "short": {
+              "text": "حُ",
+              "audio": "letters/haa-damma"
+            },
+            "long": {
+              "text": "حُو",
+              "audio": "letters/haa-waw"
+            }
+          },
+          {
+            "short": {
+              "text": "حِ",
+              "audio": "letters/haa-kasra"
+            },
+            "long": {
+              "text": "حِي",
+              "audio": "letters/haa-yaa"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "quiz": {
+    "questions": [
+      {
+        "id": "q-listen",
+        "type": "listen-pick-picture",
+        "picture": "assets/speaker.svg",
+        "prompt": {
+          "kind": "word",
+          "text": "حُوت",
+          "audio": "words/hoot"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/hoot.svg",
+            "text": "حُوت",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/samaka.svg",
+            "text": "سَمَكَة",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/kura.svg",
+            "text": "كُرَة",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-match",
+        "type": "match-word-picture",
+        "picture": "assets/speaker.svg",
+        "word": {
+          "text": "حَقِيبَة",
+          "audio": "words/haqiba"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/haqiba.svg",
+            "text": "حَقِيبَة",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/kura.svg",
+            "text": "كُرَة",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/bayt.svg",
+            "text": "بَيْت",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-letter-start",
+        "type": "pick-letter-in-word",
+        "picture": "assets/words/hidhaa.svg",
+        "word": {
+          "text": "حِذَاء",
+          "audio": "words/hidhaa"
+        },
+        "choices": [
+          {
+            "letter": "ح",
+            "correct": true
+          },
+          {
+            "letter": "ب",
+            "correct": false
+          },
+          {
+            "letter": "م",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-letter-end",
+        "type": "pick-letter-in-word",
+        "picture": "assets/words/tuffaah.svg",
+        "word": {
+          "text": "تُفَّاح",
+          "audio": "words/tuffaah"
+        },
+        "choices": [
+          {
+            "letter": "ح",
+            "correct": true
+          },
+          {
+            "letter": "ب",
+            "correct": false
+          },
+          {
+            "letter": "م",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-order",
+        "type": "order-letters",
+        "picture": "assets/words/bahr.svg",
+        "word": {
+          "text": "بَحْر",
+          "audio": "words/bahr"
+        },
+        "letters": [
+          "ب",
+          "ح",
+          "ر"
+        ]
+      }
+    ]
+  }
+}

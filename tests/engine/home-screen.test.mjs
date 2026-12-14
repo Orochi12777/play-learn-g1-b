@@ -39,20 +39,23 @@ function minValues(block, property) {
   return match[1].split(',').map((value) => Number.parseFloat(value));
 }
 
-test('lesson list is the six unit 1 letters in the required order', () => {
+test('lesson list is the 18 letters of the three units in the book order', () => {
   assert.equal(lessonsData.version, 1);
   assert.deepEqual(
     lessonsData.lessons.map((lesson) => lesson.id),
-    ['u1-meem', 'u1-baa', 'u1-laam', 'u1-daal', 'u1-noon', 'u1-raa'],
+    [
+      'u1-meem', 'u1-baa', 'u1-laam', 'u1-daal', 'u1-noon', 'u1-raa',
+      'u2-saad', 'u2-faa', 'u2-seen', 'u2-qaaf', 'u2-taa', 'u2-haa',
+      'u3-alif', 'u3-ttaa', 'u3-zaay', 'u3-waaw', 'u3-jeem', 'u3-sheen',
+    ],
   );
   assert.deepEqual(
     lessonsData.lessons.map((lesson) => lesson.letter),
-    ['م', 'ب', 'ل', 'د', 'ن', 'ر'],
+    ['م', 'ب', 'ل', 'د', 'ن', 'ر', 'ص', 'ف', 'س', 'ق', 'ت', 'ح', 'أ', 'ط', 'ز', 'و', 'ج', 'ش'],
   );
-  assert.deepEqual(
-    lessonsData.lessons.map((lesson) => lesson.subject),
-    ['ar1', 'ar1', 'ar1', 'ar1', 'ar1', 'ar1'],
-  );
+  for (const lesson of lessonsData.lessons) {
+    assert.equal(lesson.subject, 'ar1');
+  }
 });
 
 test('home data can hold several subjects and the app keys buttons by subject', () => {
