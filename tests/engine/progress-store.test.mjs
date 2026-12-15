@@ -23,6 +23,7 @@ function defaultState() {
     stickers: [],
     unlockedItems: [],
     prepDone: [],
+    unitStickers: [],
     worn: { accessory: null, outfit: null },
   };
 }

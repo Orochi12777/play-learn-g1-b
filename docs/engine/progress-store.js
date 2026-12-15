@@ -1,7 +1,7 @@
 import { lessonKey } from './lesson-key.js';
 import { RESUME_STORAGE_KEY } from './resume-store.js';
 
-export const PROGRESS_VERSION = 4;
+export const PROGRESS_VERSION = 5;
 export const PROGRESS_STORAGE_KEY = 'lughati-g1.progress';
 export const PROGRESS_BACKUP_KEY = 'lughati-g1.progress.backup';
 
@@ -88,6 +88,7 @@ function defaultState() {
     stickers: [],
     unlockedItems: [],
     prepDone: [],
+    unitStickers: [],
     worn: { accessory: null, outfit: null },
   };
 }
@@ -101,6 +102,7 @@ function copyState(state) {
     stickers: state.stickers.slice(),
     unlockedItems: state.unlockedItems.slice(),
     prepDone: state.prepDone.slice(),
+    unitStickers: state.unitStickers.slice(),
     worn: { accessory: state.worn.accessory, outfit: state.worn.outfit },
   };
 }
@@ -115,7 +117,7 @@ function statesEqual(left, right) {
   ) {
     return false;
   }
-  for (const key of ['completedLessons', 'stickers', 'unlockedItems', 'prepDone']) {
+  for (const key of ['completedLessons', 'stickers', 'unlockedItems', 'prepDone', 'unitStickers']) {
     const leftIds = left[key];
     const rightIds = right[key];
     if (leftIds.length !== rightIds.length) {
@@ -150,6 +152,9 @@ function isValidState(state) {
     return false;
   }
   if (!hasUniqueIds(state.prepDone, isId)) {
+    return false;
+  }
+  if (!hasUniqueIds(state.unitStickers, isId)) {
     return false;
   }
   return isValidWorn(state.worn);
@@ -203,6 +208,20 @@ function readIds(value, isValid) {
   return ids;
 }
 
+function readUnitStickers(value) {
+  if (!Array.isArray(value)) {
+    return [];
+  }
+  const seen = new Set();
+  for (const id of value) {
+    if (!isId(id) || seen.has(id)) {
+      return [];
+    }
+    seen.add(id);
+  }
+  return value.slice();
+}
+
 function readWorn(value) {
   if (value === undefined || value === null) {
     return { accessory: null, outfit: null };
@@ -235,6 +254,7 @@ function readCurrent(value) {
   const stickers = readIds(value.stickers, isStoredStickerId);
   const unlockedItems = readIds(value.unlockedItems, isId);
   const prepDone = readIds(value.prepDone, isId);
+  const unitStickers = readUnitStickers(value.unitStickers);
   const worn = readWorn(value.worn);
   if (!completedLessons || !stickers || !unlockedItems || !prepDone || !worn) {
     return null;
@@ -247,6 +267,7 @@ function readCurrent(value) {
     stickers,
     unlockedItems,
     prepDone,
+    unitStickers,
     worn,
   };
 }
@@ -342,6 +363,19 @@ const migrations = {
       stickers: normalizeIds(value.stickers),
       unlockedItems: normalizeIds(value.unlockedItems),
       prepDone: normalizeIds(value.prepDone),
+      worn: normalizeWorn(value.worn),
+    };
+  },
+  4(value) {
+    return {
+      version: 5,
+      starsEarned: readStars(value.starsEarned),
+      starsSpent: readStars(value.starsSpent),
+      completedLessons: normalizeIds(value.completedLessons),
+      stickers: normalizeIds(value.stickers),
+      unlockedItems: normalizeIds(value.unlockedItems),
+      prepDone: normalizeIds(value.prepDone),
+      unitStickers: [],
       worn: normalizeWorn(value.worn),
     };
   },

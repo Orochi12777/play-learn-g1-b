@@ -23,6 +23,7 @@ const INITIAL_STATE = {
   completedLessons: ['ar1/u1-meem'],
   stickers: ['sticker-ar1/u1-meem'],
   unlockedItems: ['white-cap'],
+  unitStickers: [],
   worn: { accessory: 'white-cap', outfit: null },
 };
 

@@ -55,6 +55,7 @@ function progressState(overrides = {}) {
     stickers: [],
     unlockedItems: [],
     prepDone: [],
+    unitStickers: [],
     worn: { accessory: null, outfit: null },
     ...overrides,
   };
@@ -313,9 +314,9 @@ test('prep: the progress migration from version 3 keeps every field and a backup
   const original = JSON.stringify(saved);
   const storage = makeStorage({ [KEY]: original });
   const store = createProgressStore({ storage });
-  const expected = { ...saved, version: PROGRESS_VERSION, prepDone: [] };
+  const expected = { ...saved, version: PROGRESS_VERSION, prepDone: [], unitStickers: [] };
 
-  assert.equal(PROGRESS_VERSION, 4);
+  assert.equal(PROGRESS_VERSION, 5);
   assert.deepEqual(store.getState(), expected);
   assert.equal(storage.raw(BACKUP), original);
   assert.deepEqual(JSON.parse(storage.raw(KEY)), expected);

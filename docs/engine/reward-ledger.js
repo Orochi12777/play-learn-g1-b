@@ -14,6 +14,10 @@ function isId(value) {
   return typeof value === 'string' && value.trim().length > 0;
 }
 
+// Released unit ids from docs/data/units.json. A unit sticker may only be granted
+// for one of these units; anything else is unknown and changes nothing.
+const UNIT_IDS = new Set(['u1', 'u2', 'u3']);
+
 function isStoredLessonKey(value) {
   if (typeof value !== 'string') {
     return false;
@@ -186,6 +190,31 @@ export function createRewardLedger({ store, items, random = Math.random } = {}) 
     return { ok: true, item: publicItem(item) };
   }
 
+  function grantUnitSticker(unitId) {
+    if (!isId(unitId) || !UNIT_IDS.has(unitId)) {
+      return false;
+    }
+
+    const current = store.getState();
+    if (current.unitStickers.includes(unitId)) {
+      return false;
+    }
+
+    let granted = false;
+    const saved = store.update((state) => {
+      if (state.unitStickers.includes(unitId)) {
+        return null;
+      }
+      granted = true;
+      return {
+        ...state,
+        unitStickers: [...state.unitStickers, unitId],
+      };
+    });
+
+    return saved === true && granted === true;
+  }
+
   function ownedItems() {
     return ownedFrom(store.getState()).map(publicItem);
   }
@@ -224,5 +253,5 @@ export function createRewardLedger({ store, items, random = Math.random } = {}) 
     });
   }
 
-  return { completeQuiz, balance, spendStar, ownedItems, wear };
+  return { completeQuiz, balance, spendStar, ownedItems, wear, grantUnitSticker };
 }

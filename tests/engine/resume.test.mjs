@@ -64,6 +64,7 @@ function validState(overrides = {}) {
     stickers: [],
     unlockedItems: [],
     prepDone: [],
+    unitStickers: [],
     worn: { accessory: null, outfit: null },
     ...overrides,
   };
