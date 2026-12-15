@@ -1859,6 +1859,96 @@ img {
   outline-offset: 4px;
 }
 
+
+.unit-area {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(4px, 1vh, 12px);
+  width: 100%;
+  min-height: 0;
+}
+
+.unit-opening-button,
+.unit-review-button,
+.unit-next-button {
+  appearance: none;
+  position: relative;
+  background: #ffffff;
+  color: var(--navy);
+  border: 6px solid var(--navy);
+  cursor: pointer;
+  touch-action: manipulation;
+  display: grid;
+  place-items: center;
+  border-radius: 30px;
+  box-shadow: 0 10px 0 rgba(21, 50, 75, 0.22), 0 16px 26px rgba(21, 50, 75, 0.16);
+}
+
+.unit-opening-button,
+.unit-review-button {
+  width: min(22vmin, 130px, 10vh);
+  min-width: 64px;
+  min-height: 64px;
+  aspect-ratio: 1;
+  padding: clamp(4px, 0.8vh, 12px);
+}
+
+.unit-opening-button img,
+.unit-review-button img,
+.unit-next-button img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 22px;
+}
+
+.unit-review-button[data-sticker='earned'] {
+  border-color: var(--mint);
+  background: #effff9;
+}
+
+.unit-screen {
+  justify-content: flex-start;
+  gap: clamp(6px, 1.4vh, 18px);
+}
+
+.unit-activity {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.unit-next-button {
+  flex: 0 0 auto;
+  width: min(30vmin, 190px, 16vh);
+  min-width: 64px;
+  min-height: 64px;
+  aspect-ratio: 1;
+  padding: clamp(6px, 1.2vmin, 14px);
+}
+
+.unit-opening-button:active,
+.unit-review-button:active,
+.unit-next-button:active {
+  transform: translateY(5px);
+  box-shadow: 0 5px 0 rgba(21, 50, 75, 0.22);
+}
+
+.unit-opening-button:focus-visible,
+.unit-review-button:focus-visible,
+.unit-next-button:focus-visible {
+  outline: 6px solid var(--sun);
+  outline-offset: 4px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .start-button,
   .lesson-button,
@@ -1876,7 +1966,10 @@ img {
   .prep-button,
   .prep-group-button,
   .prep-game-button,
-  .prep-next-button {
+  .prep-next-button,
+  .unit-opening-button,
+  .unit-review-button,
+  .unit-next-button {
     transition: none;
     animation: none;
   }

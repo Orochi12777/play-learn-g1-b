@@ -12,6 +12,7 @@ import { choiceSpeech, tileSpeech } from './spoken-form.js';
 import { createSwUpdate, createUpdateCheck } from './sw-update.js';
 import { createClipLookup } from './voice-clips.js';
 import { createPrepScreen } from './prep-screen.js';
+import { createUnitScreen, prepareUnits } from './unit-screen.js';
 
 // A long press anywhere (a picture, a button or the trace surface) must never
 // open the browser's menu or start a text selection. This is the one place for
@@ -82,12 +83,18 @@ let clipsSettled = false;
 let updates = null;
 let updateCheck = null;
 let prep = null;
+let unitScreen = null;
 
 const dom = {
   app: null,
   homeScreen: null,
   prepScreen: null,
   prepGameScreen: null,
+  unitScreen: null,
+  unitArea: null,
+  unitActivity: null,
+  unitNextButton: null,
+  unitHomeButton: null,
   lessonScreen: null,
   quizScreen: null,
   reviewScreen: null,
@@ -310,6 +317,7 @@ function showScreen(name) {
     home: dom.homeScreen,
     prep: dom.prepScreen,
     prepGame: dom.prepGameScreen,
+    unit: dom.unitScreen,
     lesson: dom.lessonScreen,
     quiz: dom.quizScreen,
     review: dom.reviewScreen,
@@ -369,6 +377,10 @@ function renderHome() {
 
   if (dom.giftArea && flow && flow.canGift()) {
     dom.giftArea.append(makeGiftButton());
+  }
+
+  if (unitScreen) {
+    unitScreen.renderHome();
   }
 
   if (loadFailure) {
@@ -755,6 +767,9 @@ function goHome() {
   if (prep) {
     prep.close();
   }
+  if (unitScreen) {
+    unitScreen.close();
+  }
   if (flow) {
     flow.goHome();
   }
@@ -776,6 +791,11 @@ function bindDom() {
   dom.homeScreen = document.getElementById('home-screen');
   dom.prepScreen = document.getElementById('prep-screen');
   dom.prepGameScreen = document.getElementById('prep-game-screen');
+  dom.unitScreen = document.getElementById('unit-screen');
+  dom.unitArea = document.getElementById('unit-area');
+  dom.unitActivity = document.getElementById('unit-activity');
+  dom.unitNextButton = document.getElementById('unit-next-button');
+  dom.unitHomeButton = document.getElementById('unit-home-button');
   dom.lessonScreen = document.getElementById('lesson-screen');
   dom.quizScreen = document.getElementById('quiz-screen');
   dom.reviewScreen = document.getElementById('review-screen');
@@ -929,6 +949,37 @@ async function loadPrep() {
   }
 }
 
+function picturePathExists(path) {
+  return (
+    typeof path === 'string' &&
+    path.trim().length > 0 &&
+    !/^(?:[a-z][a-z0-9+.-]*:|\/\/|\/)/i.test(path) &&
+    !path.split('/').includes('..')
+  );
+}
+
+// The unit file is optional: a missing or invalid file means no unit buttons,
+// while the lessons, prep and the rest of the home screen work as before.
+async function loadUnits(lessonList) {
+  let data;
+  try {
+    data = await loadJson('../data/units.json');
+  } catch {
+    return null;
+  }
+  let clipLookup = null;
+  try {
+    clipLookup = createClipLookup(await loadJson('../audio/manifest.json'));
+  } catch {
+    clipLookup = null;
+  }
+  return prepareUnits(data, {
+    lessonIds: lessonList,
+    pictureExists: picturePathExists,
+    clipExists: (text) => (clipLookup ? clipLookup(text) !== null : true),
+  });
+}
+
 function sessionStore() {
   try {
     return globalThis.sessionStorage || null;
@@ -1004,6 +1055,28 @@ async function loadContent() {
     prep.setData(prepData);
   }
   ledger = createRewardLedger({ store, items });
+  unitScreen = createUnitScreen({
+    document: globalThis.document,
+    homeHost: dom.unitArea,
+    screen: dom.unitScreen,
+    activityHost: dom.unitActivity,
+    nextButton: dom.unitNextButton,
+    homeButton: dom.unitHomeButton,
+    rewardScreen: dom.rewardScreen,
+    rewardPicture: dom.rewardPicture,
+    rewardItem: dom.rewardItem,
+    rewardCompanion: dom.rewardCompanion,
+    rewardHomeButton: dom.rewardHomeButton,
+    renderCompanion: (host, options) => companionPresenter.render(host, options),
+    store,
+    ledger,
+    audio,
+    resumeStore,
+    showScreen,
+    onHome: goHomeAndSay,
+  });
+  const unitData = await loadUnits(loadedLessons);
+  unitScreen.setData(unitData);
   const taughtLetters = lessons.map((lesson) => lesson.letter);
   flow = createLessonFlow({
     lessons,
