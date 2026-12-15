@@ -174,6 +174,7 @@ const CHOICE_COUNT = 3;
 const ARABIC_LETTER = /[\u0621-\u064a]/;
 const HARAKA = /[\u064b-\u0652\u0670]/;
 const SOUND_VOWEL = /[\u064e\u064f\u0650]/;
+const MADDA = 'آ';
 const MARKS = /[\u064b-\u0652\u0670\u0640]/g;
 
 const LETTER_NAMES = new Set([
@@ -336,7 +337,7 @@ function validateSpokenSound(errors, value, path) {
     addError(errors, path, `must be sounded with a vowel, not the letter name: ${value}`);
     return;
   }
-  if (!SOUND_VOWEL.test(value)) {
+  if (!SOUND_VOWEL.test(value) && !value.startsWith(MADDA)) {
     addError(errors, path, `must be sounded with a vowel, not a bare letter: ${value}`);
   }
 }
