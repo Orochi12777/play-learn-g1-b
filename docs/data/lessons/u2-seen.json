@@ -1,0 +1,315 @@
+{
+  "subject": "ar1",
+  "id": "u2-seen",
+  "letter": "س",
+  "sounds": {
+    "short": {
+      "fatha": "سَ",
+      "damma": "سُ",
+      "kasra": "سِ"
+    },
+    "long": {
+      "alef": "سَا",
+      "waw": "سُو",
+      "yaa": "سِي"
+    }
+  },
+  "words": [
+    {
+      "id": "word-samaka",
+      "text": "سَمَكَة",
+      "picture": "assets/words/samaka.svg",
+      "audio": "words/samaka"
+    },
+    {
+      "id": "word-sayyaara",
+      "text": "سَيَّارَة",
+      "picture": "assets/words/sayyaara.svg",
+      "audio": "words/sayyaara"
+    },
+    {
+      "id": "word-sinn",
+      "text": "سِنّ",
+      "picture": "assets/words/sinn.svg",
+      "audio": "words/sinn"
+    },
+    {
+      "id": "word-saaa",
+      "text": "سَاعَة",
+      "picture": "assets/words/saaa.svg",
+      "audio": "words/saaa"
+    },
+    {
+      "id": "word-jaras",
+      "text": "جَرَس",
+      "picture": "assets/words/jaras.svg",
+      "audio": "words/jaras"
+    },
+    {
+      "id": "word-mistara",
+      "text": "مِسْطَرَة",
+      "picture": "assets/words/mistara.svg",
+      "audio": "words/mistara"
+    },
+    {
+      "id": "word-kursi",
+      "text": "كُرْسِيّ",
+      "picture": "assets/words/kursi.svg",
+      "audio": "words/kursi"
+    },
+    {
+      "id": "word-shams",
+      "text": "شَمْس",
+      "picture": "assets/words/shams.svg",
+      "audio": "words/shams"
+    },
+    {
+      "id": "word-faras",
+      "text": "فَرَس",
+      "picture": "assets/words/faras.svg",
+      "audio": "words/faras"
+    }
+  ],
+  "activities": [
+    {
+      "type": "listen-pick",
+      "data": {
+        "picture": "assets/lessons/u2-seen.svg",
+        "prompt": {
+          "kind": "letter",
+          "text": "سَ",
+          "audio": "letters/seen-fatha"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/sayyaara.svg",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/bayt.svg",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/qamar.svg",
+            "correct": false
+          }
+        ]
+      }
+    },
+    {
+      "type": "trace",
+      "data": {
+        "picture": "assets/lessons/u2-seen.svg",
+        "forms": [
+          {
+            "name": "isolated",
+            "start": {
+              "x": 172,
+              "y": 86
+            },
+            "strokes": [
+              "M 172 86 L 168 100 L 154 100 L 150 86 L 146 100 L 132 100 L 128 86 L 124 100 C 122 128 102 138 80 138 C 56 138 40 126 42 96"
+            ]
+          },
+          {
+            "name": "initial",
+            "start": {
+              "x": 172,
+              "y": 86
+            },
+            "strokes": [
+              "M 172 86 L 168 100 L 154 100 L 150 86 L 146 100 L 132 100 L 128 86 L 124 100 L 60 100"
+            ]
+          },
+          {
+            "name": "middle",
+            "start": {
+              "x": 195,
+              "y": 100
+            },
+            "strokes": [
+              "M 195 100 L 176 100 L 172 86 L 168 100 L 154 100 L 150 86 L 146 100 L 132 100 L 128 86 L 124 100 L 60 100"
+            ]
+          },
+          {
+            "name": "final",
+            "start": {
+              "x": 195,
+              "y": 100
+            },
+            "strokes": [
+              "M 195 100 L 176 100 L 172 86 L 168 100 L 154 100 L 150 86 L 146 100 L 132 100 L 128 86 L 124 100 C 122 128 102 138 80 138 C 56 138 40 126 42 96"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "build-word",
+      "data": {
+        "picture": "assets/words/faras.svg",
+        "word": "فَرَس",
+        "letters": [
+          "ف",
+          "ر",
+          "س"
+        ]
+      }
+    },
+    {
+      "type": "vowels-madd",
+      "data": {
+        "picture": "assets/lessons/u2-seen.svg",
+        "pairs": [
+          {
+            "short": {
+              "text": "سَ",
+              "audio": "letters/seen-fatha"
+            },
+            "long": {
+              "text": "سَا",
+              "audio": "letters/seen-alef"
+            }
+          },
+          {
+            "short": {
+              "text": "سُ",
+              "audio": "letters/seen-damma"
+            },
+            "long": {
+              "text": "سُو",
+              "audio": "letters/seen-waw"
+            }
+          },
+          {
+            "short": {
+              "text": "سِ",
+              "audio": "letters/seen-kasra"
+            },
+            "long": {
+              "text": "سِي",
+              "audio": "letters/seen-yaa"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "quiz": {
+    "questions": [
+      {
+        "id": "q-listen",
+        "type": "listen-pick-picture",
+        "picture": "assets/speaker.svg",
+        "prompt": {
+          "kind": "word",
+          "text": "مِسْطَرَة",
+          "audio": "words/mistara"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/mistara.svg",
+            "text": "مِسْطَرَة",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/qamar.svg",
+            "text": "قَمَر",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/kura.svg",
+            "text": "كُرَة",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-match",
+        "type": "match-word-picture",
+        "picture": "assets/speaker.svg",
+        "word": {
+          "text": "كُرْسِيّ",
+          "audio": "words/kursi"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/kursi.svg",
+            "text": "كُرْسِيّ",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/feel.svg",
+            "text": "فِيل",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/bayt.svg",
+            "text": "بَيْت",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-letter-start",
+        "type": "pick-letter-in-word",
+        "picture": "assets/words/sinn.svg",
+        "word": {
+          "text": "سِنّ",
+          "audio": "words/sinn"
+        },
+        "choices": [
+          {
+            "letter": "س",
+            "correct": true
+          },
+          {
+            "letter": "ب",
+            "correct": false
+          },
+          {
+            "letter": "م",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-letter-end",
+        "type": "pick-letter-in-word",
+        "picture": "assets/words/jaras.svg",
+        "word": {
+          "text": "جَرَس",
+          "audio": "words/jaras"
+        },
+        "choices": [
+          {
+            "letter": "س",
+            "correct": true
+          },
+          {
+            "letter": "ب",
+            "correct": false
+          },
+          {
+            "letter": "م",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-order",
+        "type": "order-letters",
+        "picture": "assets/words/faras.svg",
+        "word": {
+          "text": "فَرَس",
+          "audio": "words/faras"
+        },
+        "letters": [
+          "ف",
+          "ر",
+          "س"
+        ]
+      }
+    ]
+  }
+}

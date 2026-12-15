@@ -1,6 +1,6 @@
 const CACHE_PREFIX = 'lughati-g1-';
 const APP_VERSION = 'v1';
-const CACHE_REVISION = '6308133b722fd78179054c0dcb2c6d9463355b5ccdf0b08bd945981acd8b3984';
+const CACHE_REVISION = '81607f485346b24b6b4c0c7faf1ba6d71ec846a777ecdb721685d28104c17274';
 const CACHE_VERSION = `${APP_VERSION}-${CACHE_REVISION}`;
 const CACHE_NAME = `${CACHE_PREFIX}${CACHE_VERSION}`;
 const STAGING_CACHE_NAME = `${CACHE_NAME}--staging`;
@@ -110,6 +110,7 @@ const PRECACHE = Object.freeze([
   'data/lessons/u1-raa.json',
   'data/lessons/u2-saad.json',
   'data/lessons/u2-faa.json',
+  'data/lessons/u2-seen.json',
   'LICENSES/credits.json',
   'LICENSES/fluent-emoji-MIT.txt',
   'assets/character/idle/body-default.svg',
