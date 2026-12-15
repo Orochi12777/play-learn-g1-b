@@ -1,0 +1,317 @@
+{
+  "subject": "ar1",
+  "id": "u2-saad",
+  "letter": "ص",
+  "sounds": {
+    "short": {
+      "fatha": "صَ",
+      "damma": "صُ",
+      "kasra": "صِ"
+    },
+    "long": {
+      "alef": "صَا",
+      "waw": "صُو",
+      "yaa": "صِي"
+    }
+  },
+  "words": [
+    {
+      "id": "word-saaboon",
+      "text": "صَابُون",
+      "picture": "assets/words/saaboon.svg",
+      "audio": "words/saaboon"
+    },
+    {
+      "id": "word-saarookh",
+      "text": "صَارُوخ",
+      "picture": "assets/words/saarookh.svg",
+      "audio": "words/saarookh"
+    },
+    {
+      "id": "word-sadafa",
+      "text": "صَدَفَة",
+      "picture": "assets/words/sadafa.svg",
+      "audio": "words/sadafa"
+    },
+    {
+      "id": "word-qamees",
+      "text": "قَمِيص",
+      "picture": "assets/words/qamees.svg",
+      "audio": "words/qamees"
+    },
+    {
+      "id": "word-miqass",
+      "text": "مِقَصّ",
+      "picture": "assets/words/miqass.svg",
+      "audio": "words/miqass"
+    },
+    {
+      "id": "word-sahn",
+      "text": "صَحْن",
+      "picture": "assets/words/sahn.svg",
+      "audio": "words/sahn"
+    },
+    {
+      "id": "word-sundooq",
+      "text": "صُنْدُوق",
+      "picture": "assets/words/sundooq.svg",
+      "audio": "words/sundooq"
+    },
+    {
+      "id": "word-saqr",
+      "text": "صَقْر",
+      "picture": "assets/words/saqr.svg",
+      "audio": "words/saqr"
+    },
+    {
+      "id": "word-basal",
+      "text": "بَصَل",
+      "picture": "assets/words/basal.svg",
+      "audio": "words/basal"
+    }
+  ],
+  "activities": [
+    {
+      "type": "listen-pick",
+      "data": {
+        "picture": "assets/lessons/u2-saad.svg",
+        "prompt": {
+          "kind": "letter",
+          "text": "صَ",
+          "audio": "letters/saad-fatha"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/saqr.svg",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/bayt.svg",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/qamar.svg",
+            "correct": false
+          }
+        ]
+      }
+    },
+    {
+      "type": "trace",
+      "data": {
+        "picture": "assets/lessons/u2-saad.svg",
+        "forms": [
+          {
+            "name": "isolated",
+            "start": {
+              "x": 118,
+              "y": 100
+            },
+            "strokes": [
+              "M 118 100 C 114 74 160 64 176 82 C 186 96 160 100 118 100 L 110 90 L 104 100 C 103 128 86 138 68 138 C 46 138 32 126 33 98"
+            ]
+          },
+          {
+            "name": "initial",
+            "start": {
+              "x": 118,
+              "y": 100
+            },
+            "strokes": [
+              "M 118 100 C 114 74 160 64 176 82 C 186 96 160 100 118 100 L 110 90 L 104 100 L 50 100"
+            ]
+          },
+          {
+            "name": "middle",
+            "start": {
+              "x": 195,
+              "y": 100
+            },
+            "strokes": [
+              "M 195 100 L 176 100",
+              "M 118 100 C 114 74 160 64 176 82 C 186 96 160 100 118 100 L 110 90 L 104 100 L 50 100"
+            ]
+          },
+          {
+            "name": "final",
+            "start": {
+              "x": 195,
+              "y": 100
+            },
+            "strokes": [
+              "M 195 100 L 176 100",
+              "M 118 100 C 114 74 160 64 176 82 C 186 96 160 100 118 100 L 110 90 L 104 100 C 103 128 86 138 68 138 C 46 138 32 126 33 98"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "build-word",
+      "data": {
+        "picture": "assets/words/basal.svg",
+        "word": "بَصَل",
+        "letters": [
+          "ب",
+          "ص",
+          "ل"
+        ]
+      }
+    },
+    {
+      "type": "vowels-madd",
+      "data": {
+        "picture": "assets/lessons/u2-saad.svg",
+        "pairs": [
+          {
+            "short": {
+              "text": "صَ",
+              "audio": "letters/saad-fatha"
+            },
+            "long": {
+              "text": "صَا",
+              "audio": "letters/saad-alef"
+            }
+          },
+          {
+            "short": {
+              "text": "صُ",
+              "audio": "letters/saad-damma"
+            },
+            "long": {
+              "text": "صُو",
+              "audio": "letters/saad-waw"
+            }
+          },
+          {
+            "short": {
+              "text": "صِ",
+              "audio": "letters/saad-kasra"
+            },
+            "long": {
+              "text": "صِي",
+              "audio": "letters/saad-yaa"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "quiz": {
+    "questions": [
+      {
+        "id": "q-listen",
+        "type": "listen-pick-picture",
+        "picture": "assets/speaker.svg",
+        "prompt": {
+          "kind": "word",
+          "text": "صَابُون",
+          "audio": "words/saaboon"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/saaboon.svg",
+            "text": "صَابُون",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/samaka.svg",
+            "text": "سَمَكَة",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/kura.svg",
+            "text": "كُرَة",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-match",
+        "type": "match-word-picture",
+        "picture": "assets/speaker.svg",
+        "word": {
+          "text": "مِقَصّ",
+          "audio": "words/miqass"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/miqass.svg",
+            "text": "مِقَصّ",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/kura.svg",
+            "text": "كُرَة",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/bayt.svg",
+            "text": "بَيْت",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-letter-start",
+        "type": "pick-letter-in-word",
+        "picture": "assets/words/saarookh.svg",
+        "word": {
+          "text": "صَارُوخ",
+          "audio": "words/saarookh"
+        },
+        "choices": [
+          {
+            "letter": "ص",
+            "correct": true
+          },
+          {
+            "letter": "ب",
+            "correct": false
+          },
+          {
+            "letter": "ل",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-letter-end",
+        "type": "pick-letter-in-word",
+        "picture": "assets/words/qamees.svg",
+        "word": {
+          "text": "قَمِيص",
+          "audio": "words/qamees"
+        },
+        "choices": [
+          {
+            "letter": "ص",
+            "correct": true
+          },
+          {
+            "letter": "ن",
+            "correct": false
+          },
+          {
+            "letter": "د",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-order",
+        "type": "order-letters",
+        "picture": "assets/words/basal.svg",
+        "word": {
+          "text": "بَصَل",
+          "audio": "words/basal"
+        },
+        "letters": [
+          "ب",
+          "ص",
+          "ل"
+        ]
+      }
+    ]
+  }
+}
