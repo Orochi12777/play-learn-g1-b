@@ -1,0 +1,291 @@
+{
+  "subject": "ar1",
+  "id": "u3-alif",
+  "letter": "أ",
+  "sounds": {
+    "short": {
+      "fatha": "أَ",
+      "damma": "أُ",
+      "kasra": "إِ"
+    },
+    "long": {
+      "alef": "آ",
+      "waw": "أُو",
+      "yaa": "إِي"
+    }
+  },
+  "words": [
+    {
+      "id": "word-arnab",
+      "text": "أَرْنَب",
+      "picture": "assets/words/arnab.svg",
+      "audio": "words/arnab"
+    },
+    {
+      "id": "word-asad",
+      "text": "أَسَد",
+      "picture": "assets/words/asad.svg",
+      "audio": "words/asad"
+    },
+    {
+      "id": "word-udhun",
+      "text": "أُذُن",
+      "picture": "assets/words/udhun.svg",
+      "audio": "words/udhun"
+    },
+    {
+      "id": "word-anf",
+      "text": "أَنْف",
+      "picture": "assets/words/anf.svg",
+      "audio": "words/anf"
+    },
+    {
+      "id": "word-ab",
+      "text": "أَب",
+      "picture": "assets/words/ab.svg",
+      "audio": "words/ab"
+    },
+    {
+      "id": "word-faar",
+      "text": "فَأْر",
+      "picture": "assets/words/faar.svg",
+      "audio": "words/faar"
+    },
+    {
+      "id": "word-anaanaas",
+      "text": "أَنَانَاس",
+      "picture": "assets/words/anaanaas.svg",
+      "audio": "words/anaanaas"
+    },
+    {
+      "id": "word-kaas",
+      "text": "كَأْس",
+      "picture": "assets/words/kaas.svg",
+      "audio": "words/kaas"
+    }
+  ],
+  "activities": [
+    {
+      "type": "listen-pick",
+      "data": {
+        "picture": "assets/lessons/u3-alif.svg",
+        "prompt": {
+          "kind": "letter",
+          "text": "أَ",
+          "audio": "letters/alif-fatha"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/arnab.svg",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/bayt.svg",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/qamar.svg",
+            "correct": false
+          }
+        ]
+      }
+    },
+    {
+      "type": "trace",
+      "data": {
+        "picture": "assets/lessons/u3-alif.svg",
+        "forms": [
+          {
+            "name": "isolated",
+            "start": {
+              "x": 100,
+              "y": 44
+            },
+            "strokes": [
+              "M 100 44 L 100 100",
+              "M 110 24 C 100 14 88 26 101 30 L 90 33"
+            ]
+          },
+          {
+            "name": "final",
+            "start": {
+              "x": 170,
+              "y": 100
+            },
+            "strokes": [
+              "M 170 100 L 104 100 C 100 100 100 96 100 92 L 100 44",
+              "M 110 24 C 100 14 88 26 101 30 L 90 33"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "build-word",
+      "data": {
+        "picture": "assets/words/asad.svg",
+        "word": "أَسَد",
+        "letters": [
+          "أ",
+          "س",
+          "د"
+        ]
+      }
+    },
+    {
+      "type": "vowels-madd",
+      "data": {
+        "picture": "assets/lessons/u3-alif.svg",
+        "pairs": [
+          {
+            "short": {
+              "text": "أَ",
+              "audio": "letters/alif-fatha"
+            },
+            "long": {
+              "text": "آ",
+              "audio": "letters/alif-alef"
+            }
+          },
+          {
+            "short": {
+              "text": "أُ",
+              "audio": "letters/alif-damma"
+            },
+            "long": {
+              "text": "أُو",
+              "audio": "letters/alif-waw"
+            }
+          },
+          {
+            "short": {
+              "text": "إِ",
+              "audio": "letters/alif-kasra"
+            },
+            "long": {
+              "text": "إِي",
+              "audio": "letters/alif-yaa"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "quiz": {
+    "questions": [
+      {
+        "id": "q-listen",
+        "type": "listen-pick-picture",
+        "picture": "assets/speaker.svg",
+        "prompt": {
+          "kind": "word",
+          "text": "أُذُن",
+          "audio": "words/udhun"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/udhun.svg",
+            "text": "أُذُن",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/samaka.svg",
+            "text": "سَمَكَة",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/kura.svg",
+            "text": "كُرَة",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-match",
+        "type": "match-word-picture",
+        "picture": "assets/speaker.svg",
+        "word": {
+          "text": "أَنْف",
+          "audio": "words/anf"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/anf.svg",
+            "text": "أَنْف",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/kura.svg",
+            "text": "كُرَة",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/bayt.svg",
+            "text": "بَيْت",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-letter-start",
+        "type": "pick-letter-in-word",
+        "picture": "assets/words/anaanaas.svg",
+        "word": {
+          "text": "أَنَانَاس",
+          "audio": "words/anaanaas"
+        },
+        "choices": [
+          {
+            "letter": "أ",
+            "correct": true
+          },
+          {
+            "letter": "ب",
+            "correct": false
+          },
+          {
+            "letter": "م",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-letter-inside",
+        "type": "pick-letter-in-word",
+        "picture": "assets/words/faar.svg",
+        "word": {
+          "text": "فَأْر",
+          "audio": "words/faar"
+        },
+        "choices": [
+          {
+            "letter": "أ",
+            "correct": true
+          },
+          {
+            "letter": "ب",
+            "correct": false
+          },
+          {
+            "letter": "م",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-order",
+        "type": "order-letters",
+        "picture": "assets/words/asad.svg",
+        "word": {
+          "text": "أَسَد",
+          "audio": "words/asad"
+        },
+        "letters": [
+          "أ",
+          "س",
+          "د"
+        ]
+      }
+    ]
+  }
+}
