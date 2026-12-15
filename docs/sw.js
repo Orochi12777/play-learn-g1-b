@@ -1,6 +1,6 @@
 const CACHE_PREFIX = 'lughati-g1-';
 const APP_VERSION = 'v1';
-const CACHE_REVISION = 'ee03c026be088dc11ffac6bfd8b27c128791251d03afd32aea733bf89ac0337a';
+const CACHE_REVISION = '77b30fa880fff6bcf4bf344428522f5303a826968c6af07c57c7732ee1022f2b';
 const CACHE_VERSION = `${APP_VERSION}-${CACHE_REVISION}`;
 const CACHE_NAME = `${CACHE_PREFIX}${CACHE_VERSION}`;
 const STAGING_CACHE_NAME = `${CACHE_NAME}--staging`;
@@ -94,11 +94,13 @@ const PRECACHE = Object.freeze([
   'engine/reward-ledger.js',
   'engine/spoken-form.js',
   'engine/sw-update.js',
+  'engine/unit-data.js',
   'activities/trace/trace-judge.js',
   'engine/voice-clips.js',
   'data/items.json',
   'data/lessons.json',
   'data/prep.json',
+  'data/units.json',
   'data/lessons/u1-baa.json',
   'data/lessons/u1-daal.json',
   'data/lessons/u1-laam.json',
