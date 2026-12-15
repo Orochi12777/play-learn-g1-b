@@ -1,0 +1,315 @@
+{
+  "subject": "ar1",
+  "id": "u2-faa",
+  "letter": "ف",
+  "sounds": {
+    "short": {
+      "fatha": "فَ",
+      "damma": "فُ",
+      "kasra": "فِ"
+    },
+    "long": {
+      "alef": "فَا",
+      "waw": "فُو",
+      "yaa": "فِي"
+    }
+  },
+  "words": [
+    {
+      "id": "word-feel",
+      "text": "فِيل",
+      "picture": "assets/words/feel.svg",
+      "audio": "words/feel"
+    },
+    {
+      "id": "word-faraasha",
+      "text": "فَرَاشَة",
+      "picture": "assets/words/faraasha.svg",
+      "audio": "words/faraasha"
+    },
+    {
+      "id": "word-faraawila",
+      "text": "فَرَاوِلَة",
+      "picture": "assets/words/faraawila.svg",
+      "audio": "words/faraawila"
+    },
+    {
+      "id": "word-finjaan",
+      "text": "فِنْجَان",
+      "picture": "assets/words/finjaan.svg",
+      "audio": "words/finjaan"
+    },
+    {
+      "id": "word-safeena",
+      "text": "سَفِينَة",
+      "picture": "assets/words/safeena.svg",
+      "audio": "words/safeena"
+    },
+    {
+      "id": "word-kharoof",
+      "text": "خَرُوف",
+      "picture": "assets/words/kharoof.svg",
+      "audio": "words/kharoof"
+    },
+    {
+      "id": "word-fustaan",
+      "text": "فُسْتَان",
+      "picture": "assets/words/fustaan.svg",
+      "audio": "words/fustaan"
+    },
+    {
+      "id": "word-miftaah",
+      "text": "مِفْتَاح",
+      "picture": "assets/words/miftaah.svg",
+      "audio": "words/miftaah"
+    }
+  ],
+  "activities": [
+    {
+      "type": "listen-pick",
+      "data": {
+        "picture": "assets/lessons/u2-faa.svg",
+        "prompt": {
+          "kind": "letter",
+          "text": "فَ",
+          "audio": "letters/faa-fatha"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/faraasha.svg",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/bayt.svg",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/qamar.svg",
+            "correct": false
+          }
+        ]
+      }
+    },
+    {
+      "type": "trace",
+      "data": {
+        "picture": "assets/lessons/u2-faa.svg",
+        "forms": [
+          {
+            "name": "isolated",
+            "start": {
+              "x": 150,
+              "y": 100
+            },
+            "strokes": [
+              "M 150 100 C 138 92 140 70 157 70 C 174 70 176 96 150 100 L 60 100 C 42 100 34 92 36 74",
+              "M 160 52 L 154 52"
+            ]
+          },
+          {
+            "name": "initial",
+            "start": {
+              "x": 150,
+              "y": 100
+            },
+            "strokes": [
+              "M 150 100 C 138 92 140 70 157 70 C 174 70 176 96 150 100 L 60 100",
+              "M 160 52 L 154 52"
+            ]
+          },
+          {
+            "name": "middle",
+            "start": {
+              "x": 195,
+              "y": 100
+            },
+            "strokes": [
+              "M 195 100 L 168 100",
+              "M 150 100 C 138 92 140 70 157 70 C 174 70 176 96 150 100 L 60 100",
+              "M 160 52 L 154 52"
+            ]
+          },
+          {
+            "name": "final",
+            "start": {
+              "x": 195,
+              "y": 100
+            },
+            "strokes": [
+              "M 195 100 L 168 100",
+              "M 150 100 C 138 92 140 70 157 70 C 174 70 176 96 150 100 L 60 100 C 42 100 34 92 36 74",
+              "M 160 52 L 154 52"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "build-word",
+      "data": {
+        "picture": "assets/words/feel.svg",
+        "word": "فِيل",
+        "letters": [
+          "ف",
+          "ي",
+          "ل"
+        ]
+      }
+    },
+    {
+      "type": "vowels-madd",
+      "data": {
+        "picture": "assets/lessons/u2-faa.svg",
+        "pairs": [
+          {
+            "short": {
+              "text": "فَ",
+              "audio": "letters/faa-fatha"
+            },
+            "long": {
+              "text": "فَا",
+              "audio": "letters/faa-alef"
+            }
+          },
+          {
+            "short": {
+              "text": "فُ",
+              "audio": "letters/faa-damma"
+            },
+            "long": {
+              "text": "فُو",
+              "audio": "letters/faa-waw"
+            }
+          },
+          {
+            "short": {
+              "text": "فِ",
+              "audio": "letters/faa-kasra"
+            },
+            "long": {
+              "text": "فِي",
+              "audio": "letters/faa-yaa"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "quiz": {
+    "questions": [
+      {
+        "id": "q-listen",
+        "type": "listen-pick-picture",
+        "picture": "assets/speaker.svg",
+        "prompt": {
+          "kind": "word",
+          "text": "فَرَاوِلَة",
+          "audio": "words/faraawila"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/faraawila.svg",
+            "text": "فَرَاوِلَة",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/samaka.svg",
+            "text": "سَمَكَة",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/kura.svg",
+            "text": "كُرَة",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-match",
+        "type": "match-word-picture",
+        "picture": "assets/speaker.svg",
+        "word": {
+          "text": "سَفِينَة",
+          "audio": "words/safeena"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/safeena.svg",
+            "text": "سَفِينَة",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/shajara.svg",
+            "text": "شَجَرَة",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/bayt.svg",
+            "text": "بَيْت",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-letter-start",
+        "type": "pick-letter-in-word",
+        "picture": "assets/words/fustaan.svg",
+        "word": {
+          "text": "فُسْتَان",
+          "audio": "words/fustaan"
+        },
+        "choices": [
+          {
+            "letter": "ف",
+            "correct": true
+          },
+          {
+            "letter": "ب",
+            "correct": false
+          },
+          {
+            "letter": "م",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-letter-end",
+        "type": "pick-letter-in-word",
+        "picture": "assets/words/kharoof.svg",
+        "word": {
+          "text": "خَرُوف",
+          "audio": "words/kharoof"
+        },
+        "choices": [
+          {
+            "letter": "ف",
+            "correct": true
+          },
+          {
+            "letter": "ب",
+            "correct": false
+          },
+          {
+            "letter": "د",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-order",
+        "type": "order-letters",
+        "picture": "assets/words/feel.svg",
+        "word": {
+          "text": "فِيل",
+          "audio": "words/feel"
+        },
+        "letters": [
+          "ف",
+          "ي",
+          "ل"
+        ]
+      }
+    ]
+  }
+}
