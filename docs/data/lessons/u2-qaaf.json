@@ -1,0 +1,319 @@
+{
+  "subject": "ar1",
+  "id": "u2-qaaf",
+  "letter": "ق",
+  "sounds": {
+    "short": {
+      "fatha": "قَ",
+      "damma": "قُ",
+      "kasra": "قِ"
+    },
+    "long": {
+      "alef": "قَا",
+      "waw": "قُو",
+      "yaa": "قِي"
+    }
+  },
+  "words": [
+    {
+      "id": "word-qamar",
+      "text": "قَمَر",
+      "picture": "assets/words/qamar.svg",
+      "audio": "words/qamar"
+    },
+    {
+      "id": "word-qalam",
+      "text": "قَلَم",
+      "picture": "assets/words/qalam.svg",
+      "audio": "words/qalam"
+    },
+    {
+      "id": "word-qitt",
+      "text": "قِطّ",
+      "picture": "assets/words/qitt.svg",
+      "audio": "words/qitt"
+    },
+    {
+      "id": "word-qird",
+      "text": "قِرْد",
+      "picture": "assets/words/qird.svg",
+      "audio": "words/qird"
+    },
+    {
+      "id": "word-baqara",
+      "text": "بَقَرَة",
+      "picture": "assets/words/baqara.svg",
+      "audio": "words/baqara"
+    },
+    {
+      "id": "word-burtuqaal",
+      "text": "بُرْتُقَال",
+      "picture": "assets/words/burtuqaal.svg",
+      "audio": "words/burtuqaal"
+    },
+    {
+      "id": "word-qaarib",
+      "text": "قَارِب",
+      "picture": "assets/words/qaarib.svg",
+      "audio": "words/qaarib"
+    },
+    {
+      "id": "word-sundooq",
+      "text": "صُنْدُوق",
+      "picture": "assets/words/sundooq.svg",
+      "audio": "words/sundooq"
+    }
+  ],
+  "activities": [
+    {
+      "type": "listen-pick",
+      "data": {
+        "picture": "assets/lessons/u2-qaaf.svg",
+        "prompt": {
+          "kind": "letter",
+          "text": "قَ",
+          "audio": "letters/qaaf-fatha"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/qamar.svg",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/bayt.svg",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/samaka.svg",
+            "correct": false
+          }
+        ]
+      }
+    },
+    {
+      "type": "trace",
+      "data": {
+        "picture": "assets/lessons/u2-qaaf.svg",
+        "forms": [
+          {
+            "name": "isolated",
+            "start": {
+              "x": 150,
+              "y": 100
+            },
+            "strokes": [
+              "M 150 100 C 138 92 140 70 157 70 C 174 70 176 96 150 100 C 150 132 128 146 100 146 C 68 146 52 128 56 98",
+              "M 167 52 L 161 52",
+              "M 153 52 L 147 52"
+            ]
+          },
+          {
+            "name": "initial",
+            "start": {
+              "x": 150,
+              "y": 100
+            },
+            "strokes": [
+              "M 150 100 C 138 92 140 70 157 70 C 174 70 176 96 150 100 L 60 100",
+              "M 167 52 L 161 52",
+              "M 153 52 L 147 52"
+            ]
+          },
+          {
+            "name": "middle",
+            "start": {
+              "x": 195,
+              "y": 100
+            },
+            "strokes": [
+              "M 195 100 L 168 100",
+              "M 150 100 C 138 92 140 70 157 70 C 174 70 176 96 150 100 L 60 100",
+              "M 167 52 L 161 52",
+              "M 153 52 L 147 52"
+            ]
+          },
+          {
+            "name": "final",
+            "start": {
+              "x": 195,
+              "y": 100
+            },
+            "strokes": [
+              "M 195 100 L 168 100",
+              "M 150 100 C 138 92 140 70 157 70 C 174 70 176 96 150 100 C 150 132 128 146 100 146 C 68 146 52 128 56 98",
+              "M 167 52 L 161 52",
+              "M 153 52 L 147 52"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "build-word",
+      "data": {
+        "picture": "assets/words/qalam.svg",
+        "word": "قَلَم",
+        "letters": [
+          "ق",
+          "ل",
+          "م"
+        ]
+      }
+    },
+    {
+      "type": "vowels-madd",
+      "data": {
+        "picture": "assets/lessons/u2-qaaf.svg",
+        "pairs": [
+          {
+            "short": {
+              "text": "قَ",
+              "audio": "letters/qaaf-fatha"
+            },
+            "long": {
+              "text": "قَا",
+              "audio": "letters/qaaf-alef"
+            }
+          },
+          {
+            "short": {
+              "text": "قُ",
+              "audio": "letters/qaaf-damma"
+            },
+            "long": {
+              "text": "قُو",
+              "audio": "letters/qaaf-waw"
+            }
+          },
+          {
+            "short": {
+              "text": "قِ",
+              "audio": "letters/qaaf-kasra"
+            },
+            "long": {
+              "text": "قِي",
+              "audio": "letters/qaaf-yaa"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "quiz": {
+    "questions": [
+      {
+        "id": "q-listen",
+        "type": "listen-pick-picture",
+        "picture": "assets/speaker.svg",
+        "prompt": {
+          "kind": "word",
+          "text": "قِرْد",
+          "audio": "words/qird"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/qird.svg",
+            "text": "قِرْد",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/samaka.svg",
+            "text": "سَمَكَة",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/kura.svg",
+            "text": "كُرَة",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-match",
+        "type": "match-word-picture",
+        "picture": "assets/speaker.svg",
+        "word": {
+          "text": "قَارِب",
+          "audio": "words/qaarib"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/qaarib.svg",
+            "text": "قَارِب",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/shajara.svg",
+            "text": "شَجَرَة",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/bayt.svg",
+            "text": "بَيْت",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-letter-start",
+        "type": "pick-letter-in-word",
+        "picture": "assets/words/qamar.svg",
+        "word": {
+          "text": "قَمَر",
+          "audio": "words/qamar"
+        },
+        "choices": [
+          {
+            "letter": "ق",
+            "correct": true
+          },
+          {
+            "letter": "ب",
+            "correct": false
+          },
+          {
+            "letter": "ل",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-letter-end",
+        "type": "pick-letter-in-word",
+        "picture": "assets/words/sundooq.svg",
+        "word": {
+          "text": "صُنْدُوق",
+          "audio": "words/sundooq"
+        },
+        "choices": [
+          {
+            "letter": "ق",
+            "correct": true
+          },
+          {
+            "letter": "ب",
+            "correct": false
+          },
+          {
+            "letter": "م",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-order",
+        "type": "order-letters",
+        "picture": "assets/words/qalam.svg",
+        "word": {
+          "text": "قَلَم",
+          "audio": "words/qalam"
+        },
+        "letters": [
+          "ق",
+          "ل",
+          "م"
+        ]
+      }
+    ]
+  }
+}
