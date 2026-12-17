@@ -1974,3 +1974,43 @@ img {
     animation: none;
   }
 }
+
+/* 17 Dec, operator fix (24d-lesson-waaw, Opus review): the next lesson stays whole and tappable however many lessons
+   are finished. Before this, the finished-lessons list grew a row at 15 lessons (1920x1200) and earlier on smaller
+   screens, and the next-lesson box was the only box allowed to shrink, so the units row covered its button.
+   Now the next-lesson box never shrinks, the finished-lessons buttons get smaller as the list grows (never below the
+   64 px touch size), and the companion and then the finished list give way instead. */
+.home-screen .next-lesson {
+  flex: 0 0 auto;
+}
+
+.home-screen .completed-lessons {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  gap: clamp(4px, 0.9vh, 12px);
+}
+
+.home-screen .completed-lessons:has(> :nth-child(9)) .completed-lesson-button img {
+  width: max(42px, min(10vmin, 84px, 7.5vh));
+  border-radius: 14px;
+}
+
+.home-screen .completed-lessons:has(> :nth-child(13)) .completed-lesson-button img {
+  width: max(42px, min(8vmin, 72px, 6vh));
+}
+
+.home-screen .home-companion {
+  flex: 0 40 auto;   /* gives way well before the finished list does */
+  min-height: 0;
+  overflow: hidden;
+}
+
+.home-screen .home-companion .companion-character {
+  max-height: 100%;
+}
+
+.home-screen:has(.completed-lessons > :nth-child(13)) .next-lesson-button img {
+  width: min(56vmin, 380px, 20vh);
+}
