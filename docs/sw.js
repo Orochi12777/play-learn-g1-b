@@ -1,6 +1,6 @@
 const CACHE_PREFIX = 'lughati-g1-';
 const APP_VERSION = 'v1';
-const CACHE_REVISION = '6ca03d7421160beb883fa1b4e9c58ebbf229b2d484b61d4e3e4f7d9e0eaf9186';
+const CACHE_REVISION = '87cdc24332c12c56d167fa5769dbbdf21eedd6f7b688bc07776ec59df6d3127d';
 const CACHE_VERSION = `${APP_VERSION}-${CACHE_REVISION}`;
 const CACHE_NAME = `${CACHE_PREFIX}${CACHE_VERSION}`;
 const STAGING_CACHE_NAME = `${CACHE_NAME}--staging`;
@@ -75,6 +75,7 @@ const PRECACHE = Object.freeze([
   'engine/audio.js',
   'engine/core.js',
   'engine/diag.js',
+  'engine/error-log.js',
   'engine/companion-logic.js',
   'engine/companion.js',
   'engine/lesson-data.js',
@@ -692,25 +693,48 @@ function isNavigation(request) {
   return request.mode === 'navigate' || request.destination === 'document';
 }
 
+async function runBounded(items, task, limit = 24) {
+  let next = 0;
+  let failure = null;
+  const worker = async () => {
+    while (next < items.length && !failure) {
+      const item = items[next];
+      next += 1;
+      try {
+        await task(item);
+      } catch (error) {
+        if (!failure) {
+          failure = error;
+        }
+      }
+    }
+  };
+  const count = Math.max(1, Math.min(limit, items.length));
+  await Promise.all(Array.from({ length: count }, worker));
+  if (failure) {
+    throw failure;
+  }
+}
+
 async function install() {
   const staging = await caches.open(STAGING_CACHE_NAME);
   try {
-    for (const url of PRECACHE) {
+    await runBounded(PRECACHE, async (url) => {
       const response = await fetch(url, { cache: 'reload' });
       if (!response || !response.ok) {
         throw new Error(`precache-failed:${url}`);
       }
       await staging.put(url, response.clone ? response.clone() : response);
-    }
+    });
 
     const cache = await caches.open(CACHE_NAME);
-    for (const url of PRECACHE) {
+    await runBounded(PRECACHE, async (url) => {
       const response = await staging.match(url);
       if (!response) {
         throw new Error(`precache-missing:${url}`);
       }
       await cache.put(url, response.clone ? response.clone() : response);
-    }
+    });
   } catch (error) {
     await caches.delete(STAGING_CACHE_NAME);
     throw error;

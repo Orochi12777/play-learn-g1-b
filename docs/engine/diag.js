@@ -1,3 +1,5 @@
+import { errorLog as defaultErrorLog } from './error-log.js';
+
 const SPEECH_TEST_TEXT = 'مَرْحَبًا';
 
 const ARABIC_3_LETTER = new Set([
@@ -87,6 +89,7 @@ export function mountDiag({
   Utterance = globalThis.SpeechSynthesisUtterance,
   audio = null,
   updates = null,
+  errorLog = defaultErrorLog,
 } = {}) {
   if (!doc) {
     return null;
@@ -176,6 +179,24 @@ export function mountDiag({
     'diag-line',
   );
 
+  addText(doc, body, 'p', 'Errors:', 'diag-errors-label', 'diag-label');
+  const errorsLog = addText(doc, body, 'pre', 'errors: none', 'diag-errors', 'diag-errors');
+  const errorButtons = doc.createElement('div');
+  errorButtons.className = 'diag-error-actions';
+  const copyLog = doc.createElement('button');
+  copyLog.type = 'button';
+  copyLog.id = 'diag-copy-log';
+  copyLog.className = 'diag-copy-log touch-target';
+  copyLog.textContent = 'Copy log';
+  const clearLog = doc.createElement('button');
+  clearLog.type = 'button';
+  clearLog.id = 'diag-clear-log';
+  clearLog.className = 'diag-clear-log touch-target';
+  clearLog.textContent = 'Clear';
+  errorButtons.append(copyLog, clearLog);
+  body.append(errorButtons);
+  const copyStatus = addText(doc, body, 'p', '', 'diag-copy-status', 'diag-line');
+
   addText(doc, body, 'p', 'Pointer pad:', 'diag-pad-label', 'diag-label');
   const pad = doc.createElement('div');
   pad.id = 'diag-pad';
@@ -211,6 +232,7 @@ export function mountDiag({
   let diagFirstSpeech = null;
   let unsubscribeReport = null;
   let unsubscribeUpdates = null;
+  let unsubscribeErrors = null;
   const counts = {
     pointerdown: 0,
     pointermove: 0,
@@ -278,6 +300,59 @@ export function mountDiag({
       status && typeof status.running === 'string' && status.running ? status.running : 'unknown';
     versionLine.textContent = `version: ${running}`;
     waitingLine.textContent = `new version waiting: ${status && status.waiting === true ? 'yes' : 'no'}`;
+  }
+
+  function storedLogText() {
+    try {
+      return errorLog && typeof errorLog.text === 'function' ? String(errorLog.text()) : '';
+    } catch {
+      return '';
+    }
+  }
+
+  function renderErrors() {
+    const text = storedLogText();
+    errorsLog.textContent = text ? text : 'errors: none';
+  }
+
+  function copyLogToClipboard() {
+    const text = storedLogText();
+    let pending;
+    try {
+      const clipboard = nav && nav.clipboard;
+      if (!clipboard || typeof clipboard.writeText !== 'function') {
+        copyStatus.textContent = 'copy failed';
+        return;
+      }
+      pending = clipboard.writeText(text);
+    } catch {
+      copyStatus.textContent = 'copy failed';
+      return;
+    }
+    if (pending && typeof pending.then === 'function') {
+      pending.then(
+        () => {
+          copyStatus.textContent = 'copied';
+        },
+        () => {
+          copyStatus.textContent = 'copy failed';
+        },
+      );
+    } else {
+      copyStatus.textContent = 'copied';
+    }
+  }
+
+  function clearStoredLog() {
+    try {
+      if (errorLog && typeof errorLog.clear === 'function') {
+        errorLog.clear();
+      }
+    } catch {
+      // clearing must never break the panel
+    }
+    copyStatus.textContent = '';
+    renderErrors();
   }
 
   function appendSpeechEvent(text) {
@@ -422,8 +497,11 @@ export function mountDiag({
   renderReport();
   renderUpdate();
   renderPointerLog();
+  renderErrors();
 
   speakTest.addEventListener('click', runSpeakTest);
+  copyLog.addEventListener('click', copyLogToClipboard);
+  clearLog.addEventListener('click', clearStoredLog);
   listen(pad, 'pointerdown', onPointerDown);
   listen(pad, 'pointermove', onPointerMove);
   listen(pad, 'pointerup', endPointer);
@@ -439,6 +517,13 @@ export function mountDiag({
       unsubscribeUpdates = null;
     }
   }
+  if (errorLog && typeof errorLog.subscribe === 'function') {
+    try {
+      unsubscribeErrors = errorLog.subscribe(renderErrors);
+    } catch {
+      unsubscribeErrors = null;
+    }
+  }
   root.__diagCleanup = () => {
     if (unsubscribeReport) {
       unsubscribeReport();
@@ -447,6 +532,10 @@ export function mountDiag({
     if (typeof unsubscribeUpdates === 'function') {
       unsubscribeUpdates();
       unsubscribeUpdates = null;
+    }
+    if (typeof unsubscribeErrors === 'function') {
+      unsubscribeErrors();
+      unsubscribeErrors = null;
     }
   };
 

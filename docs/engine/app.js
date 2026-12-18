@@ -13,6 +13,7 @@ import { createSwUpdate, createUpdateCheck } from './sw-update.js';
 import { createClipLookup } from './voice-clips.js';
 import { createPrepScreen } from './prep-screen.js';
 import { createUnitScreen, prepareUnits } from './unit-screen.js';
+import { errorLog, setVersionSource } from './error-log.js';
 
 // A long press anywhere (a picture, a button or the trace surface) must never
 // open the browser's menu or start a text selection. This is the one place for
@@ -29,6 +30,106 @@ export function installNoLongPressMenu(doc = globalThis.document) {
     return;
   }
   doc.addEventListener('contextmenu', cancelContextMenu, { capture: true });
+}
+
+function errorText(value) {
+  if (typeof value === 'string') {
+    return value;
+  }
+  if (value === null || value === undefined) {
+    return '';
+  }
+  try {
+    if (typeof value === 'object' && typeof value.message === 'string') {
+      return value.message;
+    }
+    return String(value);
+  } catch {
+    return '';
+  }
+}
+
+function errorStack(value) {
+  try {
+    return value && typeof value === 'object' && typeof value.stack === 'string'
+      ? value.stack
+      : '';
+  } catch {
+    return '';
+  }
+}
+
+function fileBaseName(source) {
+  try {
+    const raw = String(source === null || source === undefined ? '' : source);
+    const clean = raw.split(/[?#]/)[0];
+    const parts = clean.split(/[\\/]/);
+    return parts[parts.length - 1] || clean || 'unknown';
+  } catch {
+    return 'unknown';
+  }
+}
+
+function currentWhere() {
+  try {
+    let screen = 'home';
+    let lessonId = null;
+    if (flow && typeof flow.getState === 'function') {
+      const state = flow.getState();
+      if (state && typeof state.screen === 'string' && state.screen) {
+        screen = state.screen;
+      }
+      if (state && state.lesson && typeof state.lesson.id === 'string' && state.lesson.id) {
+        lessonId = state.lesson.id;
+      }
+    }
+    return lessonId ? `${screen} ${lessonId}` : screen;
+  } catch {
+    return 'unknown';
+  }
+}
+
+function reportError(kind, message, stack = '', where = currentWhere()) {
+  try {
+    errorLog.report({ kind, message, stack, where });
+  } catch {
+    // logging must never break the app
+  }
+}
+
+export function installErrorReporting(target = globalThis.window) {
+  if (!target || typeof target.addEventListener !== 'function') {
+    return;
+  }
+  try {
+    target.addEventListener('error', (event) => {
+      try {
+        const element = event && event.target;
+        if (element && typeof element.tagName === 'string' && element.tagName.toUpperCase() === 'IMG') {
+          reportError('asset', fileBaseName(element.src), '', currentWhere());
+          return;
+        }
+      } catch {
+        // fall through to the plain error report
+      }
+      const reason = event && event.error !== undefined ? event.error : null;
+      const message =
+        (event && typeof event.message === 'string' && event.message) ||
+        errorText(reason) ||
+        'error';
+      reportError('error', message, errorStack(reason) || errorStack(event));
+    });
+    target.addEventListener('unhandledrejection', (event) => {
+      const reason = event ? event.reason : undefined;
+      const message =
+        errorText(reason) ||
+        (event && typeof event.message === 'string' ? event.message : '') ||
+        'rejection';
+      reportError('rejection', message, errorStack(reason));
+    });
+  } catch {
+    // error reporting is optional
+  }
 }
 
 function persistentStorageManager() {
@@ -166,11 +267,65 @@ function updateNoVoiceNotice() {
     clipsSuppress;
 }
 
+let reportedSpeechCount = 0;
+let clipLookup = null;
+let lastSpokenInput = null;
+
+try {
+  const originalSpeak = audio.speak;
+  if (typeof originalSpeak === 'function') {
+    audio.speak = (input) => {
+      lastSpokenInput = input;
+      return originalSpeak.call(audio, input);
+    };
+  }
+} catch {
+  // tracking the last spoken phrase is optional
+}
+
+function clipAssetName(input) {
+  try {
+    if (input && typeof input === 'object' && typeof input.file === 'string') {
+      return fileBaseName(input.file);
+    }
+    if (typeof input === 'string' && typeof clipLookup === 'function') {
+      const hit = clipLookup(input);
+      if (hit && typeof hit.file === 'string') {
+        return fileBaseName(hit.file);
+      }
+    }
+  } catch {
+    // fall back to a generic clip name
+  }
+  return 'clip';
+}
+
+function watchSpeechErrors() {
+  try {
+    const report = audio.getSpeechReport();
+    const errors = report && Array.isArray(report.errors) ? report.errors : [];
+    for (let index = reportedSpeechCount; index < errors.length; index += 1) {
+      const kind = errors[index];
+      const label = typeof kind === 'string' && kind ? kind : 'unknown';
+      if (label.startsWith('clip:')) {
+        reportError('asset', clipAssetName(lastSpokenInput), '', currentWhere());
+      } else {
+        reportError('speech', label, '', currentWhere());
+      }
+    }
+    reportedSpeechCount = errors.length;
+  } catch {
+    // reading the speech report is optional
+  }
+}
+
 function watchClipFailures() {
   try {
     audio.subscribeSpeechReport(() => {
       updateNoVoiceNotice();
+      watchSpeechErrors();
     });
+    watchSpeechErrors();
   } catch {
     // a report listener is optional
   }
@@ -219,6 +374,7 @@ async function loadDiagnostics() {
 }
 
 function speak(input) {
+  lastSpokenInput = input;
   try {
     audio.cancel();
   } catch {
@@ -230,6 +386,18 @@ function speak(input) {
   }
 }
 
+function watchImageError(img, source) {
+  try {
+    if (img && typeof img.addEventListener === 'function') {
+      img.addEventListener('error', () => {
+        reportError('asset', fileBaseName(source), '', currentWhere());
+      });
+    }
+  } catch {
+    // an image listener is optional
+  }
+}
+
 function pictureFor(lesson) {
   const img = document.createElement('img');
   img.src = lesson.picture;
@@ -237,6 +405,7 @@ function pictureFor(lesson) {
   img.width = 400;
   img.height = 400;
   img.draggable = false;
+  watchImageError(img, lesson.picture);
   return img;
 }
 
@@ -248,6 +417,7 @@ function image(src, className) {
   if (className) {
     img.className = className;
   }
+  watchImageError(img, src);
   return img;
 }
 
@@ -923,10 +1093,12 @@ async function loadLessons() {
 async function loadVoiceClips() {
   try {
     const manifest = await loadJson('../audio/manifest.json');
-    audio.setSource(createClipLookup(manifest));
+    clipLookup = createClipLookup(manifest);
+    audio.setSource(clipLookup);
     clipsReady = true;
-  } catch {
+  } catch (error) {
     clipsReady = false;
+    reportError('asset', fileBaseName('../audio/manifest.json'), '', currentWhere());
   } finally {
     clipsSettled = true;
     updateNoVoiceNotice();
@@ -988,6 +1160,41 @@ function sessionStore() {
   }
 }
 
+function reportUpdateFailure(error) {
+  reportError('update', errorText(error) || 'update-failed', errorStack(error), currentWhere());
+}
+
+function updateRegistrationForCheck(registration) {
+  try {
+    if (!registration || typeof registration.update !== 'function') {
+      return registration;
+    }
+    return {
+      update() {
+        let pending;
+        try {
+          pending = registration.update();
+        } catch (error) {
+          reportUpdateFailure(error);
+          throw error;
+        }
+        if (pending && typeof pending.then === 'function') {
+          pending.then(
+            () => {},
+            (error) => {
+              reportUpdateFailure(error);
+            },
+          );
+        }
+        return pending;
+      },
+    };
+  } catch (error) {
+    reportUpdateFailure(error);
+    return registration;
+  }
+}
+
 export function registerServiceWorker() {
   if (typeof navigator === 'undefined' || !navigator.serviceWorker) {
     return;
@@ -1002,7 +1209,8 @@ export function registerServiceWorker() {
         // the reload waits until the spoken «الرئيسية» has finished (at most 4 s)
         audioIdle: audio,
       });
-    } catch {
+    } catch (error) {
+      reportUpdateFailure(error);
       updates = null;
     }
   }
@@ -1014,7 +1222,8 @@ export function registerServiceWorker() {
       };
       document.addEventListener('visibilitychange', syncVisibility);
       syncVisibility();
-    } catch {
+    } catch (error) {
+      reportUpdateFailure(error);
       updateCheck = null;
     }
   }
@@ -1026,10 +1235,12 @@ export function registerServiceWorker() {
           updates.attach(registration);
         }
         if (updateCheck) {
-          updateCheck.setRegistration(registration);
+          updateCheck.setRegistration(updateRegistrationForCheck(registration));
         }
       })
-      .catch(() => {});
+      .catch((error) => {
+        reportUpdateFailure(error);
+      });
   };
   if (document.readyState === 'complete') {
     register();
@@ -1043,9 +1254,10 @@ async function loadContent() {
   let failed = false;
   try {
     loadedLessons = await loadLessons();
-  } catch {
+  } catch (error) {
     loadedLessons = [];
     failed = true;
+    reportError('load', errorText(error) || 'lessons-unavailable', errorStack(error), currentWhere());
   }
   const items = await loadItems();
   const prepData = await loadPrep();
@@ -1086,7 +1298,17 @@ async function loadContent() {
     taughtLetters,
     resumeStore,
     loadLesson: async (lesson) => {
-      const data = await loadLessonData(lesson, { taughtLetters });
+      let data = null;
+      try {
+        data = await loadLessonData(lesson, { taughtLetters });
+      } catch (error) {
+        reportError('load', errorText(error) || 'lesson-unavailable', errorStack(error), currentWhere());
+        throw error;
+      }
+      if (!data) {
+        const id = lesson && typeof lesson.id === 'string' ? lesson.id : 'unknown';
+        reportError('load', `lesson ${id} unavailable`, '', currentWhere());
+      }
       loadedLessonData = data;
       return data;
     },
@@ -1096,6 +1318,17 @@ async function loadContent() {
 }
 
 export async function start() {
+  setVersionSource(() => {
+    try {
+      const status = updates && typeof updates.getStatus === 'function' ? updates.getStatus() : null;
+      return status && typeof status.running === 'string' && status.running
+        ? status.running
+        : 'unknown';
+    } catch {
+      return 'unknown';
+    }
+  });
+  installErrorReporting();
   installNoLongPressMenu();
   const clipsLoad = loadVoiceClips();
   bindDom();
