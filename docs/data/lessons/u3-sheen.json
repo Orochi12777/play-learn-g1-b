@@ -1,0 +1,321 @@
+{
+  "subject": "ar1",
+  "id": "u3-sheen",
+  "letter": "ش",
+  "sounds": {
+    "short": {
+      "fatha": "شَ",
+      "damma": "شُ",
+      "kasra": "شِ"
+    },
+    "long": {
+      "alef": "شَا",
+      "waw": "شُو",
+      "yaa": "شِي"
+    }
+  },
+  "words": [
+    {
+      "id": "word-shams",
+      "text": "شَمْس",
+      "picture": "assets/words/shams.svg",
+      "audio": "words/shams"
+    },
+    {
+      "id": "word-shajara",
+      "text": "شَجَرَة",
+      "picture": "assets/words/shajara.svg",
+      "audio": "words/shajara"
+    },
+    {
+      "id": "word-reesha",
+      "text": "رِيشَة",
+      "picture": "assets/words/reesha.svg",
+      "audio": "words/reesha"
+    },
+    {
+      "id": "word-faraasha",
+      "text": "فَرَاشَة",
+      "picture": "assets/words/faraasha.svg",
+      "audio": "words/faraasha"
+    },
+    {
+      "id": "word-oush",
+      "text": "عُشّ",
+      "picture": "assets/words/oush.svg",
+      "audio": "words/oush"
+    },
+    {
+      "id": "word-shama",
+      "text": "شَمْعَة",
+      "picture": "assets/words/shama.svg",
+      "audio": "words/shama"
+    },
+    {
+      "id": "word-shaay",
+      "text": "شَاي",
+      "picture": "assets/words/shaay.svg",
+      "audio": "words/shaay"
+    },
+    {
+      "id": "word-fursha",
+      "text": "فُرْشَاة",
+      "picture": "assets/words/fursha.svg",
+      "audio": "words/fursha"
+    }
+  ],
+  "activities": [
+    {
+      "type": "listen-pick",
+      "data": {
+        "picture": "assets/lessons/u3-sheen.svg",
+        "prompt": {
+          "kind": "letter",
+          "text": "شَ",
+          "audio": "letters/sheen-fatha"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/shama.svg",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/bayt.svg",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/qamar.svg",
+            "correct": false
+          }
+        ]
+      }
+    },
+    {
+      "type": "trace",
+      "data": {
+        "picture": "assets/lessons/u3-sheen.svg",
+        "forms": [
+          {
+            "name": "isolated",
+            "start": {
+              "x": 172,
+              "y": 86
+            },
+            "strokes": [
+              "M 172 86 L 168 100 L 154 100 L 150 86 L 146 100 L 132 100 L 128 86 L 124 100 C 122 128 102 138 80 138 C 56 138 40 126 42 96",
+              "M 151 60 L 145 60",
+              "M 159 72 L 153 72",
+              "M 143 72 L 137 72"
+            ]
+          },
+          {
+            "name": "initial",
+            "start": {
+              "x": 172,
+              "y": 86
+            },
+            "strokes": [
+              "M 172 86 L 168 100 L 154 100 L 150 86 L 146 100 L 132 100 L 128 86 L 124 100 L 60 100",
+              "M 151 60 L 145 60",
+              "M 159 72 L 153 72",
+              "M 143 72 L 137 72"
+            ]
+          },
+          {
+            "name": "middle",
+            "start": {
+              "x": 195,
+              "y": 100
+            },
+            "strokes": [
+              "M 195 100 L 176 100 L 172 86 L 168 100 L 154 100 L 150 86 L 146 100 L 132 100 L 128 86 L 124 100 L 60 100",
+              "M 151 60 L 145 60",
+              "M 159 72 L 153 72",
+              "M 143 72 L 137 72"
+            ]
+          },
+          {
+            "name": "final",
+            "start": {
+              "x": 195,
+              "y": 100
+            },
+            "strokes": [
+              "M 195 100 L 176 100 L 172 86 L 168 100 L 154 100 L 150 86 L 146 100 L 132 100 L 128 86 L 124 100 C 122 128 102 138 80 138 C 56 138 40 126 42 96",
+              "M 151 60 L 145 60",
+              "M 159 72 L 153 72",
+              "M 143 72 L 137 72"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "build-word",
+      "data": {
+        "picture": "assets/words/shams.svg",
+        "word": "شَمْس",
+        "letters": [
+          "ش",
+          "م",
+          "س"
+        ]
+      }
+    },
+    {
+      "type": "vowels-madd",
+      "data": {
+        "picture": "assets/lessons/u3-sheen.svg",
+        "pairs": [
+          {
+            "short": {
+              "text": "شَ",
+              "audio": "letters/sheen-fatha"
+            },
+            "long": {
+              "text": "شَا",
+              "audio": "letters/sheen-alef"
+            }
+          },
+          {
+            "short": {
+              "text": "شُ",
+              "audio": "letters/sheen-damma"
+            },
+            "long": {
+              "text": "شُو",
+              "audio": "letters/sheen-waw"
+            }
+          },
+          {
+            "short": {
+              "text": "شِ",
+              "audio": "letters/sheen-kasra"
+            },
+            "long": {
+              "text": "شِي",
+              "audio": "letters/sheen-yaa"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "quiz": {
+    "questions": [
+      {
+        "id": "q-listen",
+        "type": "listen-pick-picture",
+        "picture": "assets/speaker.svg",
+        "prompt": {
+          "kind": "word",
+          "text": "فَرَاشَة",
+          "audio": "words/faraasha"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/faraasha.svg",
+            "text": "فَرَاشَة",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/samaka.svg",
+            "text": "سَمَكَة",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/kura.svg",
+            "text": "كُرَة",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-match",
+        "type": "match-word-picture",
+        "picture": "assets/speaker.svg",
+        "word": {
+          "text": "شَجَرَة",
+          "audio": "words/shajara"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/shajara.svg",
+            "text": "شَجَرَة",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/kura.svg",
+            "text": "كُرَة",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/bayt.svg",
+            "text": "بَيْت",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-letter-start",
+        "type": "pick-letter-in-word",
+        "picture": "assets/words/shaay.svg",
+        "word": {
+          "text": "شَاي",
+          "audio": "words/shaay"
+        },
+        "choices": [
+          {
+            "letter": "ش",
+            "correct": true
+          },
+          {
+            "letter": "ب",
+            "correct": false
+          },
+          {
+            "letter": "م",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-letter-end",
+        "type": "pick-letter-in-word",
+        "picture": "assets/words/oush.svg",
+        "word": {
+          "text": "عُشّ",
+          "audio": "words/oush"
+        },
+        "choices": [
+          {
+            "letter": "ش",
+            "correct": true
+          },
+          {
+            "letter": "ب",
+            "correct": false
+          },
+          {
+            "letter": "م",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-order",
+        "type": "order-letters",
+        "picture": "assets/words/shams.svg",
+        "word": {
+          "text": "شَمْس",
+          "audio": "words/shams"
+        },
+        "letters": [
+          "ش",
+          "م",
+          "س"
+        ]
+      }
+    ]
+  }
+}
