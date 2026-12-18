@@ -498,8 +498,7 @@
   },
   {
    "path": "assets/words/dajaaja.svg",
-   "source": "fluent-emoji-mit",
-   "icon": "chicken"
+   "source": "original"
   },
   {
    "path": "assets/words/walad.svg",

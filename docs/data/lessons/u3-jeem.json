@@ -1,0 +1,313 @@
+{
+  "subject": "ar1",
+  "id": "u3-jeem",
+  "letter": "ج",
+  "sounds": {
+    "short": {
+      "fatha": "جَ",
+      "damma": "جُ",
+      "kasra": "جِ"
+    },
+    "long": {
+      "alef": "جَا",
+      "waw": "جُو",
+      "yaa": "جِي"
+    }
+  },
+  "words": [
+    {
+      "id": "word-jamal",
+      "text": "جَمَل",
+      "picture": "assets/words/jamal.svg",
+      "audio": "words/jamal"
+    },
+    {
+      "id": "word-jazar",
+      "text": "جَزَر",
+      "picture": "assets/words/jazar.svg",
+      "audio": "words/jazar"
+    },
+    {
+      "id": "word-dajaaja",
+      "text": "دَجَاجَة",
+      "picture": "assets/words/dajaaja.svg",
+      "audio": "words/dajaaja"
+    },
+    {
+      "id": "word-darraaja",
+      "text": "دَرَّاجَة",
+      "picture": "assets/words/darraaja.svg",
+      "audio": "words/darraaja"
+    },
+    {
+      "id": "word-jabal",
+      "text": "جَبَل",
+      "picture": "assets/words/jabal.svg",
+      "audio": "words/jabal"
+    },
+    {
+      "id": "word-taaj",
+      "text": "تَاج",
+      "picture": "assets/words/taaj.svg",
+      "audio": "words/taaj"
+    },
+    {
+      "id": "word-jaras",
+      "text": "جَرَس",
+      "picture": "assets/words/jaras.svg",
+      "audio": "words/jaras"
+    },
+    {
+      "id": "word-thalj",
+      "text": "ثَلْج",
+      "picture": "assets/words/thalj.svg",
+      "audio": "words/thalj"
+    }
+  ],
+  "activities": [
+    {
+      "type": "listen-pick",
+      "data": {
+        "picture": "assets/lessons/u3-jeem.svg",
+        "prompt": {
+          "kind": "letter",
+          "text": "جَ",
+          "audio": "letters/jeem-fatha"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/jabal.svg",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/bayt.svg",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/qamar.svg",
+            "correct": false
+          }
+        ]
+      }
+    },
+    {
+      "type": "trace",
+      "data": {
+        "picture": "assets/lessons/u3-jeem.svg",
+        "forms": [
+          {
+            "name": "isolated",
+            "start": {
+              "x": 152,
+              "y": 72
+            },
+            "strokes": [
+              "M 152 72 C 150 63 142 62 132 63 L 104 64 C 72 76 56 108 70 130 C 84 152 130 157 162 146",
+              "M 113 112 L 107 112"
+            ]
+          },
+          {
+            "name": "initial",
+            "start": {
+              "x": 150,
+              "y": 66
+            },
+            "strokes": [
+              "M 150 66 L 106 66 L 140 100 L 60 100",
+              "M 131 120 L 125 120"
+            ]
+          },
+          {
+            "name": "middle",
+            "start": {
+              "x": 195,
+              "y": 100
+            },
+            "strokes": [
+              "M 195 100 L 165 100 C 158 100 156 66 150 66 L 106 66 L 140 100 L 60 100",
+              "M 131 120 L 125 120"
+            ]
+          },
+          {
+            "name": "final",
+            "start": {
+              "x": 195,
+              "y": 100
+            },
+            "strokes": [
+              "M 195 100 L 165 100 C 158 100 156 66 150 66 L 104 64 C 72 76 56 108 70 130 C 84 152 130 157 162 146",
+              "M 113 112 L 107 112"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "build-word",
+      "data": {
+        "picture": "assets/words/jamal.svg",
+        "word": "جَمَل",
+        "letters": [
+          "ج",
+          "م",
+          "ل"
+        ]
+      }
+    },
+    {
+      "type": "vowels-madd",
+      "data": {
+        "picture": "assets/lessons/u3-jeem.svg",
+        "pairs": [
+          {
+            "short": {
+              "text": "جَ",
+              "audio": "letters/jeem-fatha"
+            },
+            "long": {
+              "text": "جَا",
+              "audio": "letters/jeem-alef"
+            }
+          },
+          {
+            "short": {
+              "text": "جُ",
+              "audio": "letters/jeem-damma"
+            },
+            "long": {
+              "text": "جُو",
+              "audio": "letters/jeem-waw"
+            }
+          },
+          {
+            "short": {
+              "text": "جِ",
+              "audio": "letters/jeem-kasra"
+            },
+            "long": {
+              "text": "جِي",
+              "audio": "letters/jeem-yaa"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "quiz": {
+    "questions": [
+      {
+        "id": "q-listen",
+        "type": "listen-pick-picture",
+        "picture": "assets/speaker.svg",
+        "prompt": {
+          "kind": "word",
+          "text": "دَرَّاجَة",
+          "audio": "words/darraaja"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/darraaja.svg",
+            "text": "دَرَّاجَة",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/samaka.svg",
+            "text": "سَمَكَة",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/kura.svg",
+            "text": "كُرَة",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-match",
+        "type": "match-word-picture",
+        "picture": "assets/speaker.svg",
+        "word": {
+          "text": "جَزَر",
+          "audio": "words/jazar"
+        },
+        "choices": [
+          {
+            "picture": "assets/words/jazar.svg",
+            "text": "جَزَر",
+            "correct": true
+          },
+          {
+            "picture": "assets/words/kura.svg",
+            "text": "كُرَة",
+            "correct": false
+          },
+          {
+            "picture": "assets/words/bayt.svg",
+            "text": "بَيْت",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-letter-start",
+        "type": "pick-letter-in-word",
+        "picture": "assets/words/jaras.svg",
+        "word": {
+          "text": "جَرَس",
+          "audio": "words/jaras"
+        },
+        "choices": [
+          {
+            "letter": "ج",
+            "correct": true
+          },
+          {
+            "letter": "ب",
+            "correct": false
+          },
+          {
+            "letter": "م",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-letter-end",
+        "type": "pick-letter-in-word",
+        "picture": "assets/words/taaj.svg",
+        "word": {
+          "text": "تَاج",
+          "audio": "words/taaj"
+        },
+        "choices": [
+          {
+            "letter": "ج",
+            "correct": true
+          },
+          {
+            "letter": "ب",
+            "correct": false
+          },
+          {
+            "letter": "م",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q-order",
+        "type": "order-letters",
+        "picture": "assets/words/jamal.svg",
+        "word": {
+          "text": "جَمَل",
+          "audio": "words/jamal"
+        },
+        "letters": [
+          "ج",
+          "م",
+          "ل"
+        ]
+      }
+    ]
+  }
+}
